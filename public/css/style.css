@@ -148,13 +148,12 @@ main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
 
 /* ---------- text ---------- */
 
-p, ul, ol { max-width: 48rem; }
 li { margin: 0.3em 0; }
 li::marker { color: var(--accent); }
 body.section-tlevel li::marker { color: #9A6B10; }
 .brief-quote, .prose blockquote {
   margin: 1rem 0; padding: 1rem 1.25rem; border-left: 6px solid var(--accent); background: var(--accent-soft);
-  border-radius: 0 var(--radius) var(--radius) 0; font-family: var(--display); font-size: 1.2rem; max-width: 48rem;
+  border-radius: 0 var(--radius) var(--radius) 0; font-family: var(--display); font-size: 1.2rem;
 }
 .brief-quote p { margin: 0; }
 .roles { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
@@ -188,7 +187,7 @@ tbody tr:nth-child(even) { background: var(--sand); }
 .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 input[type="search"] {
   font: inherit; min-height: 48px; padding: 0.5rem 0.75rem; border: 2px solid var(--navy);
-  border-radius: var(--radius); flex: 1 1 16rem; max-width: 32rem; background: #fff;
+  border-radius: var(--radius); flex: 1 1 16rem; background: #fff;
 }
 .count { margin: 0.25rem 0 0; font-weight: 700; }
 .empty { font-weight: 700; padding: 1rem 0; }
