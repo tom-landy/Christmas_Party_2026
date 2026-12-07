@@ -1,0 +1,268 @@
+{
+  "site": {
+    "title": "Crestwood Staff Christmas Party",
+    "tagline": "Everything your team needs to plan and cost the Crestwood staff Christmas party.",
+    "curveballLabel": "Update from the client",
+    "timerLabel": "Time remaining"
+  },
+
+  "nav": [
+    { "label": "Client pack", "href": "/client" },
+    { "label": "Previous parties", "href": "/previous" },
+    { "label": "Supplier pack", "href": "/suppliers" },
+    { "label": "T Level task", "href": "/tlevel" },
+    { "label": "Unit 3 finance task", "href": "/unit3" }
+  ],
+
+  "client": {
+    "title": "Crestwood Staff Christmas Party: Client Pack",
+    "sections": [
+      {
+        "heading": "The client",
+        "blocks": [
+          { "type": "p", "text": "The Crestwood is a 90-room seafront hotel in Bexhill, owned by Crestwood Hospitality. It employs 150 staff across nine departments and is open 24 hours a day, every day of the year." }
+        ]
+      },
+      {
+        "heading": "The brief",
+        "blocks": [
+          { "type": "p", "text": "From Helen Marsh, General Manager:" },
+          { "type": "quote", "text": "Our staff survey this autumn showed low morale and high turnover. I want a Christmas party that every department feels was planned for them. It can be local or in London. You have £6,000." },
+          { "type": "list", "items": [
+            "150 staff. In the staff survey, 120 (80%) said they would go.",
+            "Budget: £6,000. All prices in this pack include VAT.",
+            "Every Friday and Saturday in December is fully booked with weddings and Christmas parties.",
+            "The hotel never closes. Around 30 staff will be on shift whatever date is chosen.",
+            "About 10% of those going say they will drink alcohol.",
+            "Two kitchen apprentices are 17.",
+            "HMRC rule: a staff party is tax-free for employees if it is annual, open to all staff, and costs £150 or less per head including VAT. If it costs even £1 more per head, the whole cost becomes a taxable benefit, not just the extra."
+          ] }
+        ]
+      },
+      {
+        "heading": "Staff profile",
+        "blocks": [
+          { "type": "table",
+            "headers": ["Department", "Staff", "Said yes", "Working pattern"],
+            "numeric": [1, 2],
+            "rows": [
+              ["Front of House", "18", "15", "24/7 rota, three shifts"],
+              ["Housekeeping", "32", "22", "7am to 3pm, many part-time"],
+              ["Kitchen", "24", "19", "Split shifts, late finishes"],
+              ["Restaurant and Bar", "26", "22", "Evenings and weekends, many part-time"],
+              ["Events and Conference", "12", "10", "Weddings most December weekends"],
+              ["Night team", "10", "6", "10pm to 7am"],
+              ["Maintenance", "8", "7", "Days, one person always on call"],
+              ["Spa and Leisure", "10", "9", "7am to 9pm rota"],
+              ["Management and Admin", "10", "10", "Office hours"]
+            ],
+            "foot": ["Total", "150", "120", ""]
+          }
+        ]
+      },
+      {
+        "heading": "Survey results",
+        "blocks": [
+          { "type": "p", "text": "Survey results from the 120 going:" },
+          { "type": "list", "items": [
+            "Location: 52% prefer local, 31% prefer London, 17% no preference.",
+            "Dietary: 14 vegetarian, 5 vegan, 9 halal, 4 gluten-free, 2 nut allergy (1 severe).",
+            "12 will drink alcohol.",
+            "1 wheelchair user.",
+            "41 do not drive.",
+            "30 would bring a partner if allowed, paying for them themselves."
+          ] }
+        ]
+      },
+      {
+        "heading": "Staff comments",
+        "blocks": [ { "type": "comments" } ]
+      },
+      {
+        "heading": "Suppliers and past events",
+        "blocks": [
+          { "type": "p", "text": "Suppliers and prices are in the [Supplier pack](/suppliers). Records and staff feedback from previous Christmas parties are in [Previous parties](/previous)." }
+        ]
+      }
+    ],
+
+    "departments": [
+      "Front of House",
+      "Housekeeping",
+      "Kitchen",
+      "Restaurant and Bar",
+      "Events and Conference",
+      "Night team",
+      "Maintenance",
+      "Spa and Leisure",
+      "Management and Admin"
+    ],
+
+    "statuses": ["going", "not sure", "not going"],
+
+    "comments": [
+      { "name": "Maria Kowalska", "role": "Housekeeping Supervisor", "department": "Housekeeping", "status": "going", "comment": "Most of my team finish at 3pm and start at 7am. If it's an evening do on a weeknight, half of them will leave by 9 because they're back in at 7. Can whoever's on the morning after start at 9 instead?" },
+      { "name": "Ana Ferreira", "role": "Room Attendant (part-time)", "department": "Housekeeping", "status": "not sure", "comment": "I don't drive and the last bus to Sidley is too early. If there's no transport home I can't come. Simple as that." },
+      { "name": "Grace Okafor", "role": "Room Attendant", "department": "Housekeeping", "status": "going", "comment": "Please not London. That's a whole day on a coach and I have two kids. Something local, finishing by 11, and I'm there." },
+      { "name": "Joanne Pitt", "role": "Room Attendant", "department": "Housekeeping", "status": "not going", "comment": "Every year it's planned around the restaurant lot. We hear about it two weeks before and the rota's already done. I'll pass." },
+      { "name": "Fatima Rahman", "role": "Laundry Assistant", "department": "Housekeeping", "status": "going", "comment": "I don't drink and I'd like halal food that's actually labelled, not 'the chicken is probably fine'. Last year I ate crisps." },
+      { "name": "Bogdan Ionescu", "role": "Room Attendant", "department": "Housekeeping", "status": "going", "comment": "London would be amazing. Some of us have never been. One day, the company pays, why not?" },
+      { "name": "Sue Hennessey", "role": "Head Housekeeper", "department": "Housekeeping", "status": "going", "comment": "Whatever you pick, tell us the date by mid-December so I can build the rota. And make sure agency cover is booked. I'm not leaving rooms unturned." },
+      { "name": "Callum Reid", "role": "Head Chef", "department": "Kitchen", "status": "going", "comment": "Not a Friday or Saturday. We cook for everyone else's parties all December. And I'd rather someone else cooked for us, so not our own kitchen." },
+      { "name": "Priya Nair", "role": "Sous Chef", "department": "Kitchen", "status": "going", "comment": "If it's at the hotel, the kitchen team will end up checking on the caterer all night. We won't switch off. Somewhere else, please." },
+      { "name": "Liam Doherty", "role": "Commis Chef", "department": "Kitchen", "status": "going", "comment": "Do something, don't just sit and eat. Bowling, casino, karaoke, anything. A buffet and a DJ isn't a party." },
+      { "name": "Jayden Morris", "role": "Kitchen Apprentice (17)", "department": "Kitchen", "status": "going", "comment": "I'm 17, so if it's somewhere with an over-18 rule I can't get in. That happened at my last job's party." },
+      { "name": "Tomasz Nowak", "role": "Kitchen Porter", "department": "Kitchen", "status": "not going", "comment": "I work Thursday nights at another job. If it's a Thursday I can't come. Sunday or Monday would work." },
+      { "name": "Elena Petrova", "role": "Pastry Chef", "department": "Kitchen", "status": "going", "comment": "I have a severe nut allergy. I need to speak to whoever is catering, not just tick a box on a form." },
+      { "name": "Danny Clarke", "role": "Bar Supervisor", "department": "Restaurant and Bar", "status": "going", "comment": "I'm one of the few who drinks, and honestly a couple of drink tokens is fine. Don't do a free bar. It's not worth the hassle." },
+      { "name": "Chloe Bennett", "role": "Waiter (part-time)", "department": "Restaurant and Bar", "status": "going", "comment": "London! We never do anything exciting. Even if we have to chip in a bit, I'd pay." },
+      { "name": "Ahmed Hassan", "role": "Restaurant Supervisor", "department": "Restaurant and Bar", "status": "going", "comment": "Most of us don't drink. Make the activity the main thing, not the bar." },
+      { "name": "Megan Holt", "role": "Waiter", "department": "Restaurant and Bar", "status": "going", "comment": "Can we bring partners? Even if we pay for them. Mine always gets left at home." },
+      { "name": "Sam Turner", "role": "Barista", "department": "Restaurant and Bar", "status": "not sure", "comment": "I'm only on 16 hours a week. If we're asked to pay anything towards it, I probably won't go." },
+      { "name": "Rosa Martinez", "role": "Restaurant Manager", "department": "Restaurant and Bar", "status": "going", "comment": "Whatever night it is, the restaurant still opens. I need to know which of my team are working it and how they're being looked after." },
+      { "name": "Oliver Grant", "role": "Front Office Manager", "department": "Front of House", "status": "going", "comment": "Reception is 24/7. Someone has to be on the desk. Those people should get something, even a separate lunch." },
+      { "name": "Hannah Liu", "role": "Receptionist", "department": "Front of House", "status": "going", "comment": "A weekday in January is fine. Everyone's skint in December and January is dead here anyway." },
+      { "name": "Kwame Asante", "role": "Concierge", "department": "Front of House", "status": "going", "comment": "I use a wheelchair. The coach needs a lift or I need a taxi. And check the venue's actual access, not just what the website says." },
+      { "name": "Beth Collins", "role": "Receptionist (part-time)", "department": "Front of House", "status": "not sure", "comment": "I'd only come if I know people. Can we mix departments at tables? I barely know anyone outside reception." },
+      { "name": "Ravi Patel", "role": "Events Coordinator", "department": "Events and Conference", "status": "going", "comment": "We run parties for a living. Please don't give us a cheaper version of what we sell to clients. Do something different." },
+      { "name": "Lucy Shaw", "role": "Events Assistant", "department": "Events and Conference", "status": "going", "comment": "January please. We have weddings nearly every weekend in December." },
+      { "name": "Mark Fenwick", "role": "Events Manager", "department": "Events and Conference", "status": "going", "comment": "I'll share supplier contacts, but I'm not organising it. I want to be a guest for once." },
+      { "name": "Dariusz Zielinski", "role": "Night Manager", "department": "Night team", "status": "going", "comment": "The night team never get included. If the party's in the evening, my lot are working. Do something for us, like a breakfast after a shift." },
+      { "name": "Kofi Mensah", "role": "Night Porter", "department": "Night team", "status": "not going", "comment": "A lunchtime thing would work for me. Evenings I'm working or asleep." },
+      { "name": "Irene Walsh", "role": "Night Auditor", "department": "Night team", "status": "going", "comment": "I'll swap a shift to come, but someone has to cover me, and night cover is hard to find." },
+      { "name": "Paul Ricketts", "role": "Night Porter", "department": "Night team", "status": "not going", "comment": "Not bothered, to be honest. Just give us the money as a bonus." },
+      { "name": "Steve Barker", "role": "Maintenance Supervisor", "department": "Maintenance", "status": "going", "comment": "Someone has to be on call for the building. I'll do it if I get a day off in lieu." },
+      { "name": "Gary Mills", "role": "Maintenance Technician", "department": "Maintenance", "status": "going", "comment": "Something local. I'm not sitting on a coach for two hours each way to stand in a queue." },
+      { "name": "Jess Ward", "role": "Spa Therapist", "department": "Spa and Leisure", "status": "going", "comment": "A healthy food option please, not everything fried. A few of us would rather have an activity than a disco." },
+      { "name": "Nadia Karimi", "role": "Spa Receptionist", "department": "Spa and Leisure", "status": "going", "comment": "I'm vegan. Last year the vegan option was a bowl of salad leaves." },
+      { "name": "Tyler Brooks", "role": "Leisure Attendant", "department": "Spa and Leisure", "status": "going", "comment": "London. Ice skating, Winter Wonderland, something that feels like an actual treat." },
+      { "name": "Helen Marsh", "role": "General Manager", "department": "Management and Admin", "status": "going", "comment": "This is about people feeling valued, not about the venue. I want every department to feel it was planned for them." },
+      { "name": "David Okoye", "role": "Finance Manager", "department": "Management and Admin", "status": "going", "comment": "£6,000 is the budget, full stop. I want costs per head, a contingency, and nothing that takes us over the £150 HMRC limit." },
+      { "name": "Claire Simmons", "role": "HR Manager", "department": "Management and Admin", "status": "going", "comment": "We have two under-18s and a duty of care. Clear alcohol policy, transport home for everyone, and a named manager in charge on the night." },
+      { "name": "James Whitfield", "role": "Sales Manager", "department": "Management and Admin", "status": "going", "comment": "If it's in our own function room, we lose a paying booking that night. That has a cost too." },
+      { "name": "Amira Haddad", "role": "Payroll and Admin", "department": "Management and Admin", "status": "going", "comment": "If staff are paying anything, tell me now. Taking money through payroll needs their written consent and a month's notice." }
+    ]
+  },
+
+  "previous": {
+    "title": "Previous Christmas parties"
+  },
+
+  "suppliers": {
+    "title": "Supplier pack",
+    "note": "Prices include VAT. \"Published\" means the supplier's own price, with the year. \"UK market average\" is a typical national price. \"Estimate\" is a typical price where the supplier doesn't publish one.",
+    "priceTypes": ["Published", "UK market average", "Estimate"]
+  },
+
+  "tlevel": {
+    "title": "T Level task: plan the party",
+    "sections": [
+      {
+        "blocks": [
+          { "type": "p", "text": "Coastal Ventures Group's events team has been hired by Crestwood Hospitality to plan the staff Christmas party. Everything you need is in the [Client pack](/client), [Previous parties](/previous) and [Supplier pack](/suppliers). You pitch your plan to the client in one hour." }
+        ]
+      },
+      {
+        "heading": "Roles",
+        "blocks": [
+          { "type": "roles", "items": [
+            { "role": "Project Manager", "text": "objective, scope and Gantt chart. Chairs the team, keeps time and opens the pitch." },
+            { "role": "Finance Lead", "text": "the budget." },
+            { "role": "Stakeholder and Comms Lead", "text": "stakeholder analysis and communications." },
+            { "role": "Operations Lead", "text": "venue, date, timings, transport and food." },
+            { "role": "Risk and Compliance Lead", "text": "the risk log, legal and policy issues, and an issue log for anything that changes during the hour." }
+          ] },
+          { "type": "p", "text": "In a team of four, the Operations Lead also takes risk and compliance." }
+        ]
+      },
+      {
+        "heading": "What you hand in",
+        "blocks": [
+          { "type": "list", "items": [
+            "A plan-on-a-page: one slide in your team's Teams folder.",
+            "A costed budget.",
+            "A Mendelow grid.",
+            "Projected attendance, with your reasoning.",
+            "A risk log with RAG ratings, and an issue log.",
+            "A 3-minute pitch in which every role speaks."
+          ] }
+        ]
+      },
+      {
+        "heading": "How you are judged",
+        "blocks": [
+          { "type": "list", "items": [
+            "How many staff your plan would actually get to the party, and how you know.",
+            "Whether the budget is accurate and would survive things going wrong.",
+            "Your risk log and how you dealt with changes during the hour.",
+            "The pitch, and your answers to the client's questions."
+          ] }
+        ]
+      }
+    ]
+  },
+
+  "unit3": {
+    "title": "Unit 3 task: the party finances",
+    "sections": [
+      {
+        "blocks": [
+          { "type": "p", "text": "You are Crestwood's finance team. David Okoye, Finance Manager, wants a costed recommendation for the staff Christmas party, with the numbers to back it up. The brief and staff views are in the [Client pack](/client), past events in [Previous parties](/previous), and suppliers and prices in the [Supplier pack](/suppliers). The extra financial data you need is below. You present to the Finance Manager in one hour." }
+        ]
+      },
+      {
+        "heading": "Roles",
+        "blocks": [
+          { "type": "roles", "items": [
+            { "role": "Finance Director", "text": "chairs the team, keeps time, makes the final recommendation and opens the presentation." },
+            { "role": "Management Accountant", "text": "Task 1." },
+            { "role": "Break-even Analyst", "text": "Task 2." },
+            { "role": "Cash Flow Analyst", "text": "Task 3." },
+            { "role": "Compliance Analyst", "text": "Task 4." }
+          ] },
+          { "type": "p", "text": "In a team of four, the Finance Director also takes Task 4." }
+        ]
+      },
+      {
+        "heading": "Extra financial data",
+        "blocks": [
+          { "type": "h3", "text": "Plus-one tickets" },
+          { "type": "p", "text": "The General Manager wants to let staff bring a partner for a ticket price of £35. A plus-one costs the same in food and drink per person as a member of staff at that venue. Extra fixed costs if plus-ones are allowed:" },
+          { "type": "table",
+            "headers": ["Extra cost if plus-ones are allowed", "Detail"],
+            "rows": [
+              ["Door and security staff", "2 extra officers for 6 hours (rate in the Supplier pack)"],
+              ["Transport", "Any extra seats, coaches or tickets the plus-ones need"]
+            ]
+          },
+          { "type": "p", "text": "The staff survey says 30 people would bring a partner." },
+          { "type": "h3", "text": "Budget release" },
+          { "type": "p", "text": "The £6,000 is released into the events budget in two parts: £3,000 in December and £3,000 in January. The opening balance in December is £0." },
+          { "type": "h3", "text": "Payment terms (all suppliers)" },
+          { "type": "list", "items": [
+            "25% of all fixed costs are paid as a deposit on booking in December.",
+            "The remaining 75% of fixed costs is paid in January, before the party.",
+            "Per-person costs (food, drink, activities) are invoiced on final numbers after the party and paid in February.",
+            "Any staff contributions would be taken through January payroll."
+          ] }
+        ]
+      },
+      {
+        "heading": "Tasks",
+        "blocks": [
+          { "type": "task", "label": "Task 1: Costing.", "text": "Using the Supplier pack, build three realistic options for the party. For each, classify every cost as fixed or variable, then calculate the total cost and cost per head. Decide which options Crestwood can afford and justify your decision." },
+          { "type": "task", "label": "Task 2: Break-even.", "text": "For a plus-one scheme on your recommended option, calculate the contribution per plus-one ticket, the break-even number of plus-ones, and the profit or loss if 30 plus-ones are sold. Calculate the margin of safety at 30 tickets. If the scheme does not break even at 30, calculate the ticket price it would need." },
+          { "type": "task", "label": "Task 3: Cash flow forecast.", "text": "Produce a cash flow forecast for December, January and February for your recommended option. Explain what it shows and what Crestwood should do about it." },
+          { "type": "task", "label": "Task 4: Compliance and contributions.", "text": "Check every option against the HMRC £150 rule. For any option Crestwood can't afford, calculate what each member of staff attending would have to pay to make it affordable, and judge whether that is realistic." },
+          { "type": "task", "label": "Task 5: Recommendation.", "text": "A 3-minute presentation to the Finance Manager. Recommend one option and justify it. Every role speaks." }
+        ]
+      }
+    ]
+  },
+
+  "curveballs": [
+    { "id": "wedding", "audience": "both", "text": "A 60-room wedding has just been booked on the party date. 20 more staff must work, so attendance falls to 100. Venue and coach costs don't change." },
+    { "id": "coach", "audience": "tlevel", "text": "The coach firm can't return after 11.30pm. Either finish earlier or pay the later-return supplement." },
+    { "id": "caterer", "audience": "unit3", "text": "The caterer has raised food prices by £2 per person across all options." }
+  ]
+}

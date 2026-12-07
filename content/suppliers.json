@@ -1,0 +1,5 @@
+[
+  { "id": "S01", "category": "PLACEHOLDER", "supplier": "Placeholder: replace content/suppliers.json with the supplied 93-entry file", "location": "Bexhill", "included": "Sample entry so the page renders", "price": "£0 per person", "notes": "Not real data.", "price_type": "Published", "url": "https://example.com" },
+  { "id": "S02", "category": "PLACEHOLDER", "supplier": "Placeholder entry two", "location": "London", "included": "Sample entry", "price": "£0", "notes": "Not real data.", "price_type": "UK market average", "url": "" },
+  { "id": "S03", "category": "PLACEHOLDER", "supplier": "Placeholder entry three", "location": "Hastings", "included": "Sample entry", "price": "£0", "notes": "Not real data.", "price_type": "Estimate", "url": "" }
+]

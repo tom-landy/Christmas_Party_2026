@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: crestwood-christmas-party
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: TEACHER_PASSWORD
+        sync: false
