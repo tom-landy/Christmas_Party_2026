@@ -46,7 +46,7 @@ function timerSnapshot() {
 function releasedCurveballs(audience) {
   const allowed = {
     both: ['both'],
-    tlevel: ['both', 'tlevel'],
+    main: ['both', 'main'],
     unit3: ['both', 'unit3'],
   }[audience];
   return readContent()
@@ -327,14 +327,16 @@ ${cards}
   );
 });
 
-app.get('/tlevel', (req, res) => {
+app.get('/tlevel', (req, res) => res.redirect(301, '/main'));
+
+app.get('/main', (req, res) => {
   const c = readContent();
   res.send(
     layout(c, {
-      title: c.tlevel.title,
-      active: '/tlevel',
-      audience: 'tlevel',
-      body: `<h1>${esc(c.tlevel.title)}</h1>\n${renderSections(c.tlevel.sections, {})}`,
+      title: c.main.title,
+      active: '/main',
+      audience: 'main',
+      body: `<h1>${esc(c.main.title)}</h1>\n${renderSections(c.main.sections, {})}`,
     })
   );
 });
@@ -371,7 +373,7 @@ app.get('/teacher', (req, res) => {
   res.set('X-Robots-Tag', 'noindex, nofollow');
   const c = readContent();
 
-  const audienceLabel = { both: 'Both classes', tlevel: 'T Level only', unit3: 'Unit 3 only' };
+  const audienceLabel = { both: 'All student pages', main: 'Main task page only', unit3: 'Unit 3 task page only' };
   const curveballs = c.curveballs
     .map(
       (cb) => `<li class="card curveball" data-id="${esc(cb.id)}">

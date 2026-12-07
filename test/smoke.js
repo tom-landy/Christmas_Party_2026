@@ -15,7 +15,7 @@ const CURVEBALL_TEXT = {
   coach: "The coach firm can't return after 11.30pm",
   caterer: 'The caterer has raised food prices by £2',
 };
-const STUDENT_PAGES = ['/', '/client', '/previous', '/suppliers', '/tlevel', '/unit3'];
+const STUDENT_PAGES = ['/', '/client', '/previous', '/suppliers', '/main', '/unit3'];
 const PUBLIC_PAGES = STUDENT_PAGES.concat(['/teacher']);
 
 const server = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
@@ -39,7 +39,7 @@ async function text(p, opts) {
 }
 
 async function publicLeakCheck(label) {
-  for (const p of STUDENT_PAGES.concat(['/api/curveballs', '/api/timer', '/api/curveballs?audience=tlevel', '/api/curveballs?audience=unit3'])) {
+  for (const p of STUDENT_PAGES.concat(['/api/curveballs', '/api/timer', '/api/curveballs?audience=main', '/api/curveballs?audience=unit3'])) {
     const { body } = await text(p);
     for (const phrase of TEACHER_ONLY) {
       assert(!body.includes(phrase), `${label}: ${p} leaks teacher text "${phrase}"`);
@@ -72,7 +72,7 @@ async function run() {
   console.log('ok  no em-dashes or en-dashes');
 
   await publicLeakCheck('before release');
-  assert.deepStrictEqual(await curveballsFor('tlevel'), [], 'nothing released yet');
+  assert.deepStrictEqual(await curveballsFor('main'), [], 'nothing released yet');
   console.log('ok  teacher notes not on any student page or API');
 
   // No student page links to the teacher page.
@@ -80,6 +80,8 @@ async function run() {
     const { body } = await text(p);
     assert(!body.includes('href="/teacher'), `${p} should not link to /teacher`);
   }
+  const old = await fetch(BASE + '/tlevel', { redirect: 'manual' });
+  assert.strictEqual(old.headers.get('location'), '/main', 'old /tlevel link redirects');
   const teacherPage = await text('/teacher');
   assert(teacherPage.body.includes('What strong teams spot'), 'teacher page shows notes');
   assert(teacherPage.headers.get('x-robots-tag').includes('noindex'), 'teacher page asks search engines not to index it');
@@ -92,21 +94,21 @@ async function run() {
       body: JSON.stringify(body),
     }).then((r) => r.json());
 
-  // Release the T Level-only curveball.
+  // Release the Main task-only curveball.
   await post('release', { id: 'coach' });
-  assert.deepStrictEqual(await curveballsFor('tlevel'), ['coach']);
+  assert.deepStrictEqual(await curveballsFor('main'), ['coach']);
   assert.deepStrictEqual(await curveballsFor('unit3'), []);
   assert.deepStrictEqual(await curveballsFor('both'), []);
-  console.log('ok  tlevel curveball reaches /tlevel only');
+  console.log('ok  main curveball reaches /main only');
 
   await post('release', { id: 'caterer' });
-  assert.deepStrictEqual(await curveballsFor('tlevel'), ['coach']);
+  assert.deepStrictEqual(await curveballsFor('main'), ['coach']);
   assert.deepStrictEqual(await curveballsFor('unit3'), ['caterer']);
   assert.deepStrictEqual(await curveballsFor('both'), []);
   console.log('ok  unit3 curveball reaches /unit3 only');
 
   await post('release', { id: 'wedding' });
-  assert.deepStrictEqual(await curveballsFor('tlevel'), ['coach', 'wedding']);
+  assert.deepStrictEqual(await curveballsFor('main'), ['coach', 'wedding']);
   assert.deepStrictEqual(await curveballsFor('unit3'), ['caterer', 'wedding']);
   assert.deepStrictEqual(await curveballsFor('both'), ['wedding']);
   console.log('ok  both curveball reaches every student page');
@@ -117,14 +119,14 @@ async function run() {
   await publicLeakCheck('after release');
 
   await post('clear', {});
-  assert.deepStrictEqual(await curveballsFor('tlevel'), []);
+  assert.deepStrictEqual(await curveballsFor('main'), []);
   const afterClear = await text('/api/curveballs');
   for (const t of Object.values(CURVEBALL_TEXT)) assert(!afterClear.body.includes(t));
   console.log('ok  clear removes all curveballs');
 
   // Curveball text is not in server-rendered student pages (only arrives via the API).
   await post('release', { id: 'coach' });
-  for (const p of ['/client', '/unit3', '/tlevel']) {
+  for (const p of ['/client', '/unit3', '/main']) {
     const { body } = await text(p);
     assert(!body.includes(CURVEBALL_TEXT.coach), `${p} should not contain curveball text in its HTML`);
   }

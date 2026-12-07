@@ -13,7 +13,7 @@
     { "label": "Client pack", "href": "/client" },
     { "label": "Previous parties", "href": "/previous" },
     { "label": "Supplier pack", "href": "/suppliers" },
-    { "label": "T Level task", "href": "/tlevel" },
+    { "label": "Main task", "href": "/main" },
     { "label": "Unit 3 finance task", "href": "/unit3" }
   ],
 
@@ -157,8 +157,8 @@
     "priceTypes": ["Published", "UK market average", "Estimate"]
   },
 
-  "tlevel": {
-    "title": "T Level task: plan the party",
+  "main": {
+    "title": "Main task: plan the party",
     "sections": [
       {
         "blocks": [
@@ -265,7 +265,7 @@
 
   "curveballs": [
     { "id": "wedding", "audience": "both", "text": "A 60-room wedding has just been booked on the party date. 20 more staff must work, so attendance falls to 100. Venue and coach costs don't change." },
-    { "id": "coach", "audience": "tlevel", "text": "The coach firm can't return after 11.30pm. Either finish earlier or pay the later-return supplement." },
+    { "id": "coach", "audience": "main", "text": "The coach firm can't return after 11.30pm. Either finish earlier or pay the later-return supplement." },
     { "id": "caterer", "audience": "unit3", "text": "The caterer has raised food prices by £2 per person across all options." }
   ]
 }

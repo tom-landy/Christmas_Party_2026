@@ -30,7 +30,7 @@
 body.section-client    { --accent: var(--teal);  --accent-soft: var(--foam); }
 body.section-previous  { --accent: var(--plum);  --accent-soft: var(--plum-soft); }
 body.section-suppliers { --accent: var(--coral); --accent-soft: var(--coral-soft); }
-body.section-tlevel    { --accent: var(--gold);  --accent-ink: var(--navy); --accent-soft: var(--gold-soft); }
+body.section-main    { --accent: var(--gold);  --accent-ink: var(--navy); --accent-soft: var(--gold-soft); }
 body.section-unit3     { --accent: var(--green); --accent-soft: var(--green-soft); }
 body.section-teacher   { --accent: var(--navy);  --accent-soft: var(--sand); }
 
@@ -67,7 +67,7 @@ main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
 .site-header nav li { --c: var(--teal-light); }
 .site-header nav .nav-previous  { --c: #C57AB4; }
 .site-header nav .nav-suppliers { --c: #F07A63; }
-.site-header nav .nav-tlevel    { --c: var(--gold); }
+.site-header nav .nav-main    { --c: var(--gold); }
 .site-header nav .nav-unit3     { --c: #5DBB8A; }
 .site-header nav a {
   display: flex; align-items: center; gap: 0.5rem; white-space: nowrap;
@@ -138,7 +138,7 @@ main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
 .big-button .arrow { font-size: 1.5rem; }
 .btn-previous  { --bg: var(--plum); }
 .btn-suppliers { --bg: var(--coral); }
-.btn-tlevel    { --bg: var(--gold); --fg: var(--navy); }
+.btn-main    { --bg: var(--gold); --fg: var(--navy); }
 .btn-unit3     { --bg: var(--green); }
 @media (min-width: 66rem) {
   .big-buttons { grid-template-columns: repeat(5, 1fr); }
@@ -150,7 +150,7 @@ main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
 
 li { margin: 0.3em 0; }
 li::marker { color: var(--accent); }
-body.section-tlevel li::marker { color: #9A6B10; }
+body.section-main li::marker { color: #9A6B10; }
 .brief-quote, .prose blockquote {
   margin: 1rem 0; padding: 1rem 1.25rem; border-left: 6px solid var(--accent); background: var(--accent-soft);
   border-radius: 0 var(--radius) var(--radius) 0; font-family: var(--display); font-size: 1.2rem;

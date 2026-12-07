@@ -26,11 +26,11 @@ Everything is in `content/`. Pages read these files on every request, so locally
 
 | File | What it holds |
 |---|---|
-| `content.json` | Client pack (brief, staff profile, survey, staff comments), T Level task, Unit 3 task, curveball wording, landing text |
+| `content.json` | Client pack (brief, staff profile, survey, staff comments), Main task (both classes), Unit 3 finance task, curveball wording, landing text |
 | `suppliers.json` | Supplier pack. Fields: id, category, supplier, location, included, price, notes, price_type, url |
 | `previous.md` | Previous parties page (Markdown) |
 | `teacher.md` | Teacher notes and answer tables (Markdown). Only ever shown on `/teacher` |
 
 In `content.json` text, `**bold**` and `[link text](/suppliers)` work. Category and price-type filter chips are built from `suppliers.json`, so a new category appears on its own. `price` can be a number (shown as £) or a string.
 
-The hotel's colours are CSS variables at the top of `public/css/style.css`. The logo is `public/img/crestwood-mark.svg`. Each section has its own colour (Client pack teal, Previous parties plum, Supplier pack coral, T Level gold, Unit 3 green), set in the `body.section-*` rules.
+The hotel's colours are CSS variables at the top of `public/css/style.css`. The logo is `public/img/crestwood-mark.svg`. Each section has its own colour (Client pack teal, Previous parties plum, Supplier pack coral, Main task gold, Unit 3 green), set in the `body.section-*` rules.
