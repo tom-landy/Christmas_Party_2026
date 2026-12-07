@@ -278,8 +278,7 @@ app.get('/suppliers', (req, res) => {
   const groupOf = (t) => known.find((k) => String(t || '').startsWith(k)) || String(t || '');
   const priceTypes = [...known, ...new Set(suppliers.map((s) => groupOf(s.price_type)).filter((t) => t && !known.includes(t)))];
 
-  const cards = suppliers
-    .map((s) => {
+  const card = (s) => {
       const name = s.url
         ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.supplier)}</a>`
         : esc(s.supplier);
@@ -288,13 +287,28 @@ app.get('/suppliers', (req, res) => {
       const dash = '<span class="none">None listed</span>';
       // Every card has the same six sections in the same order so rows line up across the grid.
       return `<article class="card supplier ${colourClass(categories.indexOf(s.category))}" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
-  <div class="supplier-top"><span class="supplier-id">${esc(s.id)}</span><span class="supplier-cat">${esc(s.category)}</span></div>
-  <h2 class="supplier-name">${name}</h2>
+  <div class="supplier-top"><span class="supplier-id">${esc(s.id)}</span></div>
+  <h3 class="supplier-name">${name}</h3>
   <p class="supplier-field"><span class="field">Location</span>${s.location ? esc(s.location) : dash}</p>
   <p class="supplier-field"><span class="field">Included</span>${s.included ? esc(s.included) : dash}</p>
   <div class="supplier-price"><span class="price">${esc(formatPrice(s.price)) || dash}</span><span class="price-type">${esc(s.price_type || '')}</span></div>
   <p class="supplier-field notes"><span class="field">Notes</span>${s.notes ? esc(s.notes) : dash}</p>
 </article>`;
+  };
+
+  // One section per category, in the order categories first appear, cards in ID order.
+  const sections = categories
+    .map((cat, i) => {
+      const items = suppliers.filter((s) => s.category === cat);
+      return `<section class="supplier-section ${colourClass(i)}" data-section aria-labelledby="cat-${i + 1}">
+  <header class="section-head">
+    <h2 id="cat-${i + 1}">${esc(cat)}</h2>
+    <span class="section-count"><span data-section-count>${items.length}</span> suppliers</span>
+  </header>
+  <div class="card-grid supplier-grid">
+${items.map(card).join('\n')}
+  </div>
+</section>`;
     })
     .join('\n');
 
@@ -315,8 +329,8 @@ app.get('/suppliers', (req, res) => {
   </div>
   <p class="count" aria-live="polite"><span data-count>${suppliers.length}</span> of ${suppliers.length} suppliers shown</p>
 </div>
-<div class="card-grid supplier-grid" data-list="suppliers">
-${cards}
+<div data-list="suppliers">
+${sections}
 </div>
 <p class="empty" data-empty hidden>No suppliers match. Try a different filter or search.</p>`,
     })

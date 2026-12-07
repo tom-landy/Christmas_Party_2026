@@ -257,7 +257,6 @@ input[type="search"] {
   letter-spacing: 0.03em;
   flex: none;
 }
-.supplier-cat { font-size: 0.85rem; font-weight: 700; color: var(--muted); text-align: right; padding-top: 0.25rem; line-height: 1.3; }
 .supplier-name { font-size: 1.15rem; border: 0; padding: 0; display: block; min-width: 0; }
 .field {
   display: block;
@@ -299,9 +298,28 @@ input[type="search"] {
 .chip[class*="cat-"][aria-pressed="true"]::before { background: #fff; }
 .card[class*="cat-"] { border-top-color: var(--cat); }
 .card[class*="cat-"] .supplier-id { background: var(--cat); }
-.card[class*="cat-"] .supplier-cat, .card[class*="cat-"] .dept { color: var(--cat); }
+.card[class*="cat-"] .dept { color: var(--cat); }
 .card[class*="cat-"] .supplier-price { background: var(--cat-soft); border-left-color: var(--cat); }
 .dept { margin: 0.1rem 0 0 !important; font-size: 0.85rem; font-weight: 700; }
+
+/* ---------- supplier category sections ---------- */
+.supplier-section {
+  margin: 2.5rem 0 0;
+  background: var(--cat-soft);
+  border: 2px solid var(--cat);
+  border-radius: var(--radius);
+  padding: 0 1rem 1rem;
+}
+.supplier-section[hidden] { display: none; }
+.section-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem;
+  background: var(--cat); color: #fff;
+  margin: 0 -1rem 1rem; padding: 0.8rem 1rem;
+  border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
+}
+.section-head h2 { margin: 0; padding: 0; border: 0; color: #fff; font-size: 1.35rem; display: block; }
+.section-count { font-weight: 700; background: rgba(255,255,255,0.18); padding: 0.2rem 0.7rem; border-radius: 999px; white-space: nowrap; }
+.supplier-section .card { border-top-width: 1px; border-top-color: var(--line); }
 
 /* ---------- teacher ---------- */
 
@@ -363,6 +381,10 @@ input[type="search"] {
   .card-grid { display: block; }
   .card { break-inside: avoid; margin-bottom: 0.5rem; box-shadow: none; }
   .supplier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .supplier-section { background: none; border: 0; padding: 0; break-before: auto; }
+  .section-head { background: none; color: #000; border-bottom: 2px solid #000; margin: 1rem 0 0.5rem; padding: 0 0 0.25rem; }
+  .section-head h2 { color: #000; }
+  .section-count { background: none; }
   .supplier-grid .supplier { margin: 0; }
   .table-wrap { overflow: visible; }
   th, td { white-space: normal; }

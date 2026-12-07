@@ -1,10 +1,11 @@
-// Chip filters and text search for comment and supplier cards.
+// Chip filters and text search for comment and supplier cards (suppliers are grouped in category sections).
 // Each chip group is single-select. Cards carry data-<group> attributes.
 (function () {
   var root = document.querySelector('[data-filter-root]');
   if (!root) return;
   var list = document.querySelector('[data-list]');
-  var cards = Array.prototype.slice.call(list.children);
+  var cards = Array.prototype.slice.call(list.querySelectorAll('.card'));
+  var sections = Array.prototype.slice.call(list.querySelectorAll('[data-section]'));
   var countEl = root.querySelector('[data-count]');
   var emptyEl = document.querySelector('[data-empty]');
   var search = root.querySelector('input[type="search"]');
@@ -26,6 +27,13 @@
       if (ok) shown++;
     });
     countEl.textContent = shown;
+    // Hide a category section when none of its cards match, and update its count.
+    sections.forEach(function (sec) {
+      var n = sec.querySelectorAll('.card:not([hidden])').length;
+      sec.hidden = n === 0;
+      var c = sec.querySelector('[data-section-count]');
+      if (c) c.textContent = n;
+    });
     if (emptyEl) emptyEl.hidden = shown !== 0;
   }
 

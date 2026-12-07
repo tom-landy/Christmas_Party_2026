@@ -1640,11 +1640,11 @@
  },
  {
   "category": "Staff, safety and extras",
-  "supplier": "Lost function room booking",
-  "location": "The Crestwood, Bexhill",
-  "included": "Income lost if the Sovereign Suite hosts the party",
-  "price": "About £2,500 in lost revenue",
-  "notes": "Not paid to a supplier, but a real cost to the hotel.",
+  "supplier": "Agency night cover (night porter or night auditor)",
+  "location": "East Sussex",
+  "included": "Trained agency worker to cover one night shift, 10pm to 7am",
+  "price": "About £21 per hour",
+  "notes": "Lets a member of the night team come to the party. Night cover is hard to find in December, so book early.",
   "price_type": "Estimate",
   "url": "",
   "id": "S150"
