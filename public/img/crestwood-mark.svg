@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="The Crestwood">
+  <defs>
+    <clipPath id="inner"><circle cx="32" cy="32" r="28.5"/></clipPath>
+  </defs>
+  <circle cx="32" cy="32" r="31" fill="#0F2A3D"/>
+  <circle cx="32" cy="32" r="29.5" fill="none" stroke="#E9B44C" stroke-width="1.5"/>
+  <g clip-path="url(#inner)">
+    <g stroke="#E9B44C" stroke-width="1.6" stroke-linecap="round">
+      <line x1="32" y1="37" x2="32" y2="8"/>
+      <line x1="32" y1="37" x2="15" y2="13"/>
+      <line x1="32" y1="37" x2="49" y2="13"/>
+      <line x1="32" y1="37" x2="7" y2="25"/>
+      <line x1="32" y1="37" x2="57" y2="25"/>
+    </g>
+    <circle cx="32" cy="38" r="12" fill="#E9B44C"/>
+    <path d="M0 38 q8 -6 16 0 t16 0 t16 0 t16 0 V64 H0Z" fill="#0B6E78"/>
+    <path d="M-8 46 q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 V64 H-8Z" fill="#3FA7AE"/>
+    <path d="M0 54 q8 -5 16 0 t16 0 t16 0 t16 0 V64 H0Z" fill="#DDF1EE"/>
+  </g>
+</svg>

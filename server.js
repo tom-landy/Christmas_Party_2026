@@ -159,9 +159,14 @@ ${renderBlocks(s.blocks, ctx)}
     .join('\n');
 }
 
-function layout(c, { title, active, audience, body, scripts = [], bodyClass = '' }) {
+const slug = (href) => href.replace(/^\//, '') || 'home';
+
+function layout(c, { title, active, audience, body, hero = '', scripts = [], bodyClass = '' }) {
   const nav = c.nav
-    .map((n) => `<li><a href="${n.href}"${n.href === active ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`)
+    .map(
+      (n) =>
+        `<li class="nav-${slug(n.href)}"><a href="${n.href}"${n.href === active ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`
+    )
     .join('');
   const live = audience
     ? `<div class="live" aria-live="polite">
@@ -169,20 +174,27 @@ function layout(c, { title, active, audience, body, scripts = [], bodyClass = ''
   <div id="banners" data-label="${esc(c.site.curveballLabel)}"></div>
 </div>`
     : '';
+  const section = active ? `section-${slug(active)}` : '';
   return `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F2A3D">
 <title>${esc(title)}${title === c.site.title ? '' : ` | ${esc(c.site.title)}`}</title>
+<link rel="icon" href="/img/crestwood-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="${bodyClass}"${audience ? ` data-audience="${audience}"` : ''}>
+<body class="${[section, bodyClass].filter(Boolean).join(' ')}"${audience ? ` data-audience="${audience}"` : ''}>
 <header class="site-header">
-  <a class="site-title" href="/">${esc(c.site.title)}</a>
+  <a class="brand" href="/">
+    <img class="brand-mark" src="/img/crestwood-mark.svg" alt="" width="48" height="48">
+    <span class="brand-text"><span class="brand-name">${esc(c.site.hotelName)}</span><span class="brand-sub">${esc(c.site.eventName)}</span></span>
+  </a>
   <nav aria-label="Main"><ul>${nav}</ul></nav>
 </header>
 ${live}
+${hero}
 <main>
 ${body}
 </main>
@@ -200,17 +212,23 @@ app.get('/healthz', (req, res) => res.send('ok'));
 
 app.get('/', (req, res) => {
   const c = readContent();
-  const buttons = c.nav.map((n) => `<a class="big-button" href="${n.href}">${esc(n.label)}</a>`).join('\n');
+  const buttons = c.nav
+    .map((n) => `<a class="big-button btn-${slug(n.href)}" href="${n.href}"><span>${esc(n.label)}</span><span class="arrow" aria-hidden="true">&rarr;</span></a>`)
+    .join('\n');
   res.send(
     layout(c, {
       title: c.site.title,
       active: '/',
       bodyClass: 'home',
-      body: `<section class="hero">
-<h1>${esc(c.site.title)}</h1>
-<p class="lead">${inline(c.site.tagline)}</p>
-<div class="big-buttons">${buttons}</div>
+      hero: `<section class="hero">
+  <div class="hero-inner">
+    <img class="hero-mark" src="/img/crestwood-mark.svg" alt="" width="120" height="120">
+    <p class="hero-kicker">${esc(c.site.hotelName)}, ${esc(c.site.hotelPlace)}</p>
+    <h1>${esc(c.site.title)}</h1>
+    <p class="lead">${inline(c.site.tagline)}</p>
+  </div>
 </section>`,
+      body: `<div class="big-buttons">${buttons}</div>`,
     })
   );
 });
@@ -263,14 +281,15 @@ app.get('/suppliers', (req, res) => {
         : esc(s.supplier);
       const search = [s.supplier, s.location, s.included].join(' ').toLowerCase();
       const group = groupOf(s.price_type);
-      const typeClass = 'type-' + group.toLowerCase().replace(/[^a-z]+/g, '-');
+      const dash = '<span class="none">None listed</span>';
+      // Every card has the same six sections in the same order so rows line up across the grid.
       return `<article class="card supplier" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
   <div class="supplier-top"><span class="supplier-id">${esc(s.id)}</span><span class="supplier-cat">${esc(s.category)}</span></div>
   <h2 class="supplier-name">${name}</h2>
-  ${s.location ? `<p class="meta">${esc(s.location)}</p>` : ''}
-  ${s.included ? `<p><span class="field">Included:</span> ${esc(s.included)}</p>` : ''}
-  <p class="price-line"><span class="price">${esc(formatPrice(s.price))}</span>${s.price_type ? ` <span class="badge ${typeClass}">${esc(s.price_type)}</span>` : ''}</p>
-  ${s.notes ? `<p class="notes">${esc(s.notes)}</p>` : ''}
+  <p class="supplier-field"><span class="field">Location</span>${s.location ? esc(s.location) : dash}</p>
+  <p class="supplier-field"><span class="field">Included</span>${s.included ? esc(s.included) : dash}</p>
+  <div class="supplier-price"><span class="price">${esc(formatPrice(s.price)) || dash}</span><span class="price-type">${esc(s.price_type || '')}</span></div>
+  <p class="supplier-field notes"><span class="field">Notes</span>${s.notes ? esc(s.notes) : dash}</p>
 </article>`;
     })
     .join('\n');
@@ -300,7 +319,7 @@ app.get('/suppliers', (req, res) => {
   </div>
   <p class="count" aria-live="polite"><span data-count>${suppliers.length}</span> of ${suppliers.length} suppliers shown</p>
 </div>
-<div class="card-grid" data-list="suppliers">
+<div class="card-grid supplier-grid" data-list="suppliers">
 ${cards}
 </div>
 <p class="empty" data-empty hidden>No suppliers match. Try a different filter or search.</p>`,

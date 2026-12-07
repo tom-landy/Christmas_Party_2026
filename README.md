@@ -32,3 +32,5 @@ Everything is in `content/`. Pages read these files on every request, so locally
 | `teacher.md` | Teacher notes and answer tables (Markdown). Only ever shown on `/teacher` |
 
 In `content.json` text, `**bold**` and `[link text](/suppliers)` work. Category and price-type filter chips are built from `suppliers.json`, so a new category appears on its own. `price` can be a number (shown as £) or a string.
+
+The hotel's colours are CSS variables at the top of `public/css/style.css`. The logo is `public/img/crestwood-mark.svg`. Each section has its own colour (Client pack teal, Previous parties plum, Supplier pack coral, T Level gold, Unit 3 green), set in the `body.section-*` rules.
