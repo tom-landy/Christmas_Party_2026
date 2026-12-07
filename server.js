@@ -3,15 +3,10 @@
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const { marked } = require('marked');
 
 const PORT = process.env.PORT || 3000;
-const TEACHER_PASSWORD = process.env.TEACHER_PASSWORD || '';
 const CONTENT_DIR = path.join(__dirname, 'content');
-const SESSION_SECRET = crypto.randomBytes(32); // new on every restart, so restarts log the teacher out
-const COOKIE_NAME = 'teacher';
-const SESSION_HOURS = 12;
 
 const app = express();
 app.set('trust proxy', 1);
@@ -58,43 +53,6 @@ function releasedCurveballs(audience) {
     .curveballs.filter((c) => released.has(c.id))
     .filter((c) => !allowed || allowed.includes(c.audience))
     .map((c) => ({ id: c.id, audience: c.audience, text: c.text }));
-}
-
-// ---------- auth ----------
-
-function sign(value) {
-  return crypto.createHmac('sha256', SESSION_SECRET).update(value).digest('hex');
-}
-function makeToken() {
-  const expires = String(Date.now() + SESSION_HOURS * 3600 * 1000);
-  return `${expires}.${sign(expires)}`;
-}
-function parseCookies(header) {
-  const out = {};
-  (header || '').split(';').forEach((part) => {
-    const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
-  });
-  return out;
-}
-function safeEqual(a, b) {
-  const ab = Buffer.from(String(a));
-  const bb = Buffer.from(String(b));
-  return ab.length === bb.length && crypto.timingSafeEqual(ab, bb);
-}
-function isTeacher(req) {
-  const token = parseCookies(req.headers.cookie)[COOKIE_NAME];
-  if (!token) return false;
-  const [expires, sig] = token.split('.');
-  if (!expires || !sig || !safeEqual(sig, sign(expires))) return false;
-  return Number(expires) > Date.now();
-}
-function cookieFlags(req) {
-  return `Path=/; HttpOnly; SameSite=Lax${req.secure ? '; Secure' : ''}`;
-}
-function requireTeacher(req, res, next) {
-  if (!isTeacher(req)) return res.status(401).json({ error: 'Not signed in' });
-  next();
 }
 
 // ---------- HTML helpers ----------
@@ -389,22 +347,10 @@ app.get('/api/timer', (req, res) => {
 
 // ---------- teacher ----------
 
-function teacherLogin(c, message) {
-  const body = TEACHER_PASSWORD
-    ? `<form class="login" method="post" action="/teacher/login">
-  <label for="password">Teacher password</label>
-  <input id="password" name="password" type="password" autocomplete="current-password" required autofocus>
-  <button type="submit" class="button">Sign in</button>
-  ${message ? `<p class="error" role="alert">${esc(message)}</p>` : ''}
-</form>`
-    : `<p class="error">Teacher sign-in is turned off because TEACHER_PASSWORD is not set.</p>`;
-  return layout(c, { title: 'Teacher', active: '/teacher', body: `<h1>Teacher</h1>\n${body}` });
-}
-
 app.get('/teacher', (req, res) => {
   res.set('Cache-Control', 'no-store');
+  res.set('X-Robots-Tag', 'noindex, nofollow');
   const c = readContent();
-  if (!isTeacher(req)) return res.send(teacherLogin(c));
 
   const audienceLabel = { both: 'Both classes', tlevel: 'T Level only', unit3: 'Unit 3 only' };
   const curveballs = c.curveballs
@@ -423,8 +369,7 @@ app.get('/teacher', (req, res) => {
       active: '/teacher',
       bodyClass: 'teacher',
       scripts: ['/js/teacher.js'],
-      body: `<div class="teacher-top"><h1>Teacher</h1>
-<form method="post" action="/teacher/logout"><button type="submit" class="button secondary">Sign out</button></form></div>
+      body: `<h1>Teacher</h1>
 
 <section class="panel">
 <h2>Timer</h2>
@@ -454,33 +399,8 @@ ${readMarkdown('teacher.md')}
   );
 });
 
-const loginAttempts = new Map();
-app.post('/teacher/login', express.urlencoded({ extended: false, limit: '2kb' }), (req, res) => {
-  const c = readContent();
-  if (!TEACHER_PASSWORD) return res.status(503).send(teacherLogin(c));
-  const ip = req.ip;
-  const now = Date.now();
-  const recent = (loginAttempts.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
-  if (recent.length >= 10) {
-    return res.status(429).send(teacherLogin(c, 'Too many attempts. Wait ten minutes and try again.'));
-  }
-  if (!safeEqual(req.body.password || '', TEACHER_PASSWORD)) {
-    recent.push(now);
-    loginAttempts.set(ip, recent);
-    return res.status(401).send(teacherLogin(c, 'Wrong password.'));
-  }
-  loginAttempts.delete(ip);
-  res.set('Set-Cookie', `${COOKIE_NAME}=${makeToken()}; Max-Age=${SESSION_HOURS * 3600}; ${cookieFlags(req)}`);
-  res.redirect(303, '/teacher');
-});
-
-app.post('/teacher/logout', (req, res) => {
-  res.set('Set-Cookie', `${COOKIE_NAME}=; Max-Age=0; ${cookieFlags(req)}`);
-  res.redirect(303, '/teacher');
-});
-
 const teacherApi = express.Router();
-teacherApi.use(requireTeacher, express.json({ limit: '2kb' }), (req, res, next) => {
+teacherApi.use(express.json({ limit: '2kb' }), (req, res, next) => {
   res.set('Cache-Control', 'no-store');
   next();
 });
@@ -529,5 +449,4 @@ app.use((req, res) => {
 
 app.listen(PORT, () => {
   console.log(`Listening on port ${PORT}`);
-  if (!TEACHER_PASSWORD) console.warn('TEACHER_PASSWORD is not set. The teacher page is locked.');
 });

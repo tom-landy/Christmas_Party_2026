@@ -1,5 +1,5 @@
 'use strict';
-// Starts the server on a spare port and checks pages, auth, curveball routing and leaks.
+// Starts the server on a spare port and checks pages, curveball routing and leaks.
 // Run with: npm test
 const { spawn } = require('child_process');
 const path = require('path');
@@ -7,7 +7,6 @@ const assert = require('assert');
 
 const PORT = 3900 + Math.floor(Math.random() * 500);
 const BASE = `http://localhost:${PORT}`;
-const PASSWORD = 'test-password';
 
 // Phrases that only appear in teacher notes or unreleased curveballs.
 const TEACHER_ONLY = ['What strong teams spot', 'Against £5,400, 10% contingency', 'Option C (no staff contributions)', 'P11D'];
@@ -16,10 +15,11 @@ const CURVEBALL_TEXT = {
   coach: "The coach firm can't return after 11.30pm",
   caterer: 'The caterer has raised food prices by £2',
 };
-const PUBLIC_PAGES = ['/', '/client', '/previous', '/suppliers', '/tlevel', '/unit3', '/teacher'];
+const STUDENT_PAGES = ['/', '/client', '/previous', '/suppliers', '/tlevel', '/unit3'];
+const PUBLIC_PAGES = STUDENT_PAGES.concat(['/teacher']);
 
 const server = spawn(process.execPath, [path.join(__dirname, '..', 'server.js')], {
-  env: { ...process.env, PORT: String(PORT), TEACHER_PASSWORD: PASSWORD },
+  env: { ...process.env, PORT: String(PORT) },
   stdio: 'inherit',
 });
 
@@ -39,7 +39,7 @@ async function text(p, opts) {
 }
 
 async function publicLeakCheck(label) {
-  for (const p of PUBLIC_PAGES.concat(['/api/curveballs', '/api/timer', '/api/curveballs?audience=tlevel', '/api/curveballs?audience=unit3'])) {
+  for (const p of STUDENT_PAGES.concat(['/api/curveballs', '/api/timer', '/api/curveballs?audience=tlevel', '/api/curveballs?audience=unit3'])) {
     const { body } = await text(p);
     for (const phrase of TEACHER_ONLY) {
       assert(!body.includes(phrase), `${label}: ${p} leaks teacher text "${phrase}"`);
@@ -71,47 +71,24 @@ async function run() {
   }
   console.log('ok  no em-dashes or en-dashes');
 
-  await publicLeakCheck('before login');
+  await publicLeakCheck('before release');
   assert.deepStrictEqual(await curveballsFor('tlevel'), [], 'nothing released yet');
-  console.log('ok  teacher notes not on any public route');
+  console.log('ok  teacher notes not on any student page or API');
 
-  // Teacher API refuses without a session.
-  assert.strictEqual((await text('/teacher/api/state')).status, 401);
-  const forged = await fetch(BASE + '/teacher/api/release', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Cookie: 'teacher=9999999999999.deadbeef' },
-    body: JSON.stringify({ id: 'wedding' }),
-  });
-  assert.strictEqual(forged.status, 401, 'forged cookie must be refused');
-  console.log('ok  teacher API refuses unauthenticated and forged requests');
-
-  // Wrong password.
-  const bad = await text('/teacher/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: 'password=wrong',
-    redirect: 'manual',
-  });
-  assert.strictEqual(bad.status, 401);
-  assert(!bad.body.includes(TEACHER_ONLY[0]));
-
-  // Right password.
-  const good = await fetch(BASE + '/teacher/login', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-    body: 'password=' + encodeURIComponent(PASSWORD),
-    redirect: 'manual',
-  });
-  assert.strictEqual(good.status, 303);
-  const cookie = good.headers.get('set-cookie').split(';')[0];
-  const teacherPage = await text('/teacher', { headers: { Cookie: cookie } });
-  assert(teacherPage.body.includes('What strong teams spot'), 'teacher notes visible after login');
-  console.log('ok  teacher login works and shows notes');
+  // No student page links to the teacher page.
+  for (const p of STUDENT_PAGES) {
+    const { body } = await text(p);
+    assert(!body.includes('href="/teacher'), `${p} should not link to /teacher`);
+  }
+  const teacherPage = await text('/teacher');
+  assert(teacherPage.body.includes('What strong teams spot'), 'teacher page shows notes');
+  assert(teacherPage.headers.get('x-robots-tag').includes('noindex'), 'teacher page asks search engines not to index it');
+  console.log('ok  teacher page opens without a password, shows notes, is not linked or indexed');
 
   const post = (p, body) =>
     fetch(BASE + '/teacher/api/' + p, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', Cookie: cookie },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     }).then((r) => r.json());
 

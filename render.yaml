@@ -9,5 +9,3 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "20"
-      - key: TEACHER_PASSWORD
-        sync: false

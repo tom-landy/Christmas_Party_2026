@@ -44,11 +44,10 @@
       cache: 'no-store',
       credentials: 'same-origin'
     }).then(function (r) {
-      if (r.status === 401) { location.reload(); throw new Error('signed out'); }
       if (!r.ok) throw new Error('Request failed');
       return r.json();
     }).then(render).catch(function (e) {
-      if (e.message !== 'signed out') statusEl.textContent = 'Could not reach the server. Try again.';
+      statusEl.textContent = 'Could not reach the server. Try again.';
     });
   }
 
