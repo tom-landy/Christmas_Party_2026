@@ -291,8 +291,10 @@ app.get('/suppliers', (req, res) => {
   const c = readContent();
   const suppliers = readSuppliers();
   const categories = [...new Set(suppliers.map((s) => s.category).filter(Boolean))];
+  // Group detailed price types ("Published 2026", "Published (2025 season)") under the filter names in content.json.
   const known = c.suppliers.priceTypes;
-  const priceTypes = [...known, ...new Set(suppliers.map((s) => s.price_type).filter((t) => t && !known.includes(t)))];
+  const groupOf = (t) => known.find((k) => String(t || '').startsWith(k)) || String(t || '');
+  const priceTypes = [...known, ...new Set(suppliers.map((s) => groupOf(s.price_type)).filter((t) => t && !known.includes(t)))];
   const chip = (group, value, label, active) =>
     `<button type="button" class="chip" data-group="${group}" data-value="${esc(value)}" aria-pressed="${active}">${esc(label)}</button>`;
 
@@ -302,8 +304,9 @@ app.get('/suppliers', (req, res) => {
         ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.supplier)}</a>`
         : esc(s.supplier);
       const search = [s.supplier, s.location, s.included].join(' ').toLowerCase();
-      const typeClass = 'type-' + String(s.price_type || '').toLowerCase().replace(/[^a-z]+/g, '-');
-      return `<article class="card supplier" data-category="${esc(s.category)}" data-price-type="${esc(s.price_type)}" data-search="${esc(search)}">
+      const group = groupOf(s.price_type);
+      const typeClass = 'type-' + group.toLowerCase().replace(/[^a-z]+/g, '-');
+      return `<article class="card supplier" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
   <div class="supplier-top"><span class="supplier-id">${esc(s.id)}</span><span class="supplier-cat">${esc(s.category)}</span></div>
   <h2 class="supplier-name">${name}</h2>
   ${s.location ? `<p class="meta">${esc(s.location)}</p>` : ''}
