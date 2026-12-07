@@ -86,14 +86,28 @@ ${b.foot ? `<tfoot><tr>${b.foot.map((v, i) => cell(i === 0 ? 'th' : 'td', v, i))
 </table></div>`;
 }
 
+// Nine colours, cat-1 to cat-9 in style.css, given out in list order.
+const colourClass = (i) => (i >= 0 ? `cat-${(i % 9) + 1}` : '');
+
+function chip(group, value, label, active, cls = '') {
+  return `<button type="button" class="chip${cls ? ' ' + cls : ''}" data-group="${group}" data-value="${esc(value)}" aria-pressed="${active}">${esc(label)}</button>`;
+}
+
+// One filter row: label, then "All" on its own, then equal-width option chips.
+function chipRow(label, group, values, coloured = false) {
+  return `<div class="filter-row" role="group" aria-label="Filter by ${esc(label.toLowerCase())}">
+    <span class="filter-label">${esc(label)}</span>
+    <div class="chip-all">${chip(group, '', 'All', true)}</div>
+    <div class="chip-set">${values.map((v, i) => chip(group, v, v, false, coloured ? colourClass(i) : '')).join('')}</div>
+  </div>`;
+}
+
 function renderComments(client) {
-  const chip = (group, value, label, active) =>
-    `<button type="button" class="chip" data-group="${group}" data-value="${esc(value)}" aria-pressed="${active}">${esc(label)}</button>`;
   const cards = client.comments
     .map(
-      (c) => `<article class="card comment" data-department="${esc(c.department)}" data-status="${esc(c.status)}">
+      (c) => `<article class="card comment ${colourClass(client.departments.indexOf(c.department))}" data-department="${esc(c.department)}" data-status="${esc(c.status)}">
   <header class="comment-head">
-    <div><h3 class="comment-name">${esc(c.name)}</h3><p class="meta">${esc(c.role)}, ${esc(c.department)}</p></div>
+    <div><h3 class="comment-name">${esc(c.name)}</h3><p class="meta">${esc(c.role)}</p><p class="dept">${esc(c.department)}</p></div>
     <span class="badge status-${esc(c.status.replace(/\s+/g, '-'))}">${esc(c.status)}</span>
   </header>
   <blockquote>"${esc(c.comment)}"</blockquote>
@@ -101,16 +115,8 @@ function renderComments(client) {
     )
     .join('\n');
   return `<div class="filters" data-filter-root="comments">
-  <div class="filter-row" role="group" aria-label="Filter by department">
-    <span class="filter-label">Department</span>
-    ${chip('department', '', 'All', true)}
-    ${client.departments.map((d) => chip('department', d, d, false)).join('')}
-  </div>
-  <div class="filter-row" role="group" aria-label="Filter by status">
-    <span class="filter-label">Status</span>
-    ${chip('status', '', 'All', true)}
-    ${client.statuses.map((s) => chip('status', s, s, false)).join('')}
-  </div>
+  ${chipRow('Department', 'department', client.departments, true)}
+  ${chipRow('Status', 'status', client.statuses)}
   <p class="count" aria-live="polite"><span data-count>${client.comments.length}</span> of ${client.comments.length} comments shown</p>
 </div>
 <div class="card-grid" data-list="comments">
@@ -271,8 +277,6 @@ app.get('/suppliers', (req, res) => {
   const known = c.suppliers.priceTypes;
   const groupOf = (t) => known.find((k) => String(t || '').startsWith(k)) || String(t || '');
   const priceTypes = [...known, ...new Set(suppliers.map((s) => groupOf(s.price_type)).filter((t) => t && !known.includes(t)))];
-  const chip = (group, value, label, active) =>
-    `<button type="button" class="chip" data-group="${group}" data-value="${esc(value)}" aria-pressed="${active}">${esc(label)}</button>`;
 
   const cards = suppliers
     .map((s) => {
@@ -283,7 +287,7 @@ app.get('/suppliers', (req, res) => {
       const group = groupOf(s.price_type);
       const dash = '<span class="none">None listed</span>';
       // Every card has the same six sections in the same order so rows line up across the grid.
-      return `<article class="card supplier" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
+      return `<article class="card supplier ${colourClass(categories.indexOf(s.category))}" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
   <div class="supplier-top"><span class="supplier-id">${esc(s.id)}</span><span class="supplier-cat">${esc(s.category)}</span></div>
   <h2 class="supplier-name">${name}</h2>
   <p class="supplier-field"><span class="field">Location</span>${s.location ? esc(s.location) : dash}</p>
@@ -303,17 +307,9 @@ app.get('/suppliers', (req, res) => {
       body: `<h1>${esc(c.suppliers.title)}</h1>
 <p class="note">${esc(c.suppliers.note)}</p>
 <div class="filters" data-filter-root="suppliers">
-  <div class="filter-row" role="group" aria-label="Filter by category">
-    <span class="filter-label">Category</span>
-    ${chip('category', '', 'All', true)}
-    ${categories.map((x) => chip('category', x, x, false)).join('')}
-  </div>
-  <div class="filter-row" role="group" aria-label="Filter by price type">
-    <span class="filter-label">Price type</span>
-    ${chip('price-type', '', 'All', true)}
-    ${priceTypes.map((x) => chip('price-type', x, x, false)).join('')}
-  </div>
-  <div class="filter-row">
+  ${chipRow('Category', 'category', categories, true)}
+  ${chipRow('Price type', 'price-type', priceTypes)}
+  <div class="filter-row filter-search">
     <label class="filter-label" for="supplier-search">Search</label>
     <input id="supplier-search" type="search" placeholder="Supplier, location or what's included" autocomplete="off">
   </div>
