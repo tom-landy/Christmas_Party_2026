@@ -55,6 +55,20 @@ async function curveballsFor(audience) {
 async function run() {
   await waitForServer();
 
+  // Supplier data: unique IDs, required fields, and every category listed in content.json.
+  const fs = require('fs');
+  const content = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'content.json'), 'utf8'));
+  const suppliers = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'suppliers.json'), 'utf8'));
+  const catNames = (content.suppliers.categories || []).map((c) => c.name);
+  const ids = new Set();
+  for (const s of suppliers) {
+    assert(!ids.has(s.id), `duplicate supplier ID ${s.id}`);
+    ids.add(s.id);
+    for (const f of ['id', 'category', 'supplier', 'price', 'price_type']) assert(s[f], `${s.id} is missing ${f}`);
+    assert(catNames.includes(s.category), `${s.id} has category "${s.category}", which is not in content.json`);
+  }
+  console.log(`ok  ${suppliers.length} suppliers, unique IDs, all categories defined`);
+
   for (const p of PUBLIC_PAGES) {
     const { status } = await text(p);
     assert.strictEqual(status, 200, `${p} should load`);

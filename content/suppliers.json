@@ -1,6 +1,6 @@
 [
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "The Sovereign Suite, The Crestwood",
   "location": "Bexhill (in-house)",
   "included": "Function room, seats 140",
@@ -11,7 +11,7 @@
   "id": "S01"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "De La Warr Pavilion, First Floor",
   "location": "Bexhill seafront",
   "included": "Function space with in-house catering and bar",
@@ -22,7 +22,7 @@
   "id": "S02"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Azur at the Marina Pavilion",
   "location": "St Leonards seafront",
   "included": "Restaurant and events space, sea views",
@@ -33,7 +33,7 @@
   "id": "S03"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Relais Cooden Beach Hotel",
   "location": "Cooden, Bexhill",
   "included": "Private function room, 3-course dinner, room hire",
@@ -44,7 +44,7 @@
   "id": "S04"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Bannatyne Hotel Hastings, party nights",
   "location": "Hastings",
   "included": "Shared Christmas party night",
@@ -55,7 +55,7 @@
   "id": "S05"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "York House Hotel, Festive Party Nights",
   "location": "Eastbourne",
   "included": "3-course meal, resident DJ",
@@ -66,7 +66,7 @@
   "id": "S06"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "The View Hotel, Coastal Christmas Parties",
   "location": "Eastbourne",
   "included": "Christmas party night from 7pm",
@@ -77,7 +77,7 @@
   "id": "S07"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "The Grand Hotel, Yuletide by the Tide party night",
   "location": "Eastbourne",
   "included": "Party night with dinner and DJ until midnight",
@@ -88,7 +88,7 @@
   "id": "S08"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "East Sussex National, Festive Party Nights",
   "location": "Little Horsted, near Uckfield",
   "included": "3-course meal, drinks, crackers, live DJ",
@@ -99,7 +99,7 @@
   "id": "S09"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Boom Battle Bar, whole venue hire",
   "location": "The Beacon, Eastbourne",
   "included": "Exclusive use, games, street food menu available",
@@ -110,7 +110,7 @@
   "id": "S10"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Sounds Familiar Christmas Party",
   "location": "Blackbox, Hastings",
   "included": "Quiz and party night, 6.30pm to 11pm",
@@ -121,7 +121,7 @@
   "id": "S11"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Ultimate Christmas Party Fest",
   "location": "Eastbourne Town Hall",
   "included": "Live music party night",
@@ -132,7 +132,7 @@
   "id": "S12"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Hyde Park Winter Wonderland, entry",
   "location": "Hyde Park",
   "included": "Timed entry ticket. Rides and attractions cost extra.",
@@ -143,7 +143,7 @@
   "id": "S13"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Hyde Park Winter Wonderland, ice rink",
   "location": "Hyde Park",
   "included": "Skating session on the UK's largest outdoor rink",
@@ -154,7 +154,7 @@
   "id": "S14"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Skate at Somerset House",
   "location": "Strand",
   "included": "Hour-long skating session, boot hire included",
@@ -165,7 +165,7 @@
   "id": "S15"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Glide at Battersea Power Station",
   "location": "Battersea",
   "included": "Riverside ice rink",
@@ -176,7 +176,7 @@
   "id": "S16"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Skate Leicester Square",
   "location": "West End",
   "included": "Ice skating session",
@@ -187,7 +187,7 @@
   "id": "S17"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Queen's House Ice Rink",
   "location": "Greenwich",
   "included": "Outdoor rink with Thames views",
@@ -198,7 +198,7 @@
   "id": "S18"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Bounce, Christmas package",
   "location": "Battersea Power Station",
   "included": "Ping pong (about 1h25), 2 house drinks, 1 pizza each, festive bites",
@@ -209,7 +209,7 @@
   "id": "S19"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Puttshack Bank, mini golf",
   "location": "Bank, City of London",
   "included": "Hi-tech mini golf, three courses",
@@ -220,7 +220,7 @@
   "id": "S20"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Puttshack White City",
   "location": "Westfield London",
   "included": "Mini golf, bar, restaurant",
@@ -231,7 +231,7 @@
   "id": "S21"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Roxy, Festive FaceOFF",
   "location": "London (several sites)",
   "included": "2 hours of games, welcome drink",
@@ -242,7 +242,7 @@
   "id": "S22"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Roxy, The Full Sleigh",
   "location": "London (several sites)",
   "included": "2 hours of games, welcome drink, festive feast",
@@ -253,7 +253,7 @@
   "id": "S23"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Boom Battle Bar Oxford Street, Competition and Cocktails",
   "location": "Oxford Street",
   "included": "2 hours of games, 3 drinks, arrival drink, street food buffet",
@@ -264,7 +264,7 @@
   "id": "S24"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Babylon Park, Christmas group package",
   "location": "Camden",
   "included": "Indoor fairground rides and games",
@@ -275,7 +275,7 @@
   "id": "S25"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Group set-menu dinner, central London restaurant",
   "location": "Central London",
   "included": "3-course set menu, private room for 120",
@@ -286,7 +286,7 @@
   "id": "S26"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Tenpin Eastbourne, bowling",
   "location": "Eastbourne",
   "included": "Ten-pin bowling",
@@ -297,7 +297,7 @@
   "id": "S27"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Tenpin Eastbourne, laser tag",
   "location": "Eastbourne",
   "included": "Laser tag games",
@@ -308,7 +308,7 @@
   "id": "S28"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Hastings Adventure Golf",
   "location": "Hastings seafront",
   "included": "Three 18-hole mini golf courses, bar and food outlets",
@@ -319,7 +319,7 @@
   "id": "S29"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Boom Battle Bar, crazier golf",
   "location": "Eastbourne",
   "included": "Crazy golf",
@@ -330,7 +330,7 @@
   "id": "S30"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Boom Battle Bar, axe throwing",
   "location": "Eastbourne",
   "included": "30 minutes, up to 5 per lane",
@@ -341,7 +341,7 @@
   "id": "S31"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "myCityHunt outdoor escape game",
   "location": "Hastings (from the station)",
   "included": "Smartphone spy game around the town, about 3 hours, 4.7 miles",
@@ -352,7 +352,7 @@
   "id": "S32"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "myCityHunt outdoor escape game",
   "location": "Eastbourne",
   "included": "Smartphone spy game around the town",
@@ -363,7 +363,7 @@
   "id": "S33"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Indoor escape rooms",
   "location": "Gildredge Road, Eastbourne",
   "included": "60-minute escape room, 2 to 6 players per room",
@@ -374,7 +374,7 @@
   "id": "S34"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Smugglers Adventure, St Clements Caves",
   "location": "Hastings",
   "included": "Guided cave experience",
@@ -385,7 +385,7 @@
   "id": "S35"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Private cinema screening",
   "location": "Local multiplex",
   "included": "Private screen hire for a film of your choice",
@@ -396,7 +396,7 @@
   "id": "S36"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Redwing Coaches, 49-seat coach (local evening return)",
   "location": "Covers Hastings, Bexhill, Eastbourne",
   "included": "Coach and driver, evening return within East Sussex",
@@ -407,7 +407,7 @@
   "id": "S37"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Redwing Coaches, 49-seat coach (Bexhill to London day)",
   "location": "Covers Hastings, Bexhill, Eastbourne",
   "included": "Coach and driver, full day to London and back",
@@ -418,7 +418,7 @@
   "id": "S38"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "National Express Transport Solutions, 49-seat coach",
   "location": "National",
   "included": "Middle-of-the-day coach hire",
@@ -429,7 +429,7 @@
   "id": "S39"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "LondonAirport-Taxi.com, 49-seat coach",
   "location": "London-based",
   "included": "Coach and driver",
@@ -440,7 +440,7 @@
   "id": "S40"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Coach Scanner, 8-hour coach hire",
   "location": "Comparison site",
   "included": "8-hour coach hire",
@@ -451,7 +451,7 @@
   "id": "S41"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Compass Travel, 53-seat coach",
   "location": "Sussex",
   "included": "Coach and driver, local evening return",
@@ -462,7 +462,7 @@
   "id": "S42"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Anything for Hire, 50-seat coach",
   "location": "Comparison site, covers East Sussex",
   "included": "Coach and driver",
@@ -473,7 +473,7 @@
   "id": "S43"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "16-seat minibus with driver",
   "location": "London-based (LondonAirport-Taxi.com)",
   "included": "Minibus and driver",
@@ -484,7 +484,7 @@
   "id": "S44"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Wheelchair-accessible coach",
   "location": "Any operator",
   "included": "Coach with lift in place of a standard coach",
@@ -495,7 +495,7 @@
   "id": "S45"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Late return after 11.30pm",
   "location": "Any operator",
   "included": "Extra driver hours",
@@ -814,7 +814,7 @@
   "id": "S74"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Southern train, Bexhill to London Victoria, Off-Peak Return",
   "location": "Bexhill station",
   "included": "Standard class return, about 1 hour 56 minutes each way",
@@ -825,7 +825,7 @@
   "id": "S75"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Southern train, Advance single",
   "location": "Bexhill station",
   "included": "Ticket for one specific train",
@@ -836,7 +836,7 @@
   "id": "S76"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Southern GroupSave",
   "location": "Any Southern station",
   "included": "1/3 off Off-Peak fares for groups of 3 to 9 adults booked together",
@@ -847,7 +847,7 @@
   "id": "S77"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Make your own way to London",
   "location": "Staff choose",
   "included": "Staff travel independently and meet at the venue",
@@ -858,7 +858,7 @@
   "id": "S78"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "London Tube and bus travel",
   "location": "London",
   "included": "A day of contactless travel in central London",
@@ -869,7 +869,7 @@
   "id": "S79"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Taxi voucher, local",
   "location": "Bexhill, Hastings, St Leonards",
   "included": "One taxi journey home",
@@ -880,7 +880,7 @@
   "id": "S80"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Wheelchair-accessible taxi",
   "location": "Local",
   "included": "Accessible taxi journey home",
@@ -891,7 +891,7 @@
   "id": "S81"
  },
  {
-  "category": "Getting there and home",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Minibus drop-off route",
   "location": "Local operator",
   "included": "16-seat minibus doing a drop-off loop",
@@ -902,7 +902,7 @@
   "id": "S82"
  },
  {
-  "category": "Getting there and home",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Second coach run home",
   "location": "Any operator",
   "included": "Early coach home for those who want to leave first",
@@ -913,7 +913,7 @@
   "id": "S83"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Car share scheme",
   "location": "Organised by HR",
   "included": "Drivers offer lifts, organised in advance",
@@ -924,7 +924,7 @@
   "id": "S84"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Public transport",
   "location": "Local buses and trains",
   "included": "Staff make their own way",
@@ -935,7 +935,7 @@
   "id": "S85"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Event staff, safety and extras",
   "supplier": "Agency hospitality staff",
   "location": "Local agency",
   "included": "Bar and floor staff so no Crestwood staff have to work",
@@ -946,7 +946,7 @@
   "id": "S86"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Event staff, safety and extras",
   "supplier": "Door and security staff",
   "location": "Local SIA-licensed firm",
   "included": "Licensed security officer",
@@ -957,7 +957,7 @@
   "id": "S87"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Event staff, safety and extras",
   "supplier": "First aider",
   "location": "Event medical company",
   "included": "First aider for the evening",
@@ -968,7 +968,7 @@
   "id": "S88"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Event staff, safety and extras",
   "supplier": "Decorations and table dressing",
   "location": "Local events company",
   "included": "Christmas theming for one room",
@@ -979,7 +979,7 @@
   "id": "S89"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Staff on shift, cover and childcare",
   "supplier": "Staff lunch for those on shift",
   "location": "In-house",
   "included": "Hot lunch at the hotel on the party day",
@@ -990,7 +990,7 @@
   "id": "S90"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Staff on shift, cover and childcare",
   "supplier": "Night team breakfast",
   "location": "In-house",
   "included": "Breakfast after a night shift",
@@ -1001,7 +1001,7 @@
   "id": "S91"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Staff on shift, cover and childcare",
   "supplier": "Gift voucher for staff who can't attend",
   "location": "High street voucher",
   "included": "Voucher per person",
@@ -1012,7 +1012,7 @@
   "id": "S92"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Staff on shift, cover and childcare",
   "supplier": "Crèche or childcare cover",
   "location": "Local childcare provider",
   "included": "Childcare during the party",
@@ -1023,7 +1023,7 @@
   "id": "S93"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Winter Garden, Christmas party night with The Zoots",
   "location": "Eastbourne",
   "included": "Welcome drink, 3-course dinner, live band",
@@ -1034,7 +1034,7 @@
   "id": "S94"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "White Rock Theatre, parties and receptions",
   "location": "Hastings seafront",
   "included": "Function room with bar. Catering by arrangement.",
@@ -1045,7 +1045,7 @@
   "id": "S95"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Hastings Pier, Birch Room",
   "location": "Hastings",
   "included": "Function room with projector and screen",
@@ -1056,7 +1056,7 @@
   "id": "S96"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Pub function room, Sunday or Monday",
   "location": "Bexhill",
   "included": "Private room and a set 2-course menu",
@@ -1067,7 +1067,7 @@
   "id": "S97"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "January private party night, seafront hotel",
   "location": "Eastbourne",
   "included": "Private room, 3-course dinner, DJ",
@@ -1078,7 +1078,7 @@
   "id": "S98"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Sports or social club hall",
   "location": "Bexhill",
   "included": "Hall and licensed bar. Bring your own caterer and entertainment.",
@@ -1089,7 +1089,7 @@
   "id": "S99"
  },
  {
-  "category": "Venues and party nights: local",
+  "category": "Local: venues and party nights",
   "supplier": "Festive lunch, hotel restaurant",
   "location": "Bexhill and Hastings",
   "included": "3-course Christmas lunch, 12pm to 3pm",
@@ -1100,7 +1100,7 @@
   "id": "S100"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Christmas at Kew",
   "location": "Kew Gardens, Richmond",
   "included": "Illuminated evening light trail",
@@ -1111,7 +1111,7 @@
   "id": "S101"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "City Cruises, Christmas Dinner Party Cruise",
   "location": "River Thames, central London",
   "included": "3-course dinner cruise with entertainment",
@@ -1122,7 +1122,7 @@
   "id": "S102"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Flight Club, festive brunch",
   "location": "Central London (several bars)",
   "included": "1 hour of social darts, bottomless sharing pizza, Prosecco or 4 beers",
@@ -1133,7 +1133,7 @@
   "id": "S103"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: venues and party packages",
   "supplier": "Electric Shuffle London Bridge, shared Christmas party",
   "location": "London Bridge",
   "included": "Shuffleboard and festive food",
@@ -1144,7 +1144,7 @@
   "id": "S104"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "West End Musical Christmas, Lyric Theatre",
   "location": "West End",
   "included": "Theatre ticket",
@@ -1155,7 +1155,7 @@
   "id": "S105"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Potted Panto",
   "location": "West End",
   "included": "Theatre ticket",
@@ -1166,7 +1166,7 @@
   "id": "S106"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Cinderella, London Palladium pantomime",
   "location": "West End",
   "included": "Theatre ticket",
@@ -1177,7 +1177,7 @@
   "id": "S107"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "London Eye, standard ticket",
   "location": "South Bank",
   "included": "One 30-minute rotation",
@@ -1188,7 +1188,7 @@
   "id": "S108"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Sky Garden",
   "location": "City of London",
   "included": "Free entry to the viewing gardens",
@@ -1199,7 +1199,7 @@
   "id": "S109"
  },
  {
-  "category": "Venues and activities: London",
+  "category": "London: activities and attractions",
   "supplier": "Southbank Centre Winter Market",
   "location": "South Bank",
   "included": "Christmas market, free entry",
@@ -1210,7 +1210,7 @@
   "id": "S110"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Electric Palace Cinema, private hire",
   "location": "Hastings Old Town",
   "included": "Private screening of a film of your choice",
@@ -1221,7 +1221,7 @@
   "id": "S111"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Snow White pantomime, White Rock Theatre",
   "location": "Hastings seafront",
   "included": "Pantomime ticket",
@@ -1232,7 +1232,7 @@
   "id": "S112"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Winterland Ice Rink, Sovereign Harbour",
   "location": "Eastbourne",
   "included": "Ice skating session with skate hire",
@@ -1243,7 +1243,7 @@
   "id": "S113"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Urban Jump Trampoline Park",
   "location": "Heathfield",
   "included": "Trampoline session",
@@ -1254,7 +1254,7 @@
   "id": "S114"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Bodiam Castle, Christmas lunch and visit",
   "location": "Bodiam (National Trust)",
   "included": "Christmas lunch in the Wharf tea-room, castle entry",
@@ -1265,7 +1265,7 @@
   "id": "S115"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Christmas wreath workshop, Bodiam Castle",
   "location": "Bodiam (National Trust)",
   "included": "Wreath making with materials, tuition and refreshments",
@@ -1276,7 +1276,7 @@
   "id": "S116"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Pottery painting studio",
   "location": "Bexhill",
   "included": "Paint a ceramic Christmas decoration",
@@ -1287,7 +1287,7 @@
   "id": "S117"
  },
  {
-  "category": "Activities: local",
+  "category": "Local: activities and days out",
   "supplier": "Evening ghost walk",
   "location": "Hastings Old Town",
   "included": "Guided 90-minute walk",
@@ -1298,7 +1298,7 @@
   "id": "S118"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Eastbourne Coachways, 49-seat coach",
   "location": "Bexhill-based operator",
   "included": "Coach and driver, local evening return",
@@ -1309,7 +1309,7 @@
   "id": "S119"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Double-deck bus private hire",
   "location": "East Sussex",
   "included": "70-plus seat bus and driver, local evening",
@@ -1320,7 +1320,7 @@
   "id": "S120"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "70-seat coach (Bexhill to London day)",
   "location": "Bexhill",
   "included": "Large coach and driver for the day",
@@ -1331,7 +1331,7 @@
   "id": "S121"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Coaches and minibuses (hire a vehicle)",
   "supplier": "Battle Area Community Transport, accessible minibus",
   "location": "Rother",
   "included": "Minibus with wheelchair lift and driver",
@@ -1342,7 +1342,7 @@
   "id": "S122"
  },
  {
-  "category": "Coaches and group transport",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Bexhill Caring Community, accessible transport",
   "location": "Bexhill",
   "included": "Wheelchair-accessible vehicle and driver",
@@ -1419,7 +1419,7 @@
   "id": "S129"
  },
  {
-  "category": "Food and catering",
+  "category": "Local: venues and party nights",
   "supplier": "Wetherspoon pub breakfast",
   "location": "Bexhill town centre",
   "included": "Large breakfast",
@@ -1430,7 +1430,7 @@
   "id": "S130"
  },
  {
-  "category": "Food and catering",
+  "category": "Local: venues and party nights",
   "supplier": "Carvery restaurant, group booking",
   "location": "Hastings",
   "included": "2 or 3-course carvery",
@@ -1463,7 +1463,7 @@
   "id": "S133"
  },
  {
-  "category": "Food and catering",
+  "category": "Staff on shift, cover and childcare",
   "supplier": "Hot meal boxes delivered to staff on shift",
   "location": "Bexhill",
   "included": "Christmas dinner in a box, delivered to the hotel",
@@ -1584,7 +1584,7 @@
   "id": "S144"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Stagecoach DayRider bus ticket",
   "location": "Hastings, Bexhill and Eastbourne",
   "included": "Unlimited bus travel for one day",
@@ -1595,7 +1595,7 @@
   "id": "S145"
  },
  {
-  "category": "Getting there and home",
+  "category": "Trains, buses and taxis (pay per person)",
   "supplier": "Taxi account with a local firm",
   "location": "Bexhill",
   "included": "Invoiced taxis home",
@@ -1606,7 +1606,7 @@
   "id": "S146"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Event staff, safety and extras",
   "supplier": "One-day event insurance",
   "location": "UK",
   "included": "Public liability cover for one event, £2 million",
@@ -1617,7 +1617,7 @@
   "id": "S147"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Event staff, safety and extras",
   "supplier": "St John Ambulance event first aid",
   "location": "East Sussex",
   "included": "Two first aiders for one event",
@@ -1628,7 +1628,7 @@
   "id": "S148"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Event staff, safety and extras",
   "supplier": "Printed menus with allergen labels",
   "location": "Bexhill",
   "included": "Table menus listing all 14 allergens for each dish",
@@ -1639,7 +1639,7 @@
   "id": "S149"
  },
  {
-  "category": "Staff, safety and extras",
+  "category": "Staff on shift, cover and childcare",
   "supplier": "Agency night cover (night porter or night auditor)",
   "location": "East Sussex",
   "included": "Trained agency worker to cover one night shift, 10pm to 7am",

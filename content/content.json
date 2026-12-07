@@ -154,7 +154,20 @@
   "suppliers": {
     "title": "Supplier pack",
     "note": "Prices include VAT. \"Published\" means the supplier's own price, with the year. \"UK market average\" is a typical national price. \"Estimate\" is a typical price where the supplier doesn't publish one.",
-    "priceTypes": ["Published", "UK market average", "Estimate"]
+    "priceTypes": ["Published", "UK market average", "Estimate"],
+    "categories": [
+      { "name": "Local: venues and party nights", "colour": "#0B6E78", "soft": "#DDF1EE", "description": "Places to hold the party in and around Bexhill, including shared party nights and restaurants." },
+      { "name": "Local: activities and days out", "colour": "#2E6E4E", "soft": "#E2F0E8", "description": "Things to do locally. Most need food or a venue added." },
+      { "name": "London: venues and party packages", "colour": "#1F4E8C", "soft": "#E1EAF6", "description": "London venues and packages that include food or drink." },
+      { "name": "London: activities and attractions", "colour": "#5B4A9E", "soft": "#ECE8F7", "description": "Things to see and do in London. Food and travel are extra." },
+      { "name": "Coaches and minibuses (hire a vehicle)", "colour": "#8A5A00", "soft": "#FBF0D9", "description": "Hire a whole vehicle with a driver. Priced per vehicle, whoever travels." },
+      { "name": "Trains, buses and taxis (pay per person)", "colour": "#9A4A12", "soft": "#FBE8DA", "description": "Each person travels on their own ticket or journey. Priced per person or per trip." },
+      { "name": "Food and catering", "colour": "#C2412D", "soft": "#FBE4DF", "description": "Caterers who bring food to your venue." },
+      { "name": "Drinks", "colour": "#A3285E", "soft": "#F8E1EB", "description": "Drinks packages, bars and alcohol-free options." },
+      { "name": "Entertainment", "colour": "#7A3E6E", "soft": "#F3E6F0", "description": "Acts, hosts and kit you bring in to a venue." },
+      { "name": "Event staff, safety and extras", "colour": "#4B5D6B", "soft": "#E7ECEF", "description": "People and items to run the event safely: agency staff, security, first aid, insurance, decorations, menus." },
+      { "name": "Staff on shift, cover and childcare", "colour": "#55621F", "soft": "#EEF1DD", "description": "For staff who are working on the night or can't come, and cover or childcare that lets people attend." }
+    ]
   },
 
   "main": {

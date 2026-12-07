@@ -94,11 +94,12 @@ function chip(group, value, label, active, cls = '') {
 }
 
 // One filter row: label, then "All" on its own, then equal-width option chips.
-function chipRow(label, group, values, coloured = false) {
+// classFor(value, index) gives an optional colour class for each option chip.
+function chipRow(label, group, values, classFor = null) {
   return `<div class="filter-row" role="group" aria-label="Filter by ${esc(label.toLowerCase())}">
     <span class="filter-label">${esc(label)}</span>
     <div class="chip-all">${chip(group, '', 'All', true)}</div>
-    <div class="chip-set">${values.map((v, i) => chip(group, v, v, false, coloured ? colourClass(i) : '')).join('')}</div>
+    <div class="chip-set">${values.map((v, i) => chip(group, v, v, false, classFor ? classFor(v, i) : '')).join('')}</div>
   </div>`;
 }
 
@@ -115,7 +116,7 @@ function renderComments(client) {
     )
     .join('\n');
   return `<div class="filters" data-filter-root="comments">
-  ${chipRow('Department', 'department', client.departments, true)}
+  ${chipRow('Department', 'department', client.departments, (v, i) => colourClass(i))}
   ${chipRow('Status', 'status', client.statuses)}
   <p class="count" aria-live="polite"><span data-count>${client.comments.length}</span> of ${client.comments.length} comments shown</p>
 </div>
@@ -272,7 +273,20 @@ function formatPrice(p) {
 app.get('/suppliers', (req, res) => {
   const c = readContent();
   const suppliers = readSuppliers();
-  const categories = [...new Set(suppliers.map((s) => s.category).filter(Boolean))];
+  // Category order, colours and descriptions come from content.json. A category used in
+  // suppliers.json but missing there still shows, in grey, at the end.
+  const catDefs = c.suppliers.categories || [];
+  const used = new Set(suppliers.map((s) => s.category).filter(Boolean));
+  const categories = [
+    ...catDefs.map((d) => d.name).filter((n) => used.has(n)),
+    ...[...used].filter((n) => !catDefs.some((d) => d.name === n)),
+  ];
+  const catDef = (name) => catDefs.find((d) => d.name === name) || {};
+  const catClass = (name) => `scat-${categories.indexOf(name) + 1}`;
+  const hex = (v, fallback) => (/^#[0-9a-f]{3,8}$/i.test(v || '') ? v : fallback);
+  const catStyle = `<style>${categories
+    .map((n, i) => `.scat-${i + 1}{--cat:${hex(catDef(n).colour, '#4B5D6B')};--cat-soft:${hex(catDef(n).soft, '#E7ECEF')}}`)
+    .join('')}</style>`;
   // Group detailed price types ("Published 2026", "Published (2025 season)") under the filter names in content.json.
   const known = c.suppliers.priceTypes;
   const groupOf = (t) => known.find((k) => String(t || '').startsWith(k)) || String(t || '');
@@ -286,7 +300,7 @@ app.get('/suppliers', (req, res) => {
       const group = groupOf(s.price_type);
       const dash = '<span class="none">None listed</span>';
       // Every card has the same six sections in the same order so rows line up across the grid.
-      return `<article class="card supplier ${colourClass(categories.indexOf(s.category))}" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
+      return `<article class="card supplier ${catClass(s.category)}" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
   <div class="supplier-top"><span class="supplier-id">${esc(s.id)}</span></div>
   <h3 class="supplier-name">${name}</h3>
   <p class="supplier-field"><span class="field">Location</span>${s.location ? esc(s.location) : dash}</p>
@@ -300,11 +314,12 @@ app.get('/suppliers', (req, res) => {
   const sections = categories
     .map((cat, i) => {
       const items = suppliers.filter((s) => s.category === cat);
-      return `<section class="supplier-section ${colourClass(i)}" data-section aria-labelledby="cat-${i + 1}">
+      return `<section class="supplier-section ${catClass(cat)}" data-section aria-labelledby="cat-${i + 1}">
   <header class="section-head">
     <h2 id="cat-${i + 1}">${esc(cat)}</h2>
     <span class="section-count"><span data-section-count>${items.length}</span> suppliers</span>
   </header>
+  ${catDef(cat).description ? `<p class="section-desc">${esc(catDef(cat).description)}</p>` : ''}
   <div class="card-grid supplier-grid">
 ${items.map(card).join('\n')}
   </div>
@@ -318,10 +333,11 @@ ${items.map(card).join('\n')}
       active: '/suppliers',
       audience: 'both',
       scripts: ['/js/filters.js'],
-      body: `<h1>${esc(c.suppliers.title)}</h1>
+      body: `${catStyle}
+<h1>${esc(c.suppliers.title)}</h1>
 <p class="note">${esc(c.suppliers.note)}</p>
 <div class="filters" data-filter-root="suppliers">
-  ${chipRow('Category', 'category', categories, true)}
+  ${chipRow('Category', 'category', categories, (v) => catClass(v))}
   ${chipRow('Price type', 'price-type', priceTypes)}
   <div class="filter-row filter-search">
     <label class="filter-label" for="supplier-search">Search</label>

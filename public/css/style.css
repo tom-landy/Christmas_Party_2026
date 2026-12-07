@@ -318,6 +318,7 @@ input[type="search"] {
   border-radius: calc(var(--radius) - 2px) calc(var(--radius) - 2px) 0 0;
 }
 .section-head h2 { margin: 0; padding: 0; border: 0; color: #fff; font-size: 1.35rem; display: block; }
+.section-desc { margin: -0.25rem 0 1rem; font-weight: 600; color: var(--navy); max-width: none; }
 .section-count { font-weight: 700; background: rgba(255,255,255,0.18); padding: 0.2rem 0.7rem; border-radius: 999px; white-space: nowrap; }
 .supplier-section .card { border-top-width: 1px; border-top-color: var(--line); }
 
