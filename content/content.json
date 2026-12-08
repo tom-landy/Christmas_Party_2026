@@ -262,7 +262,7 @@
         "heading": "Extra financial data",
         "blocks": [
           { "type": "h3", "text": "Plus-one tickets" },
-          { "type": "p", "text": "The General Manager wants to let staff bring a partner for a ticket price of £35. A plus-one costs the same in food and drink per person as a member of staff at that venue. Extra fixed costs if plus-ones are allowed:" },
+          { "type": "p", "text": "The General Manager is deciding whether to let staff bring a partner. Partners would pay £35 a ticket, and Crestwood would only offer it if it pays for itself. A plus-one costs the same in food and drink per person as a member of staff at that venue. Extra fixed costs if plus-ones are allowed:" },
           { "type": "table",
             "headers": ["Extra cost if plus-ones are allowed", "Detail"],
             "rows": [
@@ -285,14 +285,15 @@
         "heading": "Tasks",
         "blocks": [
           { "type": "task", "label": "Task 1: Costing.", "text": "Using the Supplier pack, cost three realistic options for the party, with supplier IDs. For each, split the costs into fixed and variable, then work out the total cost and the cost per head. Say which options fit the £2,000 budget, and check each is under the HMRC £150 per head limit." },
-          { "type": "task", "label": "Task 2: Break-even.", "text": "Staff can bring a partner on a £35 ticket. Using your recommended option, work out:", "items": [
+          { "type": "task", "label": "Task 2: Break-even.", "text": "Should Crestwood let staff bring a partner on a £35 ticket? Using your recommended option, work out:", "items": [
             "How much each ticket makes once the partner's food and drink are paid for (the contribution).",
             "How many partner tickets you must sell to cover the extra costs above (the break-even point).",
             "The profit or loss if 10 partners come.",
-            "If 10 partners make a loss, the ticket price that would break even."
+            "If 10 partners make a loss, the ticket price that would break even.",
+            "Your decision: offer partner tickets at £35, offer them at a different price, or don't offer them. Give your reason."
           ] },
           { "type": "task", "label": "Task 3: Cash flow forecast.", "text": "Produce a cash flow forecast for December, January and February for your recommended option. Say what it shows." },
-          { "type": "task", "label": "Pitch.", "text": "3 minutes to the Finance Manager. Recommend one option and back it up with your figures. Every member of the team speaks." }
+          { "type": "task", "label": "Pitch.", "text": "3 minutes to the Finance Manager. Recommend one option, say whether to offer partner tickets, and back it up with your figures. Every member of the team speaks." }
         ]
       }
     ]

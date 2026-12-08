@@ -53,6 +53,8 @@ Total cost falls but cost per head rises, because fixed costs are spread over fe
 
 Option B: 40 staff and 10 plus-ones need 50 seats, one more than a 49-seat coach. S37 also offers 53 seats, assumed here at the same price. Accept a second coach (£350) or a taxi if the team justifies it; that pushes break-even far higher.
 
+Expected decision: at £35 neither option pays for itself with 10 partners, so don't offer it at £35. Strong answers either raise the price (£37 on A, £42 on B) and say whether 10 people would still pay that, or drop it and say how they'll handle Megan Holt's request. Either is fine if the figures back it up.
+
 ### Curveball 3: £2 food price rise
 
 | | Option A | Option B | Option C |
