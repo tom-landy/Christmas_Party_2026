@@ -30,7 +30,7 @@
         "heading": "The brief",
         "blocks": [
           { "type": "p", "text": "From Helen Marsh, General Manager:" },
-          { "type": "quote", "text": "Our staff survey this autumn showed low morale and high turnover. I want a Christmas party that every department feels was planned for them. It can be local or in London. You have £2,000." },
+          { "type": "quote", "text": "Our staff survey this autumn showed low morale and high turnover. I want a Christmas party that every department feels was planned for them. It can be local, in Brighton or in London. You have £2,000." },
           { "type": "list", "items": [
             "50 staff. In the staff survey, 40 (80%) said they would go.",
             "Budget: £2,000. All prices in this pack include VAT.",
@@ -68,7 +68,7 @@
         "blocks": [
           { "type": "p", "text": "Survey results from the 40 going:" },
           { "type": "list", "items": [
-            "Location: 22 prefer local, 12 prefer London, 6 no preference.",
+            "Location: 18 prefer local, 8 prefer Brighton, 9 prefer London, 5 no preference.",
             "Dietary: 5 vegetarian, 2 vegan, 3 halal, 1 gluten-free, 1 severe nut allergy.",
             "4 will drink alcohol.",
             "1 wheelchair user.",
@@ -159,10 +159,12 @@
     "note": "Prices include VAT. \"Published\" means the supplier's own price, with the year. \"UK market average\" is a typical national price. \"Estimate\" is a typical price where the supplier doesn't publish one.",
     "priceTypes": ["Published", "UK market average", "Estimate"],
     "_core": "Supplier IDs shown to students when the teacher page is set to Core pack. The rest appear only in Full pack.",
-    "core": ["S01", "S02", "S04", "S06", "S97", "S98", "S27", "S111", "S112", "S113", "S19", "S23", "S26", "S102", "S13", "S15", "S101", "S105", "S37", "S38", "S39", "S44", "S45", "S46", "S75", "S80", "S81", "S145", "S53", "S54", "S55", "S124", "S126", "S127", "S68", "S70", "S72", "S74", "S57", "S60", "S65", "S66", "S86", "S87", "S88", "S89", "S90", "S91", "S92", "S150"],
+    "core": ["S01", "S02", "S04", "S06", "S97", "S98", "S27", "S111", "S112", "S113", "S19", "S23", "S26", "S102", "S13", "S15", "S101", "S105", "S151", "S152", "S154", "S155", "S157", "S158", "S159", "S162", "S37", "S38", "S39", "S44", "S45", "S46", "S75", "S80", "S81", "S145", "S166", "S167", "S53", "S54", "S55", "S124", "S126", "S127", "S68", "S70", "S72", "S74", "S57", "S60", "S65", "S66", "S86", "S87", "S88", "S89", "S90", "S91", "S92", "S150"],
     "categories": [
       { "name": "Local: venues and party nights", "colour": "#0B6E78", "soft": "#DDF1EE", "description": "Places to hold the party in and around Bexhill, including shared party nights and restaurants." },
       { "name": "Local: activities and days out", "colour": "#2E6E4E", "soft": "#E2F0E8", "description": "Things to do locally. Most need food or a venue added." },
+      { "name": "Brighton: venues and party nights", "colour": "#B4236A", "soft": "#FBE3EE", "description": "Venues and party nights in Brighton, about an hour from Bexhill." },
+      { "name": "Brighton: activities and attractions", "colour": "#8A2BA0", "soft": "#F3E3F7", "description": "Things to do in Brighton. Food and travel are extra." },
       { "name": "London: venues and party packages", "colour": "#1F4E8C", "soft": "#E1EAF6", "description": "London venues and packages that include food or drink." },
       { "name": "London: activities and attractions", "colour": "#5B4A9E", "soft": "#ECE8F7", "description": "Things to see and do in London. Food and travel are extra." },
       { "name": "Coaches and minibuses (hire a vehicle)", "colour": "#8A5A00", "soft": "#FBF0D9", "description": "Hire a whole vehicle with a driver. Priced per vehicle, whoever travels." },
@@ -241,7 +243,7 @@
         "heading": "Timings",
         "blocks": [
           { "type": "list", "items": [
-            "**60 minutes:** read the packs, choose three party ideas and cost them.",
+            "**60 minutes:** read the packs, then cost three party ideas: one local, one in Brighton and one in London.",
             "**25 minutes:** check your figures, choose your recommendation and practise your pitch.",
             "**Then:** each team presents to the Finance Manager for 3 minutes."
           ] }
@@ -250,13 +252,13 @@
       {
         "heading": "Roles",
         "blocks": [
-          { "type": "p", "text": "Each person costs one of the three party ideas. The **Finance Director** also keeps the team to time, makes the final recommendation and opens the pitch. In a pair, split the third idea between you." }
+          { "type": "p", "text": "Each person costs one party idea: one local, one in Brighton, one in London. The **Finance Director** also keeps the team to time, makes the final recommendation and opens the pitch. In a pair, split the third idea between you." }
         ]
       },
       {
         "heading": "Tasks",
         "blocks": [
-          { "type": "task", "label": "Task 1: Cost three party ideas.", "text": "Choose three different party ideas from the Supplier pack. For each one:", "items": [
+          { "type": "task", "label": "Task 1: Cost three party ideas.", "text": "Plan three party ideas from the Supplier pack: one local, one in Brighton and one in London. For each one:", "items": [
             "List every cost, with its supplier ID.",
             "Say whether each cost is **fixed** (the same however many come) or **variable** (per person).",
             "Work out the total cost and the cost per head for the number of staff you expect.",

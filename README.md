@@ -24,7 +24,7 @@ It runs entirely in the teacher's browser:
 
 ## Core and Full pack
 
-Students get the Core pack at the normal links: 20 staff comments and 50 suppliers. The Full pack (all 40 comments and 150 suppliers) is a copy of the site under `/full/`, for example `/full/suppliers/`. Every Full pack page links to other Full pack pages. Core pages don't include the hidden comments or suppliers at all.
+Students get the Core pack at the normal links: 20 staff comments and 60 suppliers. The Full pack (all 40 comments and 167 suppliers) is a copy of the site under `/full/`, for example `/full/suppliers/`. Every Full pack page links to other Full pack pages. Core pages don't include the hidden comments or suppliers at all.
 
 To change what's in the Core pack, edit `client.coreComments` (staff names) and `suppliers.core` (supplier IDs) in `content/content.json`. `npm test` fails if a name or ID doesn't exist. Supplier IDs are the same in both packs.
 

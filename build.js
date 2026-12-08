@@ -259,9 +259,9 @@ function suppliersPage(c, pack) {
   const groupOf = (t) => known.find((k) => String(t || '').startsWith(k)) || String(t || '');
   const priceTypes = [...known, ...new Set(suppliers.map((s) => groupOf(s.price_type)).filter((t) => t && !known.includes(t)))];
 
-  // Venues and activities belong to Local or London by their category name. Everything else
+  // Venues and activities belong to Local, Brighton or London by their category name. Everything else
   // (transport, food, drinks, entertainment, staff) is needed either way, so shows under both.
-  const whereOf = (cat) => (/^local\b/i.test(cat) ? 'local' : /^london\b/i.test(cat) ? 'london' : 'any');
+  const whereOf = (cat) => (cat.match(/^(local|brighton|london)\b/i) || [null, 'any'])[1].toLowerCase();
 
   const card = (s) => {
       const name = s.url
@@ -321,9 +321,10 @@ ${items.map(card).join('\n')}
   <div class="where-options">
     ${chip('where', '', 'All', true, 'where-all')}
     ${chip('where', 'local', 'Local (Bexhill area)', false, 'where-local')}
+    ${chip('where', 'brighton', 'Brighton', false, 'where-brighton')}
     ${chip('where', 'london', 'London', false, 'where-london')}
   </div>
-  <p class="where-hint">Transport, food, drinks, entertainment and staff show under both.</p>
+  <p class="where-hint">Transport, food, drinks, entertainment and staff show under every location.</p>
 </div>
 </div>
 <div data-list="suppliers">

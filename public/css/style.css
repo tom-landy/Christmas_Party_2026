@@ -318,7 +318,7 @@ input[type="search"] {
   background: var(--navy); color: #fff; border-radius: var(--radius); padding: 1rem; margin: 1rem 0 1.5rem;
 }
 .where-label { font-weight: 800; font-size: 1.15rem; }
-.where-options { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 0.6rem; }
+.where-options { display: grid; grid-template-columns: 1fr 2fr 2fr 2fr; gap: 0.6rem; }
 .where-bar .chip {
   min-height: 52px; font-size: 1.1rem; font-weight: 800; width: 100%;
   background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.55);
@@ -327,11 +327,12 @@ input[type="search"] {
 .where-bar .chip[aria-pressed="true"] { color: #fff; }
 .where-bar .where-all[aria-pressed="true"] { background: var(--coral); border-color: var(--coral); }
 .where-bar .where-local[aria-pressed="true"] { background: #0B6E78; border-color: #fff; }
+.where-bar .where-brighton[aria-pressed="true"] { background: #B4236A; border-color: #fff; }
 .where-bar .where-london[aria-pressed="true"] { background: #1F4E8C; border-color: #fff; }
 .where-hint { grid-column: 2; margin: 0; font-size: 0.9rem; color: #D5DEE4; }
 @media (max-width: 40rem) {
   .where-bar { grid-template-columns: 1fr; }
-  .where-options { grid-template-columns: 1fr 1fr 1fr; }
+  .where-options { grid-template-columns: 1fr 1fr; }
   .where-bar .chip { font-size: 0.95rem; padding: 0.4rem; }
   .where-hint { grid-column: 1; }
 }

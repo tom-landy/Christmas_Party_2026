@@ -1648,5 +1648,192 @@
   "price_type": "Estimate",
   "url": "",
   "id": "S150"
+ },
+ {
+  "category": "Brighton: venues and party nights",
+  "supplier": "Brighton Racecourse, Simply Christmas party nights",
+  "location": "Brighton Racecourse",
+  "included": "Shared party night with dinner and disco, 6.30pm to 1am",
+  "price": "£50 per person",
+  "notes": "Listed dates are Friday 11 and Saturday 12 December 2026. £20 deposit per person to book.",
+  "price_type": "Published 2026",
+  "url": "https://www.brighton-racecourse.co.uk/your-venue/christmas-parties",
+  "id": "S151"
+ },
+ {
+  "category": "Brighton: venues and party nights",
+  "supplier": "DoubleTree by Hilton Brighton Metropole, Christmas party nights",
+  "location": "Brighton seafront",
+  "included": "Shared party night, 3-course dinner, DJ",
+  "price": "About £55 per person",
+  "notes": "Large seafront hotel. Weeknight dates are usually cheaper than weekends.",
+  "price_type": "Estimate",
+  "url": "https://www.visitbrighton.com/whats-on/christmas-parties-at-doubletree-by-hilton-brighton-metropole-p2686941",
+  "id": "S152"
+ },
+ {
+  "category": "Brighton: venues and party nights",
+  "supplier": "Mercure Brighton Seafront, Christmas party nights",
+  "location": "Brighton seafront",
+  "included": "Shared party night with dinner and disco",
+  "price": "From £55 per person",
+  "notes": "Price from the 2025 brochure. 2026 prices not yet published.",
+  "price_type": "Published (2025 season)",
+  "url": "https://www.mercurebrighton.co.uk/wp-content/uploads/sites/18/2025/09/Mercure-Brighton-Seafront-Christmas-Brochure-2025.pdf",
+  "id": "S153"
+ },
+ {
+  "category": "Brighton: venues and party nights",
+  "supplier": "Private dining room, Brighton restaurant",
+  "location": "Central Brighton",
+  "included": "Private room and a set 3-course menu",
+  "price": "About £35 per person",
+  "notes": "Typical Brighton range is £25 to £45 per person. Most private rooms take 40 to 80.",
+  "price_type": "Estimate",
+  "url": "https://www.tagvenue.com/hire/christmas-party-venues/brighton",
+  "id": "S154"
+ },
+ {
+  "category": "Brighton: venues and party nights",
+  "supplier": "Royal Pavilion, Christmas Banquet",
+  "location": "Royal Pavilion, central Brighton",
+  "included": "Banquet in the Royal Pavilion's state rooms, 6.30pm to 11pm",
+  "price": "£175 per person",
+  "notes": "Thursday 17 to Saturday 19 December 2026. Over-18s only in 2025.",
+  "price_type": "Published 2026",
+  "url": "https://www.visitbrighton.com/whats-on/royal-pavilion-christmas-banquets-p2927331",
+  "id": "S155"
+ },
+ {
+  "category": "Brighton: venues and party nights",
+  "supplier": "Seafront chain restaurant, group set menu",
+  "location": "Brighton seafront",
+  "included": "2-course set menu for a large group, no private room",
+  "price": "About £25 per person",
+  "notes": "Typical price for a weeknight group booking. The group shares the restaurant with other diners.",
+  "price_type": "Estimate",
+  "url": "",
+  "id": "S156"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Brighton i360 viewing tower, group ticket",
+  "location": "Brighton seafront",
+  "included": "Flight up the viewing tower, about 25 minutes",
+  "price": "£15.75 per adult",
+  "notes": "Group rate for 15 or more (15% off the £18.50 full price). Book through the groups team.",
+  "price_type": "Published (undated listing)",
+  "url": "https://brightoni360.co.uk/plan-your-visit/groups/",
+  "id": "S157"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Royal Pavilion Ice Rink",
+  "location": "Royal Pavilion Gardens, central Brighton",
+  "included": "Ice skating session with skate hire",
+  "price": "About £15 per adult",
+  "notes": "Price based on the 2025 to 2026 season. 10% off for groups of 10 or more.",
+  "price_type": "Estimate",
+  "url": "https://www.visitbrighton.com/whats-on/royal-pavilion-ice-rink-p2724111",
+  "id": "S158"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Hollywood Bowl, Brighton Marina",
+  "location": "Brighton Marina",
+  "included": "Ten-pin bowling, 26 lanes",
+  "price": "About £8 per person per game",
+  "notes": "Allow about 10 minutes per person per game. Prices vary by day and time.",
+  "price_type": "Estimate",
+  "url": "https://hollywoodbowl.co.uk/brighton",
+  "id": "S159"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Escape the Cell escape room",
+  "location": "London Road, Brighton",
+  "included": "60-minute escape room",
+  "price": "£18.50 per person",
+  "notes": "Up to 7 players per room, so a group of 40 needs several rooms or sessions.",
+  "price_type": "Published (undated listing)",
+  "url": "https://bookaparty.com/products/3110-escape-the-cell",
+  "id": "S160"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Bewilder Box escape rooms",
+  "location": "Hove",
+  "included": "60-minute escape room",
+  "price": "About £22 per person",
+  "notes": "Price per person for a team of 6 or 7. Smaller teams pay more each.",
+  "price_type": "Published (undated listing)",
+  "url": "https://www.visitbrighton.com/things-to-do/bewilder-box-escape-rooms-brighton-p1348021",
+  "id": "S161"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Aladdin pantomime, Brighton Metropole",
+  "location": "Brighton seafront",
+  "included": "Pantomime ticket",
+  "price": "From £20 per person",
+  "notes": "Christmas 2026 run. Prices depend on seat and performance.",
+  "price_type": "Published 2026",
+  "url": "https://www.lovetovisit.com/uk-attractions/brighton-family-panto/aladdin",
+  "id": "S162"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "The Big Christmas Singalong, Brighton Dome",
+  "location": "Brighton Dome, central Brighton",
+  "included": "Concert ticket",
+  "price": "£21.50 per person",
+  "notes": "Tuesday 15 December 2026 only.",
+  "price_type": "Published 2026",
+  "url": "https://www.planomato.com/en/brighton/p/the-big-christmas-singalong-2026",
+  "id": "S163"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Live At Christmas comedy, Brighton Dome",
+  "location": "Brighton Dome, central Brighton",
+  "included": "Comedy show ticket",
+  "price": "About £32 per person",
+  "notes": "Sunday 20 December 2026 only.",
+  "price_type": "Published 2026",
+  "url": "https://www.visitbrighton.com/whats-on/live-at-christmas-sara-pascoe-bridget-christie-p2907191",
+  "id": "S164"
+ },
+ {
+  "category": "Brighton: activities and attractions",
+  "supplier": "Brighton Palace Pier",
+  "location": "Brighton seafront",
+  "included": "Free entry. Rides and arcades cost extra",
+  "price": "Free entry, rides about £3 to £5 each",
+  "notes": "Open in winter, but some rides close in bad weather.",
+  "price_type": "Estimate",
+  "url": "https://www.brightonpier.co.uk/",
+  "id": "S165"
+ },
+ {
+  "category": "Coaches and minibuses (hire a vehicle)",
+  "supplier": "Redwing Coaches, 49-seat coach (Bexhill to Brighton evening)",
+  "location": "Covers Hastings, Bexhill, Eastbourne",
+  "included": "Coach and driver to Brighton and back, evening",
+  "price": "About £500 per coach",
+  "notes": "About 1 hour 15 minutes each way. Late return after 11.30pm costs extra (see the late return entry).",
+  "price_type": "Estimate",
+  "url": "https://redwing-coaches.co.uk/coach-hire-sussex",
+  "id": "S166"
+ },
+ {
+  "category": "Trains, buses and taxis (pay per person)",
+  "supplier": "Southern train, Bexhill to Brighton return",
+  "location": "Bexhill station",
+  "included": "Standard class return, about 1 hour 10 minutes each way",
+  "price": "About £24 per person",
+  "notes": "Direct trains. Check the time of the last train back before planning a late finish.",
+  "price_type": "Estimate",
+  "url": "https://www.southernrailway.com/journey/bexhill-to-brighton",
+  "id": "S167"
  }
 ]
