@@ -2,7 +2,7 @@
 
 ## What strong teams spot without being told
 
-- 40 said yes in a survey. Some won't turn up, and the wedding curveball cuts it further. Do they plan for 40 and say why, or allow for drop-out? Past parties averaged well under 80% turnout.
+- The client pack gives 50 staff and 80% saying yes, not the number. Teams should work out 40 themselves, and the department table adds up to 40 as a check. Some of the 40 won't turn up, and the wedding curveball cuts it further. Do they plan for 40 and say why, or allow for drop-out? Past parties averaged well under 80% turnout.
 - They hold back a contingency and justify the amount. The Finance Manager's comment hints at it but gives no figure.
 - 40 people fit one 49-seat coach, and it must be wheelchair-accessible (Kwame). Fixed costs like the coach, DJ and room hire weigh heavily on a group this size.
 - The 17-year-olds: licensed venue rules, the alcohol policy, transport home.
@@ -32,7 +32,7 @@ Option B: Brighton, a private dining room with a set menu (S154). Fixed: Brighto
 
 Option C: London. Fixed: day coach £750 (S38) + accessible upgrade £150 (S45) + late return £90 (S46) + restaurant room hire £500 (S26). Variable: set menu £35 (S26) + Winter Wonderland standard entry £5.50 (S13).
 
-### Curveball 1: 33 attendees
+### Curveball 1: 7 fewer staff (33 if the team planned for 40)
 
 | | Option A (local) | Option B (Brighton) | Option C (London) |
 |---|---:|---:|---:|

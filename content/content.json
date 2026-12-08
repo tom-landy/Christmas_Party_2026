@@ -32,11 +32,10 @@
           { "type": "p", "text": "From Helen Marsh, General Manager:" },
           { "type": "quote", "text": "Our staff survey this autumn showed low morale and high turnover. I want a Christmas party that every department feels was planned for them. It can be local, in Brighton or in London. You have £2,000." },
           { "type": "list", "items": [
-            "50 staff. In the staff survey, 40 (80%) said they would go.",
+            "50 staff. In the staff survey, 80% said they would go.",
             "Budget: £2,000. All prices in this pack include VAT.",
             "Every Friday and Saturday in December is fully booked with weddings and Christmas parties.",
             "The hotel never closes. Around 10 staff will be on shift whatever date is chosen.",
-            "About 10% of those going say they will drink alcohol.",
             "Two kitchen apprentices are 17.",
             "HMRC rule: a staff party is tax-free for employees if it is annual, open to all staff, and costs £150 or less per head including VAT. If it costs even £1 more per head, the whole cost becomes a taxable benefit, not just the extra."
           ] }
@@ -59,14 +58,14 @@
               ["Spa and Leisure", "4", "3", "7am to 9pm rota"],
               ["Management and Admin", "5", "5", "Office hours"]
             ],
-            "foot": ["Total", "50", "40", ""]
+            "foot": ["Total", "50", "", ""]
           }
         ]
       },
       {
         "heading": "Survey results",
         "blocks": [
-          { "type": "p", "text": "Survey results from the 40 going:" },
+          { "type": "p", "text": "Survey results from the staff who said they would go:" },
           { "type": "list", "items": [
             "Location: 18 prefer local, 8 prefer Brighton, 9 prefer London, 5 no preference.",
             "Dietary: 5 vegetarian, 2 vegan, 3 halal, 1 gluten-free, 1 severe nut allergy.",
@@ -271,7 +270,7 @@
   },
 
   "curveballs": [
-    { "id": "wedding", "audience": "both", "text": "A 30-room wedding has just been booked on the party date. 7 more staff must work, so attendance falls to 33. Venue and coach costs don't change." },
+    { "id": "wedding", "audience": "both", "text": "A 30-room wedding has just been booked on the party date. 7 staff who were coming must now work that night instead. Venue and coach costs don't change." },
     { "id": "coach", "audience": "main", "text": "The coach firm can't return after 11.30pm. Either finish earlier or pay the later-return supplement." },
     { "id": "caterer", "audience": "unit3", "text": "The caterer has raised food prices by £2 per person across all options." }
   ]
