@@ -128,6 +128,12 @@ body.presenting { overflow: hidden; }
 }
 @keyframes snow-fall { to { top: 105vh; } }
 @keyframes snow-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+.snow-toggle {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 41; min-height: 44px; padding: 0 1rem;
+  background: var(--navy); color: #fff; border: 2px solid var(--gold); border-radius: 999px;
+  font: inherit; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(15,42,61,0.3);
+}
+.snow-toggle:hover, .snow-toggle:focus-visible { background: var(--navy-2); }
 
 /* ---------- landing ---------- */
 
@@ -431,7 +437,7 @@ input[type="search"] {
 /* ---------- print ---------- */
 
 @media print {
-  .site-header nav, .present, .snow, .filters, .where-bar, .chip, button, .button,
+  .site-header nav, .present, .snow, .snow-toggle, .filters, .where-bar, .chip, button, .button,
   .big-buttons, .panel, .hero::after, .hero-mark, .brand-mark { display: none !important; }
   .site-header, .hero { background: none; color: #000; padding: 0; border: 0; }
   .brand, .brand-sub, .hero h1, .hero .lead, .hero-kicker { color: #000; }
