@@ -35,11 +35,15 @@
     var raw = localStorage.getItem(KEY) || '';
     if (!force && raw === last) return;
     last = raw;
-    var teams = read().sort(function (a, b) { return b.score - a.score; });
-    countEl.textContent = teams.length + (teams.length === 1 ? ' team' : ' teams');
-    empty.hidden = teams.length > 0;
+    var all = read();
+    var isScored = function (t) { return t.scored !== false; };
+    var scored = all.filter(isScored).sort(function (a, b) { return b.score - a.score; });
+    var waiting = all.filter(function (t) { return !isScored(t); });
+    countEl.textContent = all.length + (all.length === 1 ? ' team' : ' teams') + (waiting.length ? ', ' + scored.length + ' scored so far' : '');
+    empty.hidden = all.length > 0;
 
     awards.textContent = '';
+    var teams = scored;
     if (teams.length) {
       var t;
       t = best(teams, function (x) { return x.attendance; });
@@ -96,6 +100,17 @@
       });
       score.appendChild(rm);
       li.appendChild(score);
+      board.appendChild(li);
+    });
+    waiting.forEach(function (t) {
+      var li = el('li', 'team waiting');
+      li.appendChild(el('span', 'rank', ''));
+      var main = el('div', 'team-main');
+      var head = el('div', 'team-head');
+      head.appendChild(el('h2', 'team-name', t.team));
+      head.appendChild(el('span', 'team-verdict', 'Waiting to be scored'));
+      main.appendChild(head);
+      li.appendChild(main);
       board.appendChild(li);
     });
   }

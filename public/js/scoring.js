@@ -422,7 +422,7 @@
   });
   $$('[data-where]').forEach(function (b) { b.addEventListener('change', function () { state.where[b.dataset.where] = b.checked; update(); }); });
   $$('[data-policy]').forEach(function (b) { b.addEventListener('change', function () { state.policies[b.dataset.policy] = b.checked; update(); }); });
-  $('#team').addEventListener('input', function (e) { state.team = e.target.value; save(); });
+  $('#team').addEventListener('input', function (e) { state.team = e.target.value; update(); });
   $('#contribution').addEventListener('input', function (e) { state.contribution = e.target.value; update(); });
   $('#own-way').addEventListener('input', function (e) { state.ownWay = e.target.value; update(); });
 
@@ -645,9 +645,11 @@
     if (typeof syncSaved === 'function') syncSaved(r);
   }
 
+  // Clear the choices but keep the team, so a team on the dashboard stays linked.
   $('#reset').addEventListener('click', function () {
-    if (!confirm('Clear every choice for the next team?')) return;
-    state = blank();
+    var who = (state.team || '').trim();
+    if (!confirm(who ? 'Clear every choice for ' + who + '?' : 'Clear every choice?')) return;
+    state = Object.assign(blank(), { team: state.team, linked: state.linked });
     syncInputs();
     update();
     renderPicker();
@@ -656,18 +658,18 @@
   // Wipe every saved team (the dashboard empties too) and the current form.
   $('#reset-all').addEventListener('click', function () {
     if (!confirm('Delete every saved team and clear the dashboard? This cannot be undone.')) return;
-    try { localStorage.removeItem('crestwood-dashboard-v1'); } catch (e) {}
+    try { localStorage.removeItem(DASH); } catch (e) {}
     state = blank();
     syncInputs();
     update();
     renderPicker();
-    renderLoadList();
     $('#save-status').textContent = 'All teams cleared.';
   });
 
-  // ---------- dashboard (/dashboard/) ----------
+  // ---------- teams and the dashboard (/dashboard/) ----------
   // Saved teams live in this browser. A dashboard open in another window updates as soon as
-  // they change. Once a team is saved, later edits to it update the dashboard automatically.
+  // they change. state.linked names the saved team this form belongs to: every change to the
+  // form, its name included, updates that team on the dashboard.
   var DASH = 'crestwood-dashboard-v1';
   function readTeams() {
     try { return JSON.parse(localStorage.getItem(DASH)) || []; } catch (e) { return []; }
@@ -677,66 +679,105 @@
   }
   function findTeam(teams, name) {
     var at = -1;
-    teams.forEach(function (t, i) { if (t.team.toLowerCase() === name.toLowerCase()) at = i; });
+    name = (name || '').trim().toLowerCase();
+    teams.forEach(function (t, i) { if (t.team.toLowerCase() === name) at = i; });
     return at;
   }
-  function entryFor(r) {
+  function entryFor(st, r) {
     return {
-      team: state.team.trim(), saved: Date.now(), score: r.score, verdict: r.verdict,
+      team: st.team.trim(), saved: Date.now(), scored: st.lines.length > 0, score: r.score, verdict: r.verdict,
       attendance: r.attendance, total: Math.round(r.total * 100) / 100, net: Math.round(r.net * 100) / 100,
       perHead: Math.round(r.perHead * 100) / 100,
       listened: r.lists.listened.length, ignored: r.lists.ignored.length, lost: r.lists.lost.length,
       places: ['local', 'brighton', 'london'].filter(function (k) { return r.flags[k]; }),
-      months: (state.months || []).slice(), days: (state.days || []).slice(), times: (state.times || []).slice(),
+      months: (st.months || []).slice(), days: (st.days || []).slice(), times: (st.times || []).slice(),
       parts: r.parts.map(function (p) { return { label: p.label, pts: p.pts, max: p.max }; }),
       problems: r.warnings.length,
-      state: JSON.parse(JSON.stringify(state)),
+      state: JSON.parse(JSON.stringify(st)),
     };
   }
-  // Called after every change: keeps an already-saved team up to date.
+  // Called after every change: keeps the linked team up to date, renaming it if the name changed.
   function syncSaved(r) {
+    if (!state.linked) return;
+    var teams = readTeams();
+    var at = findTeam(teams, state.linked);
+    if (at === -1) { state.linked = ''; save(); renderTabs(); return; }
     var name = (state.team || '').trim();
-    if (!name) return;
+    var clash = findTeam(teams, name);
+    if (!name || (clash !== -1 && clash !== at)) name = teams[at].team;
+    var st = Object.assign({}, state, { team: name, linked: name });
+    teams[at] = entryFor(st, r);
+    writeTeams(teams);
+    if (state.linked !== name) { state.linked = name; save(); }
+    renderTabs();
+  }
+  function renderTabs() {
+    var box = $('#team-tabs');
+    var teams = readTeams();
+    box.textContent = '';
+    box.hidden = !teams.length;
+    teams.forEach(function (t) {
+      var b = el('button', 'team-tab');
+      b.type = 'button';
+      b.setAttribute('aria-pressed', state.linked && t.team.toLowerCase() === state.linked.toLowerCase() ? 'true' : 'false');
+      b.appendChild(el('span', 'team-tab-name', t.team));
+      b.appendChild(el('span', 'team-tab-score', t.scored === false ? 'not scored' : t.score.toLocaleString('en-GB')));
+      b.addEventListener('click', function () { openTeam(t.team); });
+      box.appendChild(b);
+    });
+  }
+  function openTeam(name) {
     var teams = readTeams();
     var at = findTeam(teams, name);
     if (at === -1) return;
-    teams[at] = entryFor(r);
-    writeTeams(teams);
+    state = Object.assign(blank(), teams[at].state, { team: teams[at].team, linked: teams[at].team });
+    syncInputs();
+    update();
+    renderPicker();
+    $('#save-status').textContent = 'Scoring ' + state.team + '. Changes update the dashboard live.';
   }
-  function renderLoadList() {
-    var sel = $('#load-team');
+  $('#add-teams-btn').addEventListener('click', function () {
+    var input = $('#add-teams');
+    var names = input.value.split(/[,\n]/).map(function (s) { return s.trim(); }).filter(Boolean);
+    if (!names.length) { input.focus(); return; }
     var teams = readTeams();
-    sel.textContent = '';
-    var first = el('option', null, teams.length ? 'Load a saved team…' : 'No saved teams yet');
-    first.value = '';
-    sel.appendChild(first);
-    teams.forEach(function (t) { var o = el('option', null, t.team); o.value = t.team; sel.appendChild(o); });
-    sel.disabled = !teams.length;
-  }
+    var added = [];
+    names.forEach(function (n) {
+      if (findTeam(teams, n) !== -1) return;
+      var st = Object.assign(blank(), { team: n, linked: n });
+      teams.push(entryFor(st, compute(st, data)));
+      added.push(n);
+    });
+    writeTeams(teams);
+    input.value = '';
+    // Open the first new team unless the form is already busy with one.
+    if (added.length && !state.linked && !state.lines.length) openTeam(added[0]);
+    else renderTabs();
+    $('#save-status').textContent = added.length
+      ? 'Added ' + added.join(', ') + '. Click a team to score it.'
+      : 'Those teams are already on the dashboard.';
+  });
+  $('#add-teams').addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); $('#add-teams-btn').click(); }
+  });
   $('#save-dash').addEventListener('click', function () {
     var name = (state.team || '').trim();
     if (!name) { $('#save-status').textContent = 'Give the team a name first.'; $('#team').focus(); return; }
     var teams = readTeams();
-    var at = findTeam(teams, name);
-    var entry = entryFor(compute(state, data));
+    var at = findTeam(teams, state.linked || name);
+    if (at === -1) at = findTeam(teams, name);
+    var clash = findTeam(teams, name);
+    if (clash !== -1 && clash !== at) { $('#save-status').textContent = 'Another team is already called ' + teams[clash].team + '.'; return; }
+    state.linked = name;
+    var entry = entryFor(state, compute(state, data));
     if (at !== -1) teams[at] = entry; else teams.push(entry);
     writeTeams(teams);
-    renderLoadList();
+    save();
+    renderTabs();
     $('#save-status').textContent = name + ' is on the dashboard. Changes to this team now update it live.';
   });
-  $('#load-team').addEventListener('change', function (e) {
-    var teams = readTeams();
-    var at = findTeam(teams, e.target.value || '');
-    e.target.value = '';
-    if (at === -1) return;
-    state = Object.assign(blank(), teams[at].state);
-    syncInputs();
-    update();
-    renderPicker();
-    $('#save-status').textContent = 'Loaded ' + state.team + '. Changes update the dashboard live.';
-  });
-  window.addEventListener('storage', function (e) { if (e.key === DASH) renderLoadList(); });
-  renderLoadList();
+  window.addEventListener('storage', function (e) { if (e.key === DASH) renderTabs(); });
+  renderTabs();
 
   syncInputs();
   renderPicker();

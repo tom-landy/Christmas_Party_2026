@@ -30,7 +30,9 @@ Use the All, Local, Brighton and London buttons and the category buttons to narr
 
 ## Dashboard
 
-`/dashboard/` is a leaderboard of every team saved with **Save to dashboard** on the scoring tool: rank, score, verdict, attendance, cost to Crestwood, cost per head, staff listened to and lost, plus four awards. Open it in a second window (on the projector, say). It updates within a moment whenever a team is saved, and keeps updating while you change a saved team. Use the team list on the scoring tool to reload a saved team.
+On the scoring tool, type every team name at once into **Add teams** (separated by commas) and they all appear on the dashboard as "Waiting to be scored". Click a team's button to score it; every change goes straight to the dashboard, including a change of name. **Save to dashboard** adds a team typed into the Team box.
+
+`/dashboard/` is a leaderboard of every team on the scoring tool: rank, score, verdict, attendance, cost to Crestwood, cost per head, staff listened to and lost, plus four awards. Open it in a second window (on the projector, say). It updates within a moment whenever a team is saved, and keeps updating while you change a saved team.
 
 Teams are kept in this browser only, so the dashboard and the scoring tool must be open in the same browser on the same computer. **Reset all** on the scoring tool deletes every saved team and clears the form; **Clear all** on the dashboard does the same for the leaderboard.
 

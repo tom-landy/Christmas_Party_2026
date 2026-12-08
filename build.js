@@ -469,14 +469,21 @@ function scoringPage(c) {
     bodyClass: 'teacher scoring',
     scripts: ['/js/scoring.js'],
     body: `<h1>Score a party plan</h1>
-<p>Enter one team's choices. Tick more than one option in any group if the team has. The results update as you go and are saved in this browser. Use <strong>Clear for next team</strong> between teams.</p>
+<p>Enter one team's choices. Tick more than one option in any group if the team has. The results update as you go and are saved in this browser. Add all the team names at once, then click a team to score it. Every change goes straight to the dashboard.</p>
 <div class="score-layout">
 <div class="score-inputs">
-  <div class="score-team">
-    <label for="team">Team</label>
-    <input id="team" type="text" placeholder="Team name" autocomplete="off">
-    <select id="load-team" aria-label="Load a saved team"></select>
-    <button type="button" class="button secondary small" id="reset-all">Reset all</button>
+  <div class="score-teams">
+    <div class="score-team">
+      <label for="add-teams">Add teams</label>
+      <input id="add-teams" type="text" placeholder="All names at once: Reindeer, Elves, Snowmen" autocomplete="off">
+      <button type="button" class="button secondary small" id="add-teams-btn">Add</button>
+      <button type="button" class="button secondary small" id="reset-all">Reset all</button>
+    </div>
+    <div class="team-tabs" id="team-tabs" role="group" aria-label="Teams: click one to score it" hidden></div>
+    <div class="score-team">
+      <label for="team">Team</label>
+      <input id="team" type="text" placeholder="Team name" autocomplete="off">
+    </div>
   </div>
   ${group('When', `${listBox('months', 'Dec', 'December')}${listBox('months', 'Jan', 'January')}
   <span class="tick-break"></span>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => listBox('days', d, d)).join('')}
@@ -512,7 +519,7 @@ function scoringPage(c) {
   <div class="button-row">
     <button type="button" class="button" id="save-dash">Save to dashboard</button>
     <a class="button secondary" href="/dashboard/" target="_blank" rel="noopener">Open dashboard</a>
-    <button type="button" class="button secondary" id="reset">Clear for next team</button>
+    <button type="button" class="button secondary" id="reset">Clear this team's choices</button>
     <button type="button" class="button secondary" id="print">Print results</button>
   </div>
   <p class="status" id="save-status" aria-live="polite"></p>

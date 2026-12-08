@@ -538,6 +538,16 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 .score-team select { font: inherit; padding: 0.45rem 0.6rem; border: 2px solid #C9D3D9; border-radius: var(--radius); background: #fff; min-height: 40px; max-width: 100%; }
 .button.small { min-height: 40px; padding: 0.3rem 0.8rem; font-size: 0.9rem; }
 #reset-all { color: var(--coral); border-color: var(--coral); }
+.score-teams { background: var(--sand); border: 2px solid var(--line); border-radius: var(--radius); padding: 0.75rem 1rem 0.1rem; margin: 0 0 1rem; }
+.score-teams .score-team { margin-bottom: 0.75rem; }
+.score-teams label { min-width: 5.5rem; }
+.team-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 0.75rem; }
+.team-tabs[hidden] { display: none; }
+.team-tab { font: inherit; display: flex; flex-direction: column; align-items: flex-start; gap: 0.1rem; min-height: 44px; padding: 0.35rem 0.8rem; border: 2px solid var(--navy); border-radius: var(--radius); background: #fff; color: var(--navy); cursor: pointer; text-align: left; }
+.team-tab:hover { background: var(--foam); }
+.team-tab[aria-pressed="true"] { background: var(--navy); color: #fff; }
+.team-tab-name { font-weight: 800; }
+.team-tab-score { font-size: 0.78rem; font-weight: 600; opacity: 0.85; }
 .pick-where { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.4rem; background: var(--navy); padding: 0.5rem; border-radius: var(--radius); margin-bottom: 0.6rem; }
 .pick-where button { font: inherit; font-weight: 800; min-height: 42px; border-radius: var(--radius); border: 2px solid rgba(255,255,255,0.55); background: transparent; color: #fff; cursor: pointer; }
 .pick-where button:hover { background: rgba(255,255,255,0.1); }
@@ -593,6 +603,9 @@ body.dashboard main { max-width: 90rem; }
 .team-points { display: block; font-size: 2.4rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: var(--navy); }
 .team-of { color: var(--muted); font-weight: 700; font-size: 0.85rem; }
 .team-remove { display: block; margin: 0.4rem 0 0 auto; font: inherit; font-size: 0.75rem; color: var(--muted); background: none; border: 0; text-decoration: underline; cursor: pointer; }
+.team.waiting { grid-template-columns: 3.5rem minmax(0, 1fr); background: transparent; border-style: dashed; padding: 0.6rem 1rem; }
+.team.waiting .rank { background: transparent; border: 2px dashed var(--line); }
+.team.waiting .team-name { color: var(--muted); font-size: 1.25rem; }
 .dash-empty { font-size: 1.1rem; }
 .dash-empty[hidden] { display: none; }
 @media (max-width: 70rem) {
@@ -609,7 +622,7 @@ body.dashboard main { max-width: 90rem; }
 }
 
 @media print {
-  .pick-where, .pick-cats, .pick-search, #load-team, #reset-all, .team-remove, .pick-list, .line-remove, #reset, #print { display: none !important; }
+  .pick-where, .pick-cats, .pick-search, #reset-all, .score-teams .score-team:first-child, .team-tabs, .team-remove, .pick-list, .line-remove, #reset, #print { display: none !important; }
   .score-layout { grid-template-columns: 1fr; }
   .score-card { background: none; color: #000; border: 2px solid #000; }
   .who-list h3 { color: #000; background: none; }
