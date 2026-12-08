@@ -1,6 +1,6 @@
 # Crestwood Staff Christmas Party lesson site
 
-Node + Express, no database, no build step.
+A static site: plain HTML, CSS and JavaScript built from the files in `content/`. No server runs, so on Render it never sleeps and loads straight away.
 
 ## Run locally
 
@@ -9,33 +9,42 @@ npm install
 npm start
 ```
 
-Open http://localhost:3000. The teacher page is at `/teacher`. It has no password and is not linked from any student page, so only people who know the URL will find it. Anyone who does find it can see the answers and release curveballs.
+This builds the site into `dist/` and previews it at http://localhost:3000. `npm run build` only builds. `npm test` builds into a temporary folder and checks every page exists, every link works, the Core and Full packs have the right number of comments and suppliers, and no student page shows teacher notes or curveballs.
+
+## Teacher page
+
+The teacher page is at `/teacher/`. It has no password and isn't linked from any student page, so only people who know the address will find it. Anyone who does can see the answers.
+
+It runs entirely in the teacher's browser:
+
+- **Projector view:** full screen with the timer large, plus any updates (curveballs) you have shown. Esc or Close comes back.
+- **Timer:** 60 minutes, start, pause, reset. It carries on if the page is refreshed or reopened on the same computer.
+- **Curveballs:** "Show on projector" puts one on screen and opens the projector view. Students no longer get curveballs on their own devices; read them out or show them on the projector.
+- **Pack size:** lists the links for each pack (below).
 
 ## Core and Full pack
 
-By default students see a Core pack: 20 staff comments and 50 suppliers. The Pack size setting on `/teacher` switches to the Full pack (all 40 comments and 150 suppliers) and back. Open client and supplier pages reload within about 10 seconds. Only the chosen items are sent to the browser, so students can't find the rest in the page source. A restart sets it back to Core.
+Students get the Core pack at the normal links: 20 staff comments and 50 suppliers. The Full pack (all 40 comments and 150 suppliers) is a copy of the site under `/full/`, for example `/full/suppliers/`. Every Full pack page links to other Full pack pages. Core pages don't include the hidden comments or suppliers at all.
 
-To change what is in the Core pack, edit `client.coreComments` (staff names) and `suppliers.core` (supplier IDs) in `content.json`. `npm test` fails if a name or ID doesn't exist. Supplier IDs are the same in both packs.
-
-`npm test` starts the server and checks every page loads, curveballs reach only the right pages, and no student page or API shows teacher notes or unreleased curveballs.
+To change what's in the Core pack, edit `client.coreComments` (staff names) and `suppliers.core` (supplier IDs) in `content/content.json`. `npm test` fails if a name or ID doesn't exist. Supplier IDs are the same in both packs.
 
 ## Deploy to Render
 
 1. Push this repo to GitHub.
-2. In Render: New > Blueprint, pick the repo. It reads `render.yaml`. There are no secrets to set.
+2. In Render: New > Blueprint, pick the repo and branch. It reads `render.yaml` and creates a static site. There are no secrets to set.
 
-Render's free tier sleeps when idle and takes up to a minute to wake. A restart or sleep also clears released curveballs and resets the timer, because they are held in memory. **Open the site a few minutes before the lesson**, and release curveballs after it is awake. Run one instance only (the default), or instances will disagree about what is released.
+Render runs `npm ci && npm run build` and publishes `dist/`. Each push to the branch rebuilds the site in a minute or two. Old `/tlevel` links redirect to `/main/`.
 
 ## Where to edit content
 
-Everything is in `content/`. Pages read these files on every request, so locally a refresh shows your change. On Render, commit and push to redeploy.
+Everything is in `content/`. Run `npm start` again (or `npm run build`) to see a change locally. On Render, commit and push to rebuild.
 
 | File | What it holds |
 |---|---|
 | `content.json` | Client pack (brief, staff profile, survey, staff comments), Main task (both classes), Unit 3 finance task, curveball wording, landing text |
 | `suppliers.json` | Supplier pack. Fields: id, category, supplier, location, included, price, notes, price_type, url |
 | `previous.md` | Previous parties page (Markdown) |
-| `teacher.md` | Teacher notes and answer tables (Markdown). Only ever shown on `/teacher` |
+| `teacher.md` | Teacher notes and answer tables (Markdown). Only ever shown on `/teacher/` |
 
 In `content.json` text, `**bold**` and `[link text](/suppliers)` work. Supplier categories (name, order, colour and the one-line description under each heading) are listed under `suppliers.categories` in `content.json`. Every `category` in `suppliers.json` must match one of those names exactly: `npm test` fails if one doesn't. `price` can be a number (shown as £) or a string.
 

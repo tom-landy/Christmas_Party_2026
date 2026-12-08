@@ -1,11 +1,54 @@
+# Render Blueprint: a static site. It never sleeps and loads straight away.
 services:
   - type: web
     name: crestwood-christmas-party
-    runtime: node
-    plan: free
-    buildCommand: npm ci
-    startCommand: npm start
-    healthCheckPath: /healthz
+    runtime: static
+    buildCommand: npm ci && npm run build
+    staticPublishPath: ./dist
     envVars:
       - key: NODE_VERSION
         value: "20"
+    headers:
+      - path: /teacher/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
+    routes:
+      - type: redirect
+        source: /tlevel
+        destination: /main/
+      - type: redirect
+        source: /client
+        destination: /client/
+      - type: redirect
+        source: /previous
+        destination: /previous/
+      - type: redirect
+        source: /suppliers
+        destination: /suppliers/
+      - type: redirect
+        source: /main
+        destination: /main/
+      - type: redirect
+        source: /unit3
+        destination: /unit3/
+      - type: redirect
+        source: /teacher
+        destination: /teacher/
+      - type: redirect
+        source: /full
+        destination: /full/
+      - type: redirect
+        source: /full/client
+        destination: /full/client/
+      - type: redirect
+        source: /full/previous
+        destination: /full/previous/
+      - type: redirect
+        source: /full/suppliers
+        destination: /full/suppliers/
+      - type: redirect
+        source: /full/main
+        destination: /full/main/
+      - type: redirect
+        source: /full/unit3
+        destination: /full/unit3/

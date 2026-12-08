@@ -1,18 +1,13 @@
 'use strict';
-
-const express = require('express');
+// Builds the whole site as static HTML into dist/. Run with: npm run build
+// Core pack pages are at the normal URLs. The Full pack is a copy of the site under /full/.
 const fs = require('fs');
 const path = require('path');
 const { marked } = require('marked');
 
-const PORT = process.env.PORT || 3000;
-const CONTENT_DIR = path.join(__dirname, 'content');
-
-const app = express();
-app.set('trust proxy', 1);
-app.disable('x-powered-by');
-
-// ---------- content (read on every request so edits show without a restart) ----------
+const ROOT = __dirname;
+const CONTENT_DIR = path.join(ROOT, 'content');
+const OUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'dist');
 
 function readContent() {
   return JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'content.json'), 'utf8'));
@@ -25,48 +20,17 @@ function readMarkdown(name) {
   return html.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
 }
 
-// ---------- live state (in memory) ----------
-
-const released = new Set();
-// 'core' shows the shorter lists set in content.json; 'full' shows every comment and supplier.
-let packMode = 'core';
-const TIMER_DEFAULT_MS = 60 * 60 * 1000;
-const timer = { remaining: TIMER_DEFAULT_MS, running: false, startedAt: 0, visible: false };
-
-function timerSnapshot() {
-  if (timer.running) {
-    const left = timer.remaining - (Date.now() - timer.startedAt);
-    if (left <= 0) {
-      timer.running = false;
-      timer.remaining = 0;
-    }
-    return { remainingMs: Math.max(0, left), running: timer.running, visible: timer.visible };
-  }
-  return { remainingMs: timer.remaining, running: false, visible: timer.visible };
-}
-
-function packComments(c) {
+// Core shows the shorter lists set in content.json; full shows every comment and supplier.
+function packComments(c, pack) {
   const all = c.client.comments;
   const core = c.client.coreComments;
-  if (packMode === 'full' || !Array.isArray(core)) return all;
+  if (pack === 'full' || !Array.isArray(core)) return all;
   return all.filter((x) => core.includes(x.name));
 }
-function packSuppliers(c, all) {
+function packSuppliers(c, all, pack) {
   const core = c.suppliers.core;
-  if (packMode === 'full' || !Array.isArray(core)) return all;
+  if (pack === 'full' || !Array.isArray(core)) return all;
   return all.filter((s) => core.includes(s.id));
-}
-
-function releasedCurveballs(audience) {
-  const allowed = {
-    both: ['both'],
-    main: ['both', 'main'],
-    unit3: ['both', 'unit3'],
-  }[audience];
-  return readContent()
-    .curveballs.filter((c) => released.has(c.id))
-    .filter((c) => !allowed || allowed.includes(c.audience))
-    .map((c) => ({ id: c.id, audience: c.audience, text: c.text }));
 }
 
 // ---------- HTML helpers ----------
@@ -180,33 +144,39 @@ ${renderBlocks(s.blocks, ctx)}
     .join('\n');
 }
 
-const slug = (href) => href.replace(/^\//, '') || 'home';
 
-function layout(c, { title, active, audience, body, hero = '', scripts = [], bodyClass = '' }) {
+const slug = (href) => href.replace(/^\//, '') || 'home';
+const STUDENT_PATHS = ['/client', '/previous', '/suppliers', '/main', '/unit3'];
+
+// Page links are written as "/client" in content and nav. This turns them into real
+// folder URLs ("/client/"), and keeps Full pack pages linking to other Full pack pages.
+function fixLinks(html, prefix) {
+  return html.replace(/href="(\/[a-z0-9]*)"/g, (m, p) => {
+    if (p === '/') return `href="${prefix}/"`;
+    if (STUDENT_PATHS.includes(p)) return `href="${prefix}${p}/"`;
+    return m;
+  });
+}
+
+function layout(c, { title, active, body, hero = '', scripts = [], bodyClass = '', pack = 'core' }) {
   const nav = c.nav
     .map(
       (n) =>
         `<li class="nav-${slug(n.href)}"><a href="${n.href}"${n.href === active ? ' aria-current="page"' : ''}>${esc(n.label)}</a></li>`
     )
     .join('');
-  const live = audience
-    ? `<div class="live" aria-live="polite">
-  <div id="timer" class="timer-bar" hidden><span class="timer-label">${esc(c.site.timerLabel)}</span> <span class="timer-value" data-timer-value>60:00</span></div>
-  <div id="banners" data-label="${esc(c.site.curveballLabel)}"></div>
-</div>`
-    : '';
   const section = active ? `section-${slug(active)}` : '';
-  return `<!DOCTYPE html>
+  const html = `<!DOCTYPE html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0F2A3D">
-<title>${esc(title)}${title === c.site.title ? '' : ` | ${esc(c.site.title)}`}</title>
+${bodyClass === 'teacher' ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>${esc(title)}${title === c.site.title ? '' : ` | ${esc(c.site.title)}`}</title>
 <link rel="icon" href="/img/crestwood-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="${[section, bodyClass].filter(Boolean).join(' ')}"${audience ? ` data-audience="${audience}" data-pack="${packMode}"` : ''}>
+<body class="${[section, bodyClass].filter(Boolean).join(' ')}" data-pack="${pack}">
 <header class="site-header">
   <a class="brand" href="/">
     <img class="brand-mark" src="/img/crestwood-mark.svg" alt="" width="48" height="48">
@@ -214,34 +184,28 @@ function layout(c, { title, active, audience, body, hero = '', scripts = [], bod
   </a>
   <nav aria-label="Main"><ul>${nav}</ul></nav>
 </header>
-${live}
 ${hero}
 <main>
 ${body}
 </main>
-${audience ? '<script src="/js/live.js" defer></script>' : ''}
 ${scripts.map((s) => `<script src="${s}" defer></script>`).join('\n')}
 </body>
 </html>`;
+  return fixLinks(html, pack === 'full' ? '/full' : '');
 }
 
-// ---------- routes ----------
+// ---------- pages ----------
 
-app.use(express.static(path.join(__dirname, 'public'), { maxAge: '5m' }));
-
-app.get('/healthz', (req, res) => res.send('ok'));
-
-app.get('/', (req, res) => {
-  const c = readContent();
+function homePage(c, pack) {
   const buttons = c.nav
     .map((n) => `<a class="big-button btn-${slug(n.href)}" href="${n.href}"><span>${esc(n.label)}</span><span class="arrow" aria-hidden="true">&rarr;</span></a>`)
     .join('\n');
-  res.send(
-    layout(c, {
-      title: c.site.title,
-      active: '/',
-      bodyClass: 'home',
-      hero: `<section class="hero">
+  return layout(c, {
+    pack,
+    title: c.site.title,
+    active: '/',
+    bodyClass: 'home',
+    hero: `<section class="hero">
   <div class="hero-inner">
     <img class="hero-mark" src="/img/crestwood-mark.svg" alt="" width="120" height="120">
     <p class="hero-kicker">${esc(c.site.hotelName)}, ${esc(c.site.hotelPlace)}</p>
@@ -249,44 +213,31 @@ app.get('/', (req, res) => {
     <p class="lead">${inline(c.site.tagline)}</p>
   </div>
 </section>`,
-      body: `<div class="big-buttons">${buttons}</div>`,
-    })
-  );
-});
+    body: `<div class="big-buttons">${buttons}</div>`,
+  });
+}
 
-app.get('/client', (req, res) => {
-  const c = readContent();
-  res.send(
-    layout(c, {
-      title: c.client.title,
-      active: '/client',
-      audience: 'both',
-      scripts: ['/js/filters.js'],
-      body: `<h1>${esc(c.client.title)}</h1>\n${renderSections(c.client.sections, { client: { ...c.client, comments: packComments(c) } })}`,
-    })
-  );
-});
+function clientPage(c, pack) {
+  return layout(c, {
+    pack,
+    title: c.client.title,
+    active: '/client',
+    scripts: ['/js/filters.js'],
+    body: `<h1>${esc(c.client.title)}</h1>\n${renderSections(c.client.sections, { client: { ...c.client, comments: packComments(c, pack) } })}`,
+  });
+}
 
-app.get('/previous', (req, res) => {
-  const c = readContent();
-  res.send(
-    layout(c, {
-      title: c.previous.title,
-      active: '/previous',
-      audience: 'both',
-      body: `<div class="prose">${readMarkdown('previous.md')}</div>`,
-    })
-  );
-});
+function previousPage(c, pack) {
+  return layout(c, { pack, title: c.previous.title, active: '/previous', body: `<div class="prose">${readMarkdown('previous.md')}</div>` });
+}
 
 function formatPrice(p) {
   if (typeof p === 'number') return `£${p.toLocaleString('en-GB', { minimumFractionDigits: p % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
   return p == null ? '' : String(p);
 }
 
-app.get('/suppliers', (req, res) => {
-  const c = readContent();
-  const suppliers = packSuppliers(c, readSuppliers());
+function suppliersPage(c, pack) {
+  const suppliers = packSuppliers(c, readSuppliers(), pack);
   // Category order, colours and descriptions come from content.json. A category used in
   // suppliers.json but missing there still shows, in grey, at the end.
   const catDefs = c.suppliers.categories || [];
@@ -341,11 +292,10 @@ ${items.map(card).join('\n')}
     })
     .join('\n');
 
-  res.send(
-    layout(c, {
+  return layout(c, {
+      pack,
       title: c.suppliers.title,
       active: '/suppliers',
-      audience: 'both',
       scripts: ['/js/filters.js'],
       body: `${catStyle}
 <h1>${esc(c.suppliers.title)}</h1>
@@ -363,84 +313,43 @@ ${items.map(card).join('\n')}
 ${sections}
 </div>
 <p class="empty" data-empty hidden>No suppliers match. Try a different filter or search.</p>`,
-    })
-  );
-});
+    });
+}
 
-app.get('/tlevel', (req, res) => res.redirect(301, '/main'));
+function taskPage(c, key, active, pack) {
+  return layout(c, { pack, title: c[key].title, active, body: `<h1>${esc(c[key].title)}</h1>\n${renderSections(c[key].sections, {})}` });
+}
 
-app.get('/main', (req, res) => {
-  const c = readContent();
-  res.send(
-    layout(c, {
-      title: c.main.title,
-      active: '/main',
-      audience: 'main',
-      body: `<h1>${esc(c.main.title)}</h1>\n${renderSections(c.main.sections, {})}`,
-    })
-  );
-});
-
-app.get('/unit3', (req, res) => {
-  const c = readContent();
-  res.send(
-    layout(c, {
-      title: c.unit3.title,
-      active: '/unit3',
-      audience: 'unit3',
-      body: `<h1>${esc(c.unit3.title)}</h1>\n${renderSections(c.unit3.sections, {})}`,
-    })
-  );
-});
-
-// ---------- public live API ----------
-
-app.get('/api/curveballs', (req, res) => {
-  res.set('Cache-Control', 'no-store');
-  res.json(releasedCurveballs(req.query.audience));
-});
-
-app.get('/api/pack', (req, res) => {
-  res.set('Cache-Control', 'no-store');
-  res.json({ mode: packMode });
-});
-
-app.get('/api/timer', (req, res) => {
-  res.set('Cache-Control', 'no-store');
-  const t = timerSnapshot();
-  res.json(t.visible ? t : { visible: false });
-});
-
-// ---------- teacher ----------
-
-app.get('/teacher', (req, res) => {
-  res.set('Cache-Control', 'no-store');
-  res.set('X-Robots-Tag', 'noindex, nofollow');
-  const c = readContent();
-
-  const allSuppliers = readSuppliers();
+function teacherPage(c) {
   const nComments = c.client.comments.length;
-  const nSuppliers = allSuppliers.length;
+  const nSuppliers = readSuppliers().length;
   const nCoreComments = (c.client.coreComments || []).length || nComments;
   const nCoreSuppliers = (c.suppliers.core || []).length || nSuppliers;
-  const audienceLabel = { both: 'All student pages', main: 'Main task page only', unit3: 'Unit 3 task page only' };
+  const audienceLabel = { both: 'Both classes', main: 'Main task class', unit3: 'Unit 3 class' };
   const curveballs = c.curveballs
     .map(
       (cb) => `<li class="card curveball" data-id="${esc(cb.id)}">
-  <div class="curveball-head"><strong>${esc(cb.id)}</strong> <span class="badge">${esc(audienceLabel[cb.audience] || cb.audience)}</span> <span class="badge state" data-state>Not released</span></div>
-  <p>${esc(cb.text)}</p>
-  <button type="button" class="button" data-release="${esc(cb.id)}">Release</button>
+  <div class="curveball-head"><strong>${esc(cb.id)}</strong> <span class="badge">${esc(audienceLabel[cb.audience] || cb.audience)}</span> <span class="badge state" data-state>Not shown yet</span></div>
+  <p data-text>${esc(cb.text)}</p>
+  <button type="button" class="button" data-show="${esc(cb.id)}">Show on projector</button>
 </li>`
     )
     .join('\n');
+  const link = (p) => `<a href="${p}" target="_blank" rel="noopener"><code>${p}</code></a>`;
+  return layout(c, {
+    title: 'Teacher',
+    active: '/teacher',
+    bodyClass: 'teacher',
+    scripts: ['/js/teacher.js'],
+    body: `<h1>Teacher</h1>
 
-  res.send(
-    layout(c, {
-      title: 'Teacher',
-      active: '/teacher',
-      bodyClass: 'teacher',
-      scripts: ['/js/teacher.js'],
-      body: `<h1>Teacher</h1>
+<section class="panel">
+<h2>Projector</h2>
+<p>Put this page on the projector and press <strong>Projector view</strong>. It shows the timer large, and any update you show from the list below. Press Esc or the close button to come back here.</p>
+<div class="button-row">
+  <button type="button" class="button" data-present>Projector view</button>
+</div>
+</section>
 
 <section class="panel">
 <h2>Timer</h2>
@@ -450,90 +359,73 @@ app.get('/teacher', (req, res) => {
   <button type="button" class="button secondary" data-timer="pause">Pause</button>
   <button type="button" class="button secondary" data-timer="reset">Reset</button>
 </div>
-<label class="check"><input type="checkbox" data-timer-visible> Show timer on student pages</label>
+<p class="note">The timer keeps going if you refresh this page or close it and open it again on the same computer.</p>
+</section>
+
+<section class="panel">
+<h2>Updates from the client (curveballs)</h2>
+<p>Read one out, or press <strong>Show on projector</strong> to put it on screen. The badge says which class it is for.</p>
+<ul class="curveball-list">
+${curveballs}
+</ul>
+<button type="button" class="button secondary" data-clear>Take all updates off the projector</button>
 </section>
 
 <section class="panel">
 <h2>Pack size</h2>
-<p>Choose how much students see on the client pack and supplier pack. Open student pages update within about 10 seconds. Restarting the server sets it back to Core.</p>
-<div class="pack-options" role="radiogroup" aria-label="Pack size">
-  <label class="pack-option"><input type="radio" name="pack" value="core" data-pack-mode> <span><strong>Core pack</strong> ${nCoreComments} staff comments, ${nCoreSuppliers} suppliers</span></label>
-  <label class="pack-option"><input type="radio" name="pack" value="full" data-pack-mode> <span><strong>Full pack</strong> ${nComments} staff comments, ${nSuppliers} suppliers</span></label>
-</div>
+<p>Students get the Core pack at the normal links. Give them the Full pack link only if you want them to have everything.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Pack</th><th>What students see</th><th>Start page</th><th>Client pack</th><th>Supplier pack</th></tr></thead>
+<tbody>
+<tr><td><strong>Core</strong></td><td>${nCoreComments} staff comments, ${nCoreSuppliers} suppliers</td><td>${link('/')}</td><td>${link('/client/')}</td><td>${link('/suppliers/')}</td></tr>
+<tr><td><strong>Full</strong></td><td>${nComments} staff comments, ${nSuppliers} suppliers</td><td>${link('/full/')}</td><td>${link('/full/client/')}</td><td>${link('/full/suppliers/')}</td></tr>
+</tbody>
+</table></div>
+<p>Supplier IDs are the same in both packs. Every page in the Full pack links to other Full pack pages.</p>
 </section>
 
-<section class="panel">
-<h2>Curveballs</h2>
-<p>Released curveballs appear on student pages within about 10 seconds. Restarting the server clears them.</p>
-<ul class="curveball-list">
-${curveballs}
-</ul>
-<button type="button" class="button secondary" data-clear>Clear all curveballs</button>
-<p class="status" data-status aria-live="polite"></p>
-</section>
+<div class="present" data-present-view hidden>
+  <button type="button" class="present-close" data-present-close aria-label="Close projector view">Close</button>
+  <p class="present-label">${esc(c.site.timerLabel)}</p>
+  <p class="present-timer" data-present-timer>60:00</p>
+  <div class="present-updates" data-present-updates data-label="${esc(c.site.curveballLabel)}"></div>
+</div>
 
 <section class="prose teacher-notes">
 ${readMarkdown('teacher.md')}
 </section>`,
-    })
-  );
-});
-
-const teacherApi = express.Router();
-teacherApi.use(express.json({ limit: '2kb' }), (req, res, next) => {
-  res.set('Cache-Control', 'no-store');
-  next();
-});
-
-function teacherState() {
-  return { released: [...released], timer: timerSnapshot(), pack: packMode };
+  });
 }
 
-teacherApi.get('/state', (req, res) => res.json(teacherState()));
+function notFoundPage(c) {
+  return layout(c, { title: 'Page not found', body: '<h1>Page not found</h1><p><a href="/">Back to the start</a></p>' });
+}
 
-teacherApi.post('/release', (req, res) => {
-  const id = req.body && req.body.id;
-  if (!readContent().curveballs.some((c) => c.id === id)) return res.status(400).json({ error: 'Unknown curveball' });
-  released.add(id);
-  res.json(teacherState());
-});
+// ---------- write files ----------
 
-teacherApi.post('/clear', (req, res) => {
-  released.clear();
-  res.json(teacherState());
-});
+function write(rel, html) {
+  const file = path.join(OUT, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
 
-teacherApi.post('/pack', (req, res) => {
-  const mode = req.body && req.body.mode;
-  if (mode !== 'core' && mode !== 'full') return res.status(400).json({ error: 'Unknown pack' });
-  packMode = mode;
-  res.json(teacherState());
-});
-
-teacherApi.post('/timer', (req, res) => {
-  const { action, visible } = req.body || {};
-  const snap = timerSnapshot();
-  if (action === 'start' && !timer.running && snap.remainingMs > 0) {
-    timer.running = true;
-    timer.startedAt = Date.now();
-  } else if (action === 'pause' && timer.running) {
-    timer.remaining = snap.remainingMs;
-    timer.running = false;
-  } else if (action === 'reset') {
-    timer.remaining = TIMER_DEFAULT_MS;
-    timer.running = false;
-  }
-  if (typeof visible === 'boolean') timer.visible = visible;
-  res.json(teacherState());
-});
-
-app.use('/teacher/api', teacherApi);
-
-app.use((req, res) => {
+function build() {
   const c = readContent();
-  res.status(404).send(layout(c, { title: 'Page not found', body: '<h1>Page not found</h1><p><a href="/">Back to the start</a></p>' }));
-});
+  fs.rmSync(OUT, { recursive: true, force: true });
+  fs.cpSync(path.join(ROOT, 'public'), OUT, { recursive: true });
+  for (const pack of ['core', 'full']) {
+    const base = pack === 'full' ? 'full/' : '';
+    write(`${base}index.html`, homePage(c, pack));
+    write(`${base}client/index.html`, clientPage(c, pack));
+    write(`${base}previous/index.html`, previousPage(c, pack));
+    write(`${base}suppliers/index.html`, suppliersPage(c, pack));
+    write(`${base}main/index.html`, taskPage(c, 'main', '/main', pack));
+    write(`${base}unit3/index.html`, taskPage(c, 'unit3', '/unit3', pack));
+  }
+  write('teacher/index.html', teacherPage(c));
+  write('404.html', notFoundPage(c));
+  console.log(`Built site in ${path.relative(process.cwd(), OUT) || '.'}`);
+}
 
-app.listen(PORT, () => {
-  console.log(`Listening on port ${PORT}`);
-});
+if (require.main === module) build();
+module.exports = { build };
