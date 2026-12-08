@@ -49,7 +49,6 @@ Total cost falls but cost per head rises, because fixed costs are spread over fe
 | Extra fixed costs | £120 | £120 |
 | Break-even | 12 tickets | 24 tickets |
 | Profit or loss at 10 tickets | £20 loss | £70 loss |
-| Margin of safety at 10 | minus 2 tickets | minus 14 tickets |
 | Ticket price to break even at 10 | £37 | £42 |
 
 Option B: 40 staff and 10 plus-ones need 50 seats, one more than a 49-seat coach. S37 also offers 53 seats, assumed here at the same price. Accept a second coach (£350) or a taxi if the team justifies it; that pushes break-even far higher.
@@ -97,8 +96,8 @@ Option B: 40 staff and 10 plus-ones need 50 seats, one more than a 49-seat coach
 
 With staff contributions of £27.75 each (£1,110) through January payroll, Option C closes February at £0, with no contingency. To keep £200 in hand, contributions rise to £32.75 each.
 
-## Task 4: Compliance and contributions
+## HMRC check (part of Task 1)
 
 All three options are under £150 per head, so all are tax-free. Breaking the limit makes the full cost per head a taxable benefit for every attendee, reported on P11D with Class 1A National Insurance for Crestwood.
 
-Contribution per member of staff, at 40 attending. Option B: £3.75 to reach £2,000, or £8.75 with a £200 contingency. Option C: £27.75 to reach £2,000, or £32.75 with a £200 contingency. Relevant comments: Sam Turner (won't pay on 16 hours), Chloe Bennett (would pay for London), Amira Haddad (payroll needs written consent and a month's notice, which rules out January payroll if the decision is made late).
+If a team suggests staff pay towards an over-budget option (not a set task now): contribution per member of staff, at 40 attending. Option B: £3.75 to reach £2,000, or £8.75 with a £200 contingency. Option C: £27.75 to reach £2,000, or £32.75 with a £200 contingency. Relevant comments: Sam Turner (won't pay on 16 hours), Chloe Bennett (would pay for London), Amira Haddad (payroll needs written consent and a month's notice, which rules out January payroll if the decision is made late).

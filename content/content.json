@@ -234,20 +234,28 @@
     "sections": [
       {
         "blocks": [
-          { "type": "p", "text": "You are Crestwood's finance team. David Okoye, Finance Manager, wants a costed recommendation for the staff Christmas party, with the numbers to back it up. The brief and staff views are in the [Client pack](/client), past events in [Previous parties](/previous), and suppliers and prices in the [Supplier pack](/suppliers). The extra financial data you need is below. You present to the Finance Manager in one hour." }
+          { "type": "p", "text": "You are Crestwood's finance team. David Okoye, Finance Manager, wants a costed recommendation for the staff Christmas party, with the numbers to back it up. The brief and staff views are in the [Client pack](/client), past events in [Previous parties](/previous), and suppliers and prices in the [Supplier pack](/suppliers). The extra financial data you need is below. Work in a team of up to three." }
+        ]
+      },
+      {
+        "heading": "Timings",
+        "blocks": [
+          { "type": "list", "items": [
+            "**60 minutes:** read the packs, cost your options and do the calculations.",
+            "**25 minutes:** check your figures, choose your recommendation and practise your pitch.",
+            "**Then:** each team presents to the Finance Manager for 3 minutes."
+          ] }
         ]
       },
       {
         "heading": "Roles",
         "blocks": [
           { "type": "roles", "items": [
-            { "role": "Finance Director", "text": "chairs the team, keeps time, makes the final recommendation and opens the presentation." },
-            { "role": "Management Accountant", "text": "Task 1." },
+            { "role": "Finance Director", "text": "Task 1, the costing. Keeps the team to time, makes the final recommendation and opens the pitch." },
             { "role": "Break-even Analyst", "text": "Task 2." },
-            { "role": "Cash Flow Analyst", "text": "Task 3." },
-            { "role": "Compliance Analyst", "text": "Task 4." }
+            { "role": "Cash Flow Analyst", "text": "Task 3." }
           ] },
-          { "type": "p", "text": "In a team of four, the Finance Director also takes Task 4." }
+          { "type": "p", "text": "In a pair, the Finance Director also takes Task 2." }
         ]
       },
       {
@@ -269,19 +277,17 @@
           { "type": "list", "items": [
             "25% of all fixed costs are paid as a deposit on booking in December.",
             "The remaining 75% of fixed costs is paid in January, before the party.",
-            "Per-person costs (food, drink, activities) are invoiced on final numbers after the party and paid in February.",
-            "Any staff contributions would be taken through January payroll."
+            "Per-person costs (food, drink, activities) are invoiced on final numbers after the party and paid in February."
           ] }
         ]
       },
       {
         "heading": "Tasks",
         "blocks": [
-          { "type": "task", "label": "Task 1: Costing.", "text": "Using the Supplier pack, build three realistic options for the party. For each, classify every cost as fixed or variable, then calculate the total cost and cost per head. Decide which options Crestwood can afford and justify your decision." },
-          { "type": "task", "label": "Task 2: Break-even.", "text": "For a plus-one scheme on your recommended option, calculate the contribution per plus-one ticket, the break-even number of plus-ones, and the profit or loss if 10 plus-ones are sold. Calculate the margin of safety at 10 tickets. If the scheme does not break even at 10, calculate the ticket price it would need." },
-          { "type": "task", "label": "Task 3: Cash flow forecast.", "text": "Produce a cash flow forecast for December, January and February for your recommended option. Explain what it shows and what Crestwood should do about it." },
-          { "type": "task", "label": "Task 4: Compliance and contributions.", "text": "Check every option against the HMRC £150 rule. For any option Crestwood can't afford, calculate what each member of staff attending would have to pay to make it affordable, and judge whether that is realistic." },
-          { "type": "task", "label": "Task 5: Recommendation.", "text": "A 3-minute presentation to the Finance Manager. Recommend one option and justify it. Every role speaks." }
+          { "type": "task", "label": "Task 1: Costing.", "text": "Using the Supplier pack, cost three realistic options for the party, with supplier IDs. For each, split the costs into fixed and variable, then work out the total cost and the cost per head. Say which options fit the £2,000 budget, and check each is under the HMRC £150 per head limit." },
+          { "type": "task", "label": "Task 2: Break-even.", "text": "For a plus-one scheme on your recommended option, work out the contribution per plus-one ticket, the break-even number of plus-ones, and the profit or loss if 10 plus-ones are sold. If it doesn't break even at 10, work out the ticket price it would need." },
+          { "type": "task", "label": "Task 3: Cash flow forecast.", "text": "Produce a cash flow forecast for December, January and February for your recommended option. Say what it shows." },
+          { "type": "task", "label": "Pitch.", "text": "3 minutes to the Finance Manager. Recommend one option and back it up with your figures. Every member of the team speaks." }
         ]
       }
     ]

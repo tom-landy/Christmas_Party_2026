@@ -365,7 +365,7 @@ function teacherPage(c) {
   <button type="button" class="button secondary" data-length="25">25 min</button>
   <button type="button" class="button secondary" data-length="3">3 min</button>
 </div>
-<p class="note">Main task: 60 minutes to plan, 25 minutes to finish and practise, then 3 minutes for each pitch. Reset goes back to the last length you set. The timer keeps going if you refresh this page or close it and open it again on the same computer.</p>
+<p class="note">Both tasks: 60 minutes to plan, 25 minutes to finish and practise, then 3 minutes for each pitch. Reset goes back to the last length you set. The timer keeps going if you refresh this page or close it and open it again on the same computer.</p>
 </section>
 
 <section class="panel">
