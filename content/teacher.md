@@ -40,66 +40,17 @@ Option C: London. Fixed: day coach £750 (S38) + accessible upgrade £150 (S45) 
 
 Total cost falls but cost per head rises, because fixed costs are spread over fewer people. Option B now fits the budget with no contingency, but only just.
 
-## Task 2: Break-even on plus-ones (£35 ticket, 1 extra security officer for 6 hours = £120)
-
-| | Option A | Option B |
-|---|---:|---:|
-| Variable cost per plus-one | £25 | £30 |
-| Contribution per ticket | £10 | £5 |
-| Extra fixed costs | £120 | £120 |
-| Break-even | 12 tickets | 24 tickets |
-| Profit or loss at 10 tickets | £20 loss | £70 loss |
-| Ticket price to break even at 10 | £37 | £42 |
-
-Option B: 40 staff and 10 plus-ones need 50 seats, one more than a 49-seat coach. S37 also offers 53 seats, assumed here at the same price. Accept a second coach (£350) or a taxi if the team justifies it; that pushes break-even far higher.
-
-Expected decision: at £35 neither option pays for itself with 10 partners, so don't offer it at £35. Strong answers either raise the price (£37 on A, £42 on B) and say whether 10 people would still pay that, or drop it and say how they'll handle Megan Holt's request. Either is fine if the figures back it up.
-
 ### Curveball 3: £2 food price rise
 
 | | Option A | Option B | Option C |
 |---|---:|---:|---:|
 | Total cost at 40 | £1,660 | £2,230 | £3,190 |
 | Cost per head | £41.50 | £55.75 | £79.75 |
-| Plus-one contribution | £8 | £3 | n/a |
-| Plus-one break-even | 15 | 40 | n/a |
 
-## Task 3: Cash flow forecasts (40 attendees)
-
-### Option A
-
-| | Dec | Jan | Feb |
-|---|---:|---:|---:|
-| Opening balance | £0 | £855 | £1,420 |
-| Receipts | £1,000 | £1,000 | £0 |
-| Payments | £145 | £435 | £1,000 |
-| Net cash flow | £855 | £565 | -£1,000 |
-| Closing balance | £855 | £1,420 | £420 |
-
-### Option B
-
-| | Dec | Jan | Feb |
-|---|---:|---:|---:|
-| Opening balance | £0 | £762.50 | £1,050 |
-| Receipts | £1,000 | £1,000 | £0 |
-| Payments | £237.50 | £712.50 | £1,200 |
-| Net cash flow | £762.50 | £287.50 | -£1,200 |
-| Closing balance | £762.50 | £1,050 | -£150 |
-
-### Option C (no staff contributions)
-
-| | Dec | Jan | Feb |
-|---|---:|---:|---:|
-| Opening balance | £0 | £627.50 | £510 |
-| Receipts | £1,000 | £1,000 | £0 |
-| Payments | £372.50 | £1,117.50 | £1,620 |
-| Net cash flow | £627.50 | -£117.50 | -£1,620 |
-| Closing balance | £627.50 | £510 | -£1,110 |
-
-With staff contributions of £27.75 each (£1,110) through January payroll, Option C closes February at £0, with no contingency. To keep £200 in hand, contributions rise to £32.75 each.
+Option A still fits. B and C move further over.
 
 ## HMRC check (part of Task 1)
 
 All three options are under £150 per head, so all are tax-free. Breaking the limit makes the full cost per head a taxable benefit for every attendee, reported on P11D with Class 1A National Insurance for Crestwood.
 
-If a team suggests staff pay towards an over-budget option (not a set task now): contribution per member of staff, at 40 attending. Option B: £3.75 to reach £2,000, or £8.75 with a £200 contingency. Option C: £27.75 to reach £2,000, or £32.75 with a £200 contingency. Relevant comments: Sam Turner (won't pay on 16 hours), Chloe Bennett (would pay for London), Amira Haddad (payroll needs written consent and a month's notice, which rules out January payroll if the decision is made late).
+If a team suggests staff pay towards an over-budget option: contribution per member of staff, at 40 attending. Option B: £3.75 to reach £2,000, or £8.75 with a £200 contingency. Option C: £27.75 to reach £2,000, or £32.75 with a £200 contingency. Relevant comments: Sam Turner (won't pay on 16 hours), Chloe Bennett (would pay for London), Amira Haddad (payroll needs written consent and a month's notice, which rules out January payroll if the decision is made late).

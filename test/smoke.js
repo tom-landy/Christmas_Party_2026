@@ -16,7 +16,7 @@ const content = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'content.j
 const suppliers = JSON.parse(fs.readFileSync(path.join(ROOT, 'content', 'suppliers.json'), 'utf8'));
 
 // Phrases that only appear in teacher notes or curveballs.
-const TEACHER_ONLY = ['What strong teams spot', 'Against £1,800, 10% contingency', 'Option C (no staff contributions)', 'P11D']
+const TEACHER_ONLY = ['What strong teams spot', 'Against £1,800, 10% contingency', 'Option A still fits. B and C move further over', 'P11D']
   .concat(content.curveballs.map((c) => c.text.slice(0, 40)));
 const PAGES = ['', 'client/', 'previous/', 'suppliers/', 'main/', 'unit3/'];
 const STUDENT_FILES = PAGES.map((p) => p + 'index.html').concat(PAGES.map((p) => 'full/' + p + 'index.html'), ['404.html']);

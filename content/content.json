@@ -234,14 +234,14 @@
     "sections": [
       {
         "blocks": [
-          { "type": "p", "text": "You are Crestwood's finance team. David Okoye, Finance Manager, wants a costed recommendation for the staff Christmas party, with the numbers to back it up. The brief and staff views are in the [Client pack](/client), past events in [Previous parties](/previous), and suppliers and prices in the [Supplier pack](/suppliers). The extra financial data you need is below. Work in a team of up to three." }
+          { "type": "p", "text": "You are Crestwood's finance team. David Okoye, Finance Manager, wants a costed recommendation for the staff Christmas party, with the numbers to back it up. The brief and staff views are in the [Client pack](/client), past events in [Previous parties](/previous), and suppliers and prices in the [Supplier pack](/suppliers). Work in a team of up to three." }
         ]
       },
       {
         "heading": "Timings",
         "blocks": [
           { "type": "list", "items": [
-            "**60 minutes:** read the packs, cost your options and do the calculations.",
+            "**60 minutes:** read the packs, choose three party ideas and cost them.",
             "**25 minutes:** check your figures, choose your recommendation and practise your pitch.",
             "**Then:** each team presents to the Finance Manager for 3 minutes."
           ] }
@@ -250,50 +250,19 @@
       {
         "heading": "Roles",
         "blocks": [
-          { "type": "roles", "items": [
-            { "role": "Finance Director", "text": "Task 1, the costing. Keeps the team to time, makes the final recommendation and opens the pitch." },
-            { "role": "Break-even Analyst", "text": "Task 2." },
-            { "role": "Cash Flow Analyst", "text": "Task 3." }
-          ] },
-          { "type": "p", "text": "In a pair, the Finance Director also takes Task 2." }
-        ]
-      },
-      {
-        "heading": "Extra financial data",
-        "blocks": [
-          { "type": "h3", "text": "Plus-one tickets" },
-          { "type": "p", "text": "The General Manager is deciding whether to let staff bring a partner. Partners would pay £35 a ticket, and Crestwood would only offer it if it pays for itself. A plus-one costs the same in food and drink per person as a member of staff at that venue. Extra fixed costs if plus-ones are allowed:" },
-          { "type": "table",
-            "headers": ["Extra cost if plus-ones are allowed", "Detail"],
-            "rows": [
-              ["Door and security staff", "1 extra officer for 6 hours (rate in the Supplier pack)"],
-              ["Transport", "Any extra seats, coaches or tickets the plus-ones need"]
-            ]
-          },
-          { "type": "p", "text": "The staff survey says 10 people would bring a partner." },
-          { "type": "h3", "text": "Budget release" },
-          { "type": "p", "text": "The £2,000 is released into the events budget in two parts: £1,000 in December and £1,000 in January. The opening balance in December is £0." },
-          { "type": "h3", "text": "Payment terms (all suppliers)" },
-          { "type": "list", "items": [
-            "25% of all fixed costs are paid as a deposit on booking in December.",
-            "The remaining 75% of fixed costs is paid in January, before the party.",
-            "Per-person costs (food, drink, activities) are invoiced on final numbers after the party and paid in February."
-          ] }
+          { "type": "p", "text": "Each person costs one of the three party ideas. The **Finance Director** also keeps the team to time, makes the final recommendation and opens the pitch. In a pair, split the third idea between you." }
         ]
       },
       {
         "heading": "Tasks",
         "blocks": [
-          { "type": "task", "label": "Task 1: Costing.", "text": "Using the Supplier pack, cost three realistic options for the party, with supplier IDs. For each, split the costs into fixed and variable, then work out the total cost and the cost per head. Say which options fit the £2,000 budget, and check each is under the HMRC £150 per head limit." },
-          { "type": "task", "label": "Task 2: Break-even.", "text": "Should Crestwood let staff bring a partner on a £35 ticket? Using your recommended option, work out:", "items": [
-            "How much each ticket makes once the partner's food and drink are paid for (the contribution).",
-            "How many partner tickets you must sell to cover the extra costs above (the break-even point).",
-            "The profit or loss if 10 partners come.",
-            "If 10 partners make a loss, the ticket price that would break even.",
-            "Your decision: offer partner tickets at £35, offer them at a different price, or don't offer them. Give your reason."
+          { "type": "task", "label": "Task 1: Cost three party ideas.", "text": "Choose three different party ideas from the Supplier pack. For each one:", "items": [
+            "List every cost, with its supplier ID.",
+            "Say whether each cost is **fixed** (the same however many come) or **variable** (per person).",
+            "Work out the total cost and the cost per head for the number of staff you expect.",
+            "Say whether it fits the £2,000 budget, and whether it is under the HMRC £150 per head limit."
           ] },
-          { "type": "task", "label": "Task 3: Cash flow forecast.", "text": "Produce a cash flow forecast for December, January and February for your recommended option. Say what it shows." },
-          { "type": "task", "label": "Pitch.", "text": "3 minutes to the Finance Manager. Recommend one option, say whether to offer partner tickets, and back it up with your figures. Every member of the team speaks." }
+          { "type": "task", "label": "Pitch.", "text": "3 minutes to the Finance Manager. Recommend one of your three ideas and back it up with your figures. Every member of the team speaks." }
         ]
       }
     ]
