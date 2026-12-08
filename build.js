@@ -481,7 +481,7 @@ function scoringPage(c) {
   ${group('Where', `${box('data-where', 'local', 'Local')}${box('data-where', 'brighton', 'Brighton')}${box('data-where', 'london', 'London')}`, 'Picked up from the suppliers too. Tick here if the team named a place without a supplier.')}
   <fieldset class="score-group">
     <legend>Suppliers</legend>
-    <p class="hint">Add everything the team chose. Prices fill in from the pack and can be changed. Per-person prices follow attendance. For transport, enter how many vehicles or tickets, and how many people each one carries.</p>
+    <p class="hint">Add everything the team chose. Prices fill in from the pack and can be changed. Where the pack gives a range, the lowest figure is used. Per-person prices follow attendance; a room hire on top shows as a separate fixed amount. For transport, enter how many vehicles or tickets, and how many people each one carries.</p>
     <div class="pick-controls">
       <input id="pick-search" type="search" placeholder="Search by ID or name, e.g. S54 or coach" autocomplete="off" aria-label="Search suppliers">
       <select id="pick-cat" aria-label="Category"><option value="">All categories</option>${catOrder.map((n) => `<option>${esc(n)}</option>`).join('')}</select>
@@ -516,11 +516,23 @@ function scoringPage(c) {
   </div>
   <dl class="score-facts">
     <dt>Projected attendance</dt><dd id="r-attendance"></dd>
-    <dt>Total cost</dt><dd id="r-total"></dd>
-    <dt>Cost per head</dt><dd id="r-perhead"></dd>
-    <dt>Budget (£2,000)</dt><dd id="r-left"></dd>
     <dt>Transport</dt><dd id="r-transport"></dd>
   </dl>
+  <div class="budget-box">
+    <h3>Budget</h3>
+    <table class="budget-table">
+      <tbody>
+        <tr><th>Fixed costs</th><td class="num" id="b-fixed"></td></tr>
+        <tr><th>Variable costs <span class="sub" id="b-variable-note"></span></th><td class="num" id="b-variable"></td></tr>
+        <tr class="sum"><th>Total cost</th><td class="num" id="b-total"></td></tr>
+        <tr id="b-income-row" hidden><th>Staff contributions <span class="sub" id="b-income-note"></span></th><td class="num" id="b-income"></td></tr>
+        <tr class="sum"><th>Cost to Crestwood</th><td class="num" id="b-net"></td></tr>
+        <tr><th>Against £2,000</th><td id="b-left"></td></tr>
+        <tr><th>£200 contingency kept?</th><td id="b-contingency"></td></tr>
+        <tr><th>Cost per head <span class="sub">HMRC limit £150</span></th><td id="b-perhead"></td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="score-warnings" id="warnings-box"><h3>Problems</h3><ul id="warnings"></ul></div>
 </aside>
 </div>

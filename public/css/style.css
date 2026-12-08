@@ -498,6 +498,20 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 .score-facts dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .score-facts .ok { color: var(--green); font-weight: 700; }
 .score-facts .bad { color: var(--coral); font-weight: 700; }
+.budget-box { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 0.2rem 1rem 0.6rem; margin: 0 0 0.75rem; }
+.budget-box h3 { margin: 0.5rem 0 0.3rem; }
+.budget-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.budget-table th { text-align: left; font-weight: 600; padding: 0.3rem 0.4rem 0.3rem 0; border: 0; background: none; color: var(--navy); }
+.budget-table td { text-align: right; padding: 0.3rem 0; white-space: nowrap; font-variant-numeric: tabular-nums; border: 0; }
+.budget-table tr { border-bottom: 1px solid var(--line); }
+.budget-table tr:last-child { border-bottom: 0; }
+.budget-table tr.sum th, .budget-table tr.sum td { font-weight: 800; }
+.budget-table .sub { display: block; font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+.budget-table .ok { color: var(--green); font-weight: 700; }
+.budget-table .bad { color: var(--coral); font-weight: 700; }
+.lines-table .kind { display: block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+.kind-fixed { color: var(--muted); }
+.kind-var { color: var(--teal); }
 .score-warnings { background: #FBE4DF; border-left: 6px solid var(--coral); border-radius: 0 var(--radius) var(--radius) 0; padding: 0.4rem 1rem 0.6rem; }
 .score-warnings[hidden] { display: none; }
 .score-warnings h3 { margin: 0.4rem 0; }

@@ -95,7 +95,7 @@ try {
   const Scoring = require(path.join(ROOT, 'public', 'js', 'scoring.js'));
   const line = (id, extra = {}) => {
     const s = dataJson.suppliers.find((x) => x.id === id);
-    return { id, price: Scoring.unitPrice(s), qty: 1, perPerson: Scoring.perPerson(s), each: Scoring.isTransport(s) ? Scoring.seatsEach(s) : 0, ...extra };
+    return { ...Scoring.newLine(s), ...extra };
   };
   const names = (r, k) => r.lists[k].map((x) => x.name);
   // Every comment lands in exactly one list.
@@ -127,6 +127,26 @@ try {
   // Taxis: number of cars times people each.
   const taxi = Scoring.compute({ lines: [line('S146', { qty: 3, each: 6 })], times: ['evening'] }, dataJson);
   assert.strictEqual(taxi.seats, 18, 'three taxis carrying 6 each = 18 places');
+  // Budget matches the answer key's Option A: fixed £580 (agency £180 + DJ £400), variable £25 a head.
+  const optA = Scoring.compute({
+    lines: [line('S01'), line('S86', { qty: 10 }), line('S57', { price: 400 }), line('S54'), line('S68')], times: ['evening'], days: ['Mon'], months: ['Jan'],
+  }, dataJson);
+  assert.strictEqual(optA.fixed, 580, `Option A fixed costs £580, got £${optA.fixed}`);
+  assert.strictEqual(optA.variable, 25 * optA.attendance, 'Option A variable costs £25 a head');
+  assert.strictEqual(optA.net, optA.total, 'no contribution, so Crestwood pays it all');
+  const paying = Scoring.compute({ lines: [line('S38'), line('S26')], contribution: 10, times: ['daytime'] }, dataJson);
+  assert.strictEqual(paying.income, 10 * paying.attendance, 'contributions are £10 times attendance');
+  assert.strictEqual(paying.net, paying.total - paying.income, 'contributions come off the cost to Crestwood');
+  // Two-part prices: S26 is £35 a head plus £500 room hire; S115 is £12 entry plus £20 lunch a head.
+  const s26 = Scoring.newLine(dataJson.suppliers.find((x) => x.id === 'S26'));
+  assert.deepStrictEqual([s26.price, s26.extra, s26.perPerson], [35, 500, true], 'S26 splits into £35 a head plus £500 fixed');
+  const s115 = Scoring.newLine(dataJson.suppliers.find((x) => x.id === 'S115'));
+  assert.deepStrictEqual([s115.price, s115.perPerson], [32, true], 'S115 adds up to £32 a head');
+  const london = Scoring.compute({ lines: [s26], times: ['daytime'] }, dataJson);
+  assert.strictEqual(london.fixed, 500, 'room hire is fixed');
+  assert.strictEqual(london.variable, 35 * london.attendance, 'menu is variable');
+  console.log(`ok  scoring budget: Option A fixed £${optA.fixed}, variable £${optA.variable} for ${optA.attendance}; contributions reduce Crestwood's cost`);
+
   console.log(`ok  scoring tool: weak plan ${bad.score}/2000 (${bad.attendance} coming), strong plan ${good.score}/2000 (${good.attendance} coming)`);
 
   console.log('\nAll checks passed.');

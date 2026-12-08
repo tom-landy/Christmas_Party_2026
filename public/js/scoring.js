@@ -29,9 +29,25 @@
     var m = /£\s?([\d,]+(?:\.\d+)?)/.exec(s.price || '');
     return m ? Number(m[1].replace(/,/g, '')) : 0;
   }
+  // A second price after "plus": a room hire is a fixed extra; anything else (e.g. "£12 entry plus £20 lunch") is per person.
+  function plusPart(s) {
+    var m = /plus (?:about )?£([\d,]+(?:\.\d+)?)\s*(room hire|hire)?/i.exec(s.price || '');
+    if (!m) return null;
+    return { amount: Number(m[1].replace(/,/g, '')), fixed: !!m[2] };
+  }
   // Prices per person follow the attendance figure unless the teacher unticks it.
   function perPerson(s) {
-    return !isTransport(s) && /per (person|adult|head)\b/i.test(s.price || '');
+    var plus = plusPart(s);
+    return !isTransport(s) && (/per (person|adult|head)\b/i.test(s.price || '') || !!(plus && !plus.fixed));
+  }
+  // Starting values for a new line on the page.
+  function newLine(s) {
+    var plus = plusPart(s);
+    var price = unitPrice(s);
+    var line = { id: s.id, price: price, qty: 1, perPerson: perPerson(s), each: isTransport(s) ? seatsEach(s) : 0 };
+    if (plus && plus.fixed) line.extra = plus.amount;
+    else if (plus) line.price = price + plus.amount;
+    return line;
   }
   // How many people one unit of a transport line carries.
   function seatsEach(s) {
@@ -248,16 +264,21 @@
     }
 
     // ---------- money ----------
+    // Variable costs rise with each person (per-person prices and per-person tickets); everything else is fixed.
     function costs(attendance) {
-      var total = 0;
+      var total = 0, fixed = 0, variable = 0;
       var rows = lines.map(function (l) {
         var s = byId[l.id];
         var qty = l.perPerson ? attendance : Math.max(0, Number(l.qty) || 0);
         var price = Math.max(0, Number(l.price) || 0);
-        total += price * qty;
-        return { id: l.id, qty: qty, cost: price * qty, seats: isTransport(s) ? (Math.max(0, Number(l.qty) || 0) * Math.max(0, Number(l.each) || 0)) : 0 };
+        var isVariable = !!l.perPerson || (isTransport(s) && /per (person|adult|head)/i.test(s.price || ''));
+        var extra = Math.max(0, Number(l.extra) || 0); // fixed part of a two-part price, e.g. room hire
+        var cost = price * qty + extra;
+        total += cost;
+        if (isVariable) { variable += price * qty; fixed += extra; } else fixed += cost;
+        return { id: l.id, qty: qty, cost: cost, variable: isVariable, seats: isTransport(s) ? (Math.max(0, Number(l.qty) || 0) * Math.max(0, Number(l.each) || 0)) : 0 };
       });
-      return { rows: rows, total: total };
+      return { rows: rows, total: total, fixed: fixed, variable: variable };
     }
 
     function attendanceFrom() {
@@ -281,6 +302,9 @@
     transportOk = seats + ownWay >= attendance && attendance > 0;
     var money = costs(attendance);
     var perHead = attendance ? money.total / attendance : 0;
+    // Staff contributions come off what Crestwood pays. The HMRC test uses the full cost per head.
+    var income = f.contribution * attendance;
+    var net = money.total - income;
 
     // Helen and David judge the plan as a whole.
     var depts = {};
@@ -293,8 +317,8 @@
     else set('Helen Marsh', 'ignored', 'Only ' + deptCount + ' of ' + data.departments.length + ' departments have a request met.');
 
     if (perHead > HMRC_LIMIT) set('David Okoye', 'ignored', 'Over the HMRC £150 per head limit.');
-    else if (money.total > BUDGET) set('David Okoye', 'ignored', 'Over the £2,000 budget.');
-    else if (money.total > CONTINGENCY_BUDGET) set('David Okoye', 'ignored', 'In budget, but less than £200 left as contingency.');
+    else if (net > BUDGET) set('David Okoye', 'ignored', 'Over the £2,000 budget.');
+    else if (net > CONTINGENCY_BUDGET) set('David Okoye', 'ignored', 'In budget, but less than £200 left as contingency.');
     else set('David Okoye', 'listened', 'In budget with a contingency, and under the HMRC limit.');
 
     if (f.alcoholPolicy && f.namedManager && transportOk) set('Claire Simmons', 'listened', 'Alcohol policy, named manager and transport home for all.');
@@ -315,7 +339,7 @@
     if (!lines.length) warnings.push('No suppliers chosen yet.');
     if (f.friSat) warnings.push('Every Friday and Saturday in December is fully booked. Most kitchen, restaurant and events staff will be working.');
     if (perHead > HMRC_LIMIT) warnings.push('Over £150 per head: the whole cost becomes a taxable benefit for every attendee.');
-    if (money.total > BUDGET) warnings.push('£' + fmt(money.total - BUDGET) + ' over the £2,000 budget.');
+    if (net > BUDGET) warnings.push('£' + fmt(net - BUDGET) + ' over the £2,000 budget' + (income ? ', even after staff contributions.' : '.'));
     if (!transportOk) warnings.push('Transport: ' + (seats + ownWay) + ' places for ' + attendance + ' people. ' + Math.max(0, attendance - seats - ownWay) + ' have no way there and back.');
     if (f.over18) warnings.push('Something chosen has an over-18 rule. Two kitchen apprentices are 17.');
     if (f.late && !hasId('S46') && has(function (s) { return /coach/i.test(s.supplier); })) warnings.push('Finishes after 11.30pm but no late-return supplement (S46) for the coach.');
@@ -334,10 +358,10 @@
     // Budget: full marks with £200 kept back; sliding down to 350 at exactly £2,000; then 35 points lost per £100 over.
     var budgetPts;
     if (!lines.length || perHead > HMRC_LIMIT) budgetPts = 0;
-    else if (money.total <= CONTINGENCY_BUDGET) budgetPts = 500;
-    else if (money.total <= BUDGET) budgetPts = Math.round(500 - 150 * (money.total - CONTINGENCY_BUDGET) / (BUDGET - CONTINGENCY_BUDGET));
-    else budgetPts = Math.max(0, Math.round(350 - 0.35 * (money.total - BUDGET)));
-    parts.push({ label: 'Budget', pts: budgetPts, max: 500, note: !lines.length ? 'no suppliers chosen yet' : perHead > HMRC_LIMIT ? 'over the HMRC £150 limit' : money.total <= CONTINGENCY_BUDGET ? 'in budget with £200+ contingency' : money.total <= BUDGET ? 'in budget, contingency under £200' : '£' + fmt(money.total - BUDGET) + ' over budget' });
+    else if (net <= CONTINGENCY_BUDGET) budgetPts = 500;
+    else if (net <= BUDGET) budgetPts = Math.round(500 - 150 * (net - CONTINGENCY_BUDGET) / (BUDGET - CONTINGENCY_BUDGET));
+    else budgetPts = Math.max(0, Math.round(350 - 0.35 * (net - BUDGET)));
+    parts.push({ label: 'Budget', pts: budgetPts, max: 500, note: !lines.length ? 'no suppliers chosen yet' : perHead > HMRC_LIMIT ? 'over the HMRC £150 limit' : net <= CONTINGENCY_BUDGET ? 'in budget with £200+ contingency' : net <= BUDGET ? 'in budget, contingency under £200' : '£' + fmt(net - BUDGET) + ' over budget' });
     var care = 0;
     if (transportOk) care += 60;
     if (f.accessible) care += 40;
@@ -350,7 +374,7 @@
 
     return {
       flags: f, attendance: attendance, seats: seats, ownWay: ownWay, transportOk: transportOk,
-      total: money.total, rows: money.rows, perHead: perHead, lists: lists, warnings: warnings,
+      total: money.total, fixed: money.fixed, variable: money.variable, income: income, net: net, rows: money.rows, perHead: perHead, lists: lists, warnings: warnings,
       parts: parts, score: score, verdict: verdict,
     };
   }
@@ -359,7 +383,7 @@
     return Number(n).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   }
 
-  var api = { compute: compute, unitPrice: unitPrice, perPerson: perPerson, seatsEach: seatsEach, isTransport: isTransport, isTaxi: isTaxi };
+  var api = { compute: compute, newLine: newLine, unitPrice: unitPrice, perPerson: perPerson, seatsEach: seatsEach, isTransport: isTransport, isTaxi: isTaxi };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   // ---------- page ----------
@@ -435,7 +459,7 @@
 
   function addLine(id) {
     var s = byId[id];
-    state.lines.push({ id: id, price: api.unitPrice(s), qty: 1, perPerson: api.perPerson(s), each: api.isTransport(s) ? api.seatsEach(s) : 0 });
+    state.lines.push(api.newLine(s));
     update();
     renderPicker();
   }
@@ -491,10 +515,18 @@
         if (l.perPerson) qtyTd.appendChild(el('span', 'qty-auto', '× ' + result.attendance));
         else qtyTd.appendChild(numInput(l.qty, function (v) { l.qty = v; update(); }, 'Quantity for ' + s.supplier));
         qtyTd.appendChild(pp);
+        if (l.extra != null) {
+          var ex = el('label', 'each');
+          ex.appendChild(document.createTextNode('plus fixed £ '));
+          ex.appendChild(numInput(l.extra, function (v) { l.extra = v; update(); }, 'Fixed extra for ' + s.supplier));
+          qtyTd.appendChild(ex);
+        }
       }
       tr.appendChild(qtyTd);
 
-      tr.appendChild(el('td', 'num', '£' + fmt(row.cost)));
+      var costTd = el('td', 'num', '£' + fmt(Math.round(row.cost * 100) / 100));
+      costTd.appendChild(el('span', 'kind ' + (row.variable ? 'kind-var' : 'kind-fixed'), row.variable ? 'variable' : 'fixed'));
+      tr.appendChild(costTd);
       var rm = el('td');
       var b = el('button', 'line-remove', 'Remove');
       b.type = 'button';
@@ -512,10 +544,21 @@
     meter.style.width = (r.score / 20) + '%';
     meter.className = 'meter-fill ' + (r.score >= 1400 ? 'good' : r.score >= 1000 ? 'mid' : 'bad');
     $('#r-attendance').textContent = r.attendance + ' of 50';
-    $('#r-total').textContent = '£' + fmt(r.total);
-    $('#r-perhead').textContent = '£' + fmt(Math.round(r.perHead * 100) / 100);
-    $('#r-left').textContent = r.total <= 2000 ? '£' + fmt(2000 - r.total) + ' left' : '£' + fmt(r.total - 2000) + ' over';
-    $('#r-left').className = r.total <= 2000 ? 'ok' : 'bad';
+    var money = function (n) { return '£' + fmt(Math.round(n * 100) / 100); };
+    $('#b-fixed').textContent = money(r.fixed);
+    $('#b-variable').textContent = money(r.variable);
+    $('#b-variable-note').textContent = r.attendance ? money(r.variable / r.attendance) + ' per person × ' + r.attendance : '';
+    $('#b-total').textContent = money(r.total);
+    $('#b-income-row').hidden = !r.income;
+    $('#b-income').textContent = '−' + money(r.income);
+    $('#b-income-note').textContent = r.income ? money(r.flags.contribution) + ' × ' + r.attendance + ' staff' : '';
+    $('#b-net').textContent = money(r.net);
+    $('#b-left').textContent = r.net <= 2000 ? money(2000 - r.net) + ' left' : money(r.net - 2000) + ' over';
+    $('#b-left').className = 'num ' + (r.net <= 2000 ? 'ok' : 'bad');
+    $('#b-contingency').textContent = r.net <= 1800 ? 'Yes' : 'No';
+    $('#b-contingency').className = 'num ' + (r.net <= 1800 ? 'ok' : 'bad');
+    $('#b-perhead').textContent = money(r.perHead);
+    $('#b-perhead').className = 'num ' + (r.perHead <= 150 ? 'ok' : 'bad');
     $('#r-transport').textContent = (r.seats + r.ownWay) + ' places for ' + r.attendance;
     $('#r-transport').className = r.transportOk ? 'ok' : 'bad';
 
