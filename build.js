@@ -121,7 +121,9 @@ function renderBlocks(blocks, ctx) {
             .map((r) => `<li><strong>${esc(r.role)}:</strong> ${inline(r.text)}</li>`)
             .join('')}</ul>`;
         case 'task':
-          return `<div class="task"><p><strong>${esc(b.label)}</strong> ${inline(b.text)}</p></div>`;
+          return `<div class="task"><p><strong>${esc(b.label)}</strong> ${inline(b.text)}</p>${
+            b.items ? `<ol>${b.items.map((i) => `<li>${inline(i)}</li>`).join('')}</ol>` : ''
+          }</div>`;
         case 'table':
           return renderTable(b);
         case 'comments':

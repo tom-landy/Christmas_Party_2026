@@ -285,7 +285,12 @@
         "heading": "Tasks",
         "blocks": [
           { "type": "task", "label": "Task 1: Costing.", "text": "Using the Supplier pack, cost three realistic options for the party, with supplier IDs. For each, split the costs into fixed and variable, then work out the total cost and the cost per head. Say which options fit the £2,000 budget, and check each is under the HMRC £150 per head limit." },
-          { "type": "task", "label": "Task 2: Break-even.", "text": "For a plus-one scheme on your recommended option, work out the contribution per plus-one ticket, the break-even number of plus-ones, and the profit or loss if 10 plus-ones are sold. If it doesn't break even at 10, work out the ticket price it would need." },
+          { "type": "task", "label": "Task 2: Break-even.", "text": "Staff can bring a partner on a £35 ticket. Using your recommended option, work out:", "items": [
+            "How much each ticket makes once the partner's food and drink are paid for (the contribution).",
+            "How many partner tickets you must sell to cover the extra costs above (the break-even point).",
+            "The profit or loss if 10 partners come.",
+            "If 10 partners make a loss, the ticket price that would break even."
+          ] },
           { "type": "task", "label": "Task 3: Cash flow forecast.", "text": "Produce a cash flow forecast for December, January and February for your recommended option. Say what it shows." },
           { "type": "task", "label": "Pitch.", "text": "3 minutes to the Finance Manager. Recommend one option and back it up with your figures. Every member of the team speaks." }
         ]
