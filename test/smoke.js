@@ -146,6 +146,34 @@ async function run() {
   }
   await post('clear', {});
 
+  // Pack size: Core by default, Full shows everything, hidden items are not sent.
+  const countCards = (body, cls) => (body.match(new RegExp(`<article class="card ${cls}`, 'g')) || []).length;
+  const coreC = content.client.coreComments;
+  const coreS = content.suppliers.core;
+  const allNames = content.client.comments.map((x) => x.name);
+  coreC.forEach((n) => assert(allNames.includes(n), `coreComments names "${n}", who has no comment`));
+  coreS.forEach((id) => assert(ids.has(id), `suppliers.core lists ${id}, which does not exist`));
+  assert.deepStrictEqual(await (await fetch(BASE + '/api/pack')).json(), { mode: 'core' });
+  let client = (await text('/client')).body;
+  let supp = (await text('/suppliers')).body;
+  assert.strictEqual(countCards(client, 'comment'), coreC.length, 'core client pack comment count');
+  assert.strictEqual(countCards(supp, 'supplier'), coreS.length, 'core supplier count');
+  const hiddenName = allNames.find((n) => !coreC.includes(n));
+  assert(!client.includes(hiddenName), 'comments outside the core are not sent');
+  assert(!supp.includes('>' + suppliers.find((x) => !coreS.includes(x.id)).id + '<'), 'suppliers outside the core are not sent');
+  assert(client.includes('data-pack="core"'));
+  let st = await post('pack', { mode: 'full' });
+  assert.strictEqual(st.pack, 'full');
+  client = (await text('/client')).body;
+  supp = (await text('/suppliers')).body;
+  assert.strictEqual(countCards(client, 'comment'), allNames.length, 'full client pack comment count');
+  assert.strictEqual(countCards(supp, 'supplier'), suppliers.length, 'full supplier count');
+  assert(client.includes('data-pack="full"'));
+  assert.strictEqual((await fetch(BASE + '/teacher/api/pack', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"mode":"x"}' })).status, 400);
+  st = await post('pack', { mode: 'core' });
+  assert.strictEqual(st.pack, 'core');
+  console.log(`ok  pack size: core ${coreC.length} comments and ${coreS.length} suppliers, full ${allNames.length} and ${suppliers.length}`);
+
   // Timer.
   assert.deepStrictEqual(await (await fetch(BASE + '/api/timer')).json(), { visible: false });
   let s = await post('timer', { action: 'start' });

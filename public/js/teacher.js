@@ -1,8 +1,9 @@
-// Teacher controls: release and clear curveballs, run the timer.
+// Teacher controls: pack size, release and clear curveballs, run the timer.
 (function () {
   var timerEl = document.querySelector('[data-teacher-timer]');
   var visibleBox = document.querySelector('[data-timer-visible]');
   var statusEl = document.querySelector('[data-status]');
+  var packInputs = Array.prototype.slice.call(document.querySelectorAll('[data-pack-mode]'));
   var state = null;
   var received = 0;
 
@@ -23,6 +24,7 @@
       li.querySelector('[data-release]').disabled = on;
     });
     visibleBox.checked = s.timer.visible;
+    packInputs.forEach(function (r) { r.checked = r.value === s.pack; });
     tick();
   }
 
@@ -58,6 +60,10 @@
     else if (b.hasAttribute('data-clear')) {
       if (confirm('Clear all released curveballs from student pages?')) call('clear', {});
     } else if (b.dataset.timer) call('timer', { action: b.dataset.timer });
+  });
+
+  packInputs.forEach(function (r) {
+    r.addEventListener('change', function () { if (r.checked) call('pack', { mode: r.value }); });
   });
 
   visibleBox.addEventListener('change', function () {

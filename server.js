@@ -28,6 +28,8 @@ function readMarkdown(name) {
 // ---------- live state (in memory) ----------
 
 const released = new Set();
+// 'core' shows the shorter lists set in content.json; 'full' shows every comment and supplier.
+let packMode = 'core';
 const TIMER_DEFAULT_MS = 60 * 60 * 1000;
 const timer = { remaining: TIMER_DEFAULT_MS, running: false, startedAt: 0, visible: false };
 
@@ -41,6 +43,18 @@ function timerSnapshot() {
     return { remainingMs: Math.max(0, left), running: timer.running, visible: timer.visible };
   }
   return { remainingMs: timer.remaining, running: false, visible: timer.visible };
+}
+
+function packComments(c) {
+  const all = c.client.comments;
+  const core = c.client.coreComments;
+  if (packMode === 'full' || !Array.isArray(core)) return all;
+  return all.filter((x) => core.includes(x.name));
+}
+function packSuppliers(c, all) {
+  const core = c.suppliers.core;
+  if (packMode === 'full' || !Array.isArray(core)) return all;
+  return all.filter((s) => core.includes(s.id));
 }
 
 function releasedCurveballs(audience) {
@@ -192,7 +206,7 @@ function layout(c, { title, active, audience, body, hero = '', scripts = [], bod
 <link rel="icon" href="/img/crestwood-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
 </head>
-<body class="${[section, bodyClass].filter(Boolean).join(' ')}"${audience ? ` data-audience="${audience}"` : ''}>
+<body class="${[section, bodyClass].filter(Boolean).join(' ')}"${audience ? ` data-audience="${audience}" data-pack="${packMode}"` : ''}>
 <header class="site-header">
   <a class="brand" href="/">
     <img class="brand-mark" src="/img/crestwood-mark.svg" alt="" width="48" height="48">
@@ -248,7 +262,7 @@ app.get('/client', (req, res) => {
       active: '/client',
       audience: 'both',
       scripts: ['/js/filters.js'],
-      body: `<h1>${esc(c.client.title)}</h1>\n${renderSections(c.client.sections, { client: c.client })}`,
+      body: `<h1>${esc(c.client.title)}</h1>\n${renderSections(c.client.sections, { client: { ...c.client, comments: packComments(c) } })}`,
     })
   );
 });
@@ -272,7 +286,7 @@ function formatPrice(p) {
 
 app.get('/suppliers', (req, res) => {
   const c = readContent();
-  const suppliers = readSuppliers();
+  const suppliers = packSuppliers(c, readSuppliers());
   // Category order, colours and descriptions come from content.json. A category used in
   // suppliers.json but missing there still shows, in grey, at the end.
   const catDefs = c.suppliers.categories || [];
@@ -386,6 +400,11 @@ app.get('/api/curveballs', (req, res) => {
   res.json(releasedCurveballs(req.query.audience));
 });
 
+app.get('/api/pack', (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ mode: packMode });
+});
+
 app.get('/api/timer', (req, res) => {
   res.set('Cache-Control', 'no-store');
   const t = timerSnapshot();
@@ -399,6 +418,11 @@ app.get('/teacher', (req, res) => {
   res.set('X-Robots-Tag', 'noindex, nofollow');
   const c = readContent();
 
+  const allSuppliers = readSuppliers();
+  const nComments = c.client.comments.length;
+  const nSuppliers = allSuppliers.length;
+  const nCoreComments = (c.client.coreComments || []).length || nComments;
+  const nCoreSuppliers = (c.suppliers.core || []).length || nSuppliers;
   const audienceLabel = { both: 'All student pages', main: 'Main task page only', unit3: 'Unit 3 task page only' };
   const curveballs = c.curveballs
     .map(
@@ -430,6 +454,15 @@ app.get('/teacher', (req, res) => {
 </section>
 
 <section class="panel">
+<h2>Pack size</h2>
+<p>Choose how much students see on the client pack and supplier pack. Open student pages update within about 10 seconds. Restarting the server sets it back to Core.</p>
+<div class="pack-options" role="radiogroup" aria-label="Pack size">
+  <label class="pack-option"><input type="radio" name="pack" value="core" data-pack-mode> <span><strong>Core pack</strong> ${nCoreComments} staff comments, ${nCoreSuppliers} suppliers</span></label>
+  <label class="pack-option"><input type="radio" name="pack" value="full" data-pack-mode> <span><strong>Full pack</strong> ${nComments} staff comments, ${nSuppliers} suppliers</span></label>
+</div>
+</section>
+
+<section class="panel">
 <h2>Curveballs</h2>
 <p>Released curveballs appear on student pages within about 10 seconds. Restarting the server clears them.</p>
 <ul class="curveball-list">
@@ -453,7 +486,7 @@ teacherApi.use(express.json({ limit: '2kb' }), (req, res, next) => {
 });
 
 function teacherState() {
-  return { released: [...released], timer: timerSnapshot() };
+  return { released: [...released], timer: timerSnapshot(), pack: packMode };
 }
 
 teacherApi.get('/state', (req, res) => res.json(teacherState()));
@@ -467,6 +500,13 @@ teacherApi.post('/release', (req, res) => {
 
 teacherApi.post('/clear', (req, res) => {
   released.clear();
+  res.json(teacherState());
+});
+
+teacherApi.post('/pack', (req, res) => {
+  const mode = req.body && req.body.mode;
+  if (mode !== 'core' && mode !== 'full') return res.status(400).json({ error: 'Unknown pack' });
+  packMode = mode;
   res.json(teacherState());
 });
 

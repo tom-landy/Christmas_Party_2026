@@ -1,6 +1,7 @@
-// Polls for released curveballs and the shared timer every 10 seconds.
+// Polls for released curveballs, the shared timer and the pack size every 10 seconds.
 (function () {
   var audience = document.body.dataset.audience;
+  var pack = document.body.dataset.pack;
   if (!audience) return;
   var bannersEl = document.getElementById('banners');
   var timerEl = document.getElementById('timer');
@@ -58,6 +59,13 @@
       .then(function (r) { return r.json(); })
       .then(function (t) { timerState = t; timerReceived = Date.now(); tick(); })
       .catch(function () {});
+    // The client and supplier packs reload when the teacher switches between Core and Full.
+    if (pack && document.querySelector('[data-list]')) {
+      fetch('/api/pack', { cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (p) { if (p.mode && p.mode !== pack) location.reload(); })
+        .catch(function () {});
+    }
   }
 
   poll();

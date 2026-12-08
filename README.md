@@ -11,6 +11,12 @@ npm start
 
 Open http://localhost:3000. The teacher page is at `/teacher`. It has no password and is not linked from any student page, so only people who know the URL will find it. Anyone who does find it can see the answers and release curveballs.
 
+## Core and Full pack
+
+By default students see a Core pack: 20 staff comments and 50 suppliers. The Pack size setting on `/teacher` switches to the Full pack (all 40 comments and 150 suppliers) and back. Open client and supplier pages reload within about 10 seconds. Only the chosen items are sent to the browser, so students can't find the rest in the page source. A restart sets it back to Core.
+
+To change what is in the Core pack, edit `client.coreComments` (staff names) and `suppliers.core` (supplier IDs) in `content.json`. `npm test` fails if a name or ID doesn't exist. Supplier IDs are the same in both packs.
+
 `npm test` starts the server and checks every page loads, curveballs reach only the right pages, and no student page or API shows teacher notes or unreleased curveballs.
 
 ## Deploy to Render

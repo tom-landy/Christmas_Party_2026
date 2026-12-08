@@ -340,6 +340,11 @@ input[type="search"] {
 .big-timer.running { color: var(--teal); }
 .check { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-weight: 600; min-height: 44px; }
 .check input { width: 1.4rem; height: 1.4rem; accent-color: var(--teal); }
+.pack-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0.75rem; }
+.pack-option { display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.75rem 1rem; border: 2px solid #C9D3D9; border-radius: var(--radius); cursor: pointer; min-height: 44px; }
+.pack-option input { width: 1.3rem; height: 1.3rem; margin-top: 0.15rem; accent-color: var(--teal); flex: none; }
+.pack-option strong { display: block; }
+.pack-option:has(input:checked) { border-color: var(--teal); background: #E3F2F3; }
 .curveball-list { list-style: none; padding: 0; max-width: none; display: grid; gap: 0.75rem; }
 .curveball.is-released { border-top-color: var(--coral); background: var(--coral-soft); }
 .curveball-head { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; }
