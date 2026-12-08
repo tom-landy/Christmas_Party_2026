@@ -23,19 +23,19 @@
       {
         "heading": "The client",
         "blocks": [
-          { "type": "p", "text": "The Crestwood is a 90-room seafront hotel in Bexhill, owned by Crestwood Hospitality. It employs 150 staff across nine departments and is open 24 hours a day, every day of the year." }
+          { "type": "p", "text": "The Crestwood is a 40-room seafront hotel in Bexhill, owned by Crestwood Hospitality. It employs 50 staff across nine departments and is open 24 hours a day, every day of the year." }
         ]
       },
       {
         "heading": "The brief",
         "blocks": [
           { "type": "p", "text": "From Helen Marsh, General Manager:" },
-          { "type": "quote", "text": "Our staff survey this autumn showed low morale and high turnover. I want a Christmas party that every department feels was planned for them. It can be local or in London. You have £6,000." },
+          { "type": "quote", "text": "Our staff survey this autumn showed low morale and high turnover. I want a Christmas party that every department feels was planned for them. It can be local or in London. You have £2,000." },
           { "type": "list", "items": [
-            "150 staff. In the staff survey, 120 (80%) said they would go.",
-            "Budget: £6,000. All prices in this pack include VAT.",
+            "50 staff. In the staff survey, 40 (80%) said they would go.",
+            "Budget: £2,000. All prices in this pack include VAT.",
             "Every Friday and Saturday in December is fully booked with weddings and Christmas parties.",
-            "The hotel never closes. Around 30 staff will be on shift whatever date is chosen.",
+            "The hotel never closes. Around 10 staff will be on shift whatever date is chosen.",
             "About 10% of those going say they will drink alcohol.",
             "Two kitchen apprentices are 17.",
             "HMRC rule: a staff party is tax-free for employees if it is annual, open to all staff, and costs £150 or less per head including VAT. If it costs even £1 more per head, the whole cost becomes a taxable benefit, not just the extra."
@@ -49,31 +49,31 @@
             "headers": ["Department", "Staff", "Said yes", "Working pattern"],
             "numeric": [1, 2],
             "rows": [
-              ["Front of House", "18", "15", "24/7 rota, three shifts"],
-              ["Housekeeping", "32", "22", "7am to 3pm, many part-time"],
-              ["Kitchen", "24", "19", "Split shifts, late finishes"],
-              ["Restaurant and Bar", "26", "22", "Evenings and weekends, many part-time"],
-              ["Events and Conference", "12", "10", "Weddings most December weekends"],
-              ["Night team", "10", "6", "10pm to 7am"],
-              ["Maintenance", "8", "7", "Days, one person always on call"],
-              ["Spa and Leisure", "10", "9", "7am to 9pm rota"],
-              ["Management and Admin", "10", "10", "Office hours"]
+              ["Front of House", "6", "5", "24/7 rota, three shifts"],
+              ["Housekeeping", "9", "7", "7am to 3pm, many part-time"],
+              ["Kitchen", "7", "6", "Split shifts, late finishes"],
+              ["Restaurant and Bar", "8", "6", "Evenings and weekends, many part-time"],
+              ["Events and Conference", "4", "3", "Weddings most December weekends"],
+              ["Night team", "4", "2", "10pm to 7am"],
+              ["Maintenance", "3", "3", "Days, one person always on call"],
+              ["Spa and Leisure", "4", "3", "7am to 9pm rota"],
+              ["Management and Admin", "5", "5", "Office hours"]
             ],
-            "foot": ["Total", "150", "120", ""]
+            "foot": ["Total", "50", "40", ""]
           }
         ]
       },
       {
         "heading": "Survey results",
         "blocks": [
-          { "type": "p", "text": "Survey results from the 120 going:" },
+          { "type": "p", "text": "Survey results from the 40 going:" },
           { "type": "list", "items": [
-            "Location: 52% prefer local, 31% prefer London, 17% no preference.",
-            "Dietary: 14 vegetarian, 5 vegan, 9 halal, 4 gluten-free, 2 nut allergy (1 severe).",
-            "12 will drink alcohol.",
+            "Location: 22 prefer local, 12 prefer London, 6 no preference.",
+            "Dietary: 5 vegetarian, 2 vegan, 3 halal, 1 gluten-free, 1 severe nut allergy.",
+            "4 will drink alcohol.",
             "1 wheelchair user.",
-            "41 do not drive.",
-            "30 would bring a partner if allowed, paying for them themselves."
+            "14 do not drive.",
+            "10 would bring a partner if allowed, paying for them themselves."
           ] }
         ]
       },
@@ -143,7 +143,7 @@
       { "name": "Nadia Karimi", "role": "Spa Receptionist", "department": "Spa and Leisure", "status": "going", "comment": "I'm vegan. Last year the vegan option was a bowl of salad leaves." },
       { "name": "Tyler Brooks", "role": "Leisure Attendant", "department": "Spa and Leisure", "status": "going", "comment": "London. Ice skating, Winter Wonderland, something that feels like an actual treat." },
       { "name": "Helen Marsh", "role": "General Manager", "department": "Management and Admin", "status": "going", "comment": "This is about people feeling valued, not about the venue. I want every department to feel it was planned for them." },
-      { "name": "David Okoye", "role": "Finance Manager", "department": "Management and Admin", "status": "going", "comment": "£6,000 is the budget, full stop. I want costs per head, a contingency, and nothing that takes us over the £150 HMRC limit." },
+      { "name": "David Okoye", "role": "Finance Manager", "department": "Management and Admin", "status": "going", "comment": "£2,000 is the budget, full stop. I want costs per head, a contingency, and nothing that takes us over the £150 HMRC limit." },
       { "name": "Claire Simmons", "role": "HR Manager", "department": "Management and Admin", "status": "going", "comment": "We have two under-18s and a duty of care. Clear alcohol policy, transport home for everyone, and a named manager in charge on the night." },
       { "name": "James Whitfield", "role": "Sales Manager", "department": "Management and Admin", "status": "going", "comment": "If it's in our own function room, we lose a paying booking that night. That has a cost too." },
       { "name": "Amira Haddad", "role": "Payroll and Admin", "department": "Management and Admin", "status": "going", "comment": "If staff are paying anything, tell me now. Taking money through payroll needs their written consent and a month's notice." }
@@ -252,13 +252,13 @@
           { "type": "table",
             "headers": ["Extra cost if plus-ones are allowed", "Detail"],
             "rows": [
-              ["Door and security staff", "2 extra officers for 6 hours (rate in the Supplier pack)"],
+              ["Door and security staff", "1 extra officer for 6 hours (rate in the Supplier pack)"],
               ["Transport", "Any extra seats, coaches or tickets the plus-ones need"]
             ]
           },
-          { "type": "p", "text": "The staff survey says 30 people would bring a partner." },
+          { "type": "p", "text": "The staff survey says 10 people would bring a partner." },
           { "type": "h3", "text": "Budget release" },
-          { "type": "p", "text": "The £6,000 is released into the events budget in two parts: £3,000 in December and £3,000 in January. The opening balance in December is £0." },
+          { "type": "p", "text": "The £2,000 is released into the events budget in two parts: £1,000 in December and £1,000 in January. The opening balance in December is £0." },
           { "type": "h3", "text": "Payment terms (all suppliers)" },
           { "type": "list", "items": [
             "25% of all fixed costs are paid as a deposit on booking in December.",
@@ -272,7 +272,7 @@
         "heading": "Tasks",
         "blocks": [
           { "type": "task", "label": "Task 1: Costing.", "text": "Using the Supplier pack, build three realistic options for the party. For each, classify every cost as fixed or variable, then calculate the total cost and cost per head. Decide which options Crestwood can afford and justify your decision." },
-          { "type": "task", "label": "Task 2: Break-even.", "text": "For a plus-one scheme on your recommended option, calculate the contribution per plus-one ticket, the break-even number of plus-ones, and the profit or loss if 30 plus-ones are sold. Calculate the margin of safety at 30 tickets. If the scheme does not break even at 30, calculate the ticket price it would need." },
+          { "type": "task", "label": "Task 2: Break-even.", "text": "For a plus-one scheme on your recommended option, calculate the contribution per plus-one ticket, the break-even number of plus-ones, and the profit or loss if 10 plus-ones are sold. Calculate the margin of safety at 10 tickets. If the scheme does not break even at 10, calculate the ticket price it would need." },
           { "type": "task", "label": "Task 3: Cash flow forecast.", "text": "Produce a cash flow forecast for December, January and February for your recommended option. Explain what it shows and what Crestwood should do about it." },
           { "type": "task", "label": "Task 4: Compliance and contributions.", "text": "Check every option against the HMRC £150 rule. For any option Crestwood can't afford, calculate what each member of staff attending would have to pay to make it affordable, and judge whether that is realistic." },
           { "type": "task", "label": "Task 5: Recommendation.", "text": "A 3-minute presentation to the Finance Manager. Recommend one option and justify it. Every role speaks." }
@@ -282,7 +282,7 @@
   },
 
   "curveballs": [
-    { "id": "wedding", "audience": "both", "text": "A 60-room wedding has just been booked on the party date. 20 more staff must work, so attendance falls to 100. Venue and coach costs don't change." },
+    { "id": "wedding", "audience": "both", "text": "A 30-room wedding has just been booked on the party date. 7 more staff must work, so attendance falls to 33. Venue and coach costs don't change." },
     { "id": "coach", "audience": "main", "text": "The coach firm can't return after 11.30pm. Either finish earlier or pay the later-return supplement." },
     { "id": "caterer", "audience": "unit3", "text": "The caterer has raised food prices by £2 per person across all options." }
   ]

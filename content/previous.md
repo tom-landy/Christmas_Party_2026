@@ -6,42 +6,42 @@ Records kept by HR since 2018. Ratings are the average score out of 5 from the s
 
 | Year | Event | Date | Staff | Attended | Budget | Actual spend | Rating |
 |---|---|---|---|---|---|---|---|
-| 2018 | Day trip to Calais by coach and ferry | Mon 10 Dec | 132 | 71 | £5,000 | £5,640 | 3.9 |
-| 2019 | London: Winter Wonderland and dinner | Thu 12 Dec | 140 | 88 | £5,500 | £5,950 | 3.1 |
-| 2020 | Cancelled (Covid) | | 121 | 0 | £0 | £0 | n/a |
-| 2021 | £20 high street voucher each, no event | Dec | 128 | n/a | £3,000 | £2,560 | 2.2 |
-| 2022 | Bexhill seafront venue: dinner, DJ, coaches home, night team breakfast | Tue 13 Dec | 145 | 109 | £5,500 | £5,180 | 4.1 |
-| 2023 | Bowling in Eastbourne, then a curry house | Wed 6 Dec | 148 | 96 | £4,500 | £4,260 | 3.6 |
-| 2024 | Shared party night at an Eastbourne hotel | Thu 12 Dec | 150 | 84 | £5,000 | £4,620 | 2.9 |
-| 2025 | Buffet in the Sovereign Suite (in-house) | Sun 14 Dec | 150 | 79 | £4,000 | £3,310 | 2.4 |
+| 2018 | Day trip to Calais by coach and ferry | Mon 10 Dec | 44 | 24 | £1,700 | £1,880 | 3.9 |
+| 2019 | London: Winter Wonderland and dinner | Thu 12 Dec | 47 | 29 | £1,800 | £1,990 | 3.1 |
+| 2020 | Cancelled (Covid) | | 40 | 0 | £0 | £0 | n/a |
+| 2021 | £20 high street voucher each, no event | Dec | 43 | n/a | £1,000 | £860 | 2.2 |
+| 2022 | Bexhill seafront venue: dinner, DJ, coaches home, night team breakfast | Tue 13 Dec | 48 | 36 | £1,800 | £1,730 | 4.1 |
+| 2023 | Bowling in Eastbourne, then a curry house | Wed 6 Dec | 49 | 32 | £1,500 | £1,420 | 3.6 |
+| 2024 | Shared party night at an Eastbourne hotel | Thu 12 Dec | 50 | 28 | £1,700 | £1,540 | 2.9 |
+| 2025 | Buffet in the Sovereign Suite (in-house) | Sun 14 Dec | 50 | 26 | £1,400 | £1,090 | 2.4 |
 
 ## Attendance by department: 2022 and 2025
 
 | Department | Staff (2025) | Attended 2022 | Attended 2025 |
 |---|---|---|---|
-| Front of House | 18 | 14 | 12 |
-| Housekeeping | 32 | 21 | 10 |
-| Kitchen | 24 | 16 | 7 |
-| Restaurant and Bar | 26 | 17 | 18 |
-| Events and Conference | 12 | 9 | 8 |
-| Night team | 10 | 8 | 0 |
-| Maintenance | 8 | 6 | 6 |
-| Spa and Leisure | 10 | 8 | 8 |
-| Management and Admin | 10 | 10 | 10 |
-| **Total** | **150** | **109** | **79** |
+| Front of House | 6 | 4 | 4 |
+| Housekeeping | 9 | 6 | 3 |
+| Kitchen | 7 | 5 | 2 |
+| Restaurant and Bar | 8 | 5 | 5 |
+| Events and Conference | 4 | 3 | 3 |
+| Night team | 4 | 3 | 0 |
+| Maintenance | 3 | 2 | 2 |
+| Spa and Leisure | 4 | 3 | 2 |
+| Management and Admin | 5 | 5 | 5 |
+| **Total** | **50** | **36** | **26** |
 
 ## 2018: Calais day trip
 
-Coach left Bexhill at 5am for the Dover ferry. Christmas market, a set lunch in a brasserie, two hours in a hypermarket, back at 11.30pm. Two staff without passports couldn't go. The coach firm charged overtime after the return ferry was delayed, and four ferry tickets for no-shows couldn't be refunded.
+Coach left Bexhill at 5am for the Dover ferry. Christmas market, a set lunch in a brasserie, two hours in a hypermarket, back at 11.30pm. Two staff without passports couldn't go. The coach firm charged overtime after the return ferry was delayed, and two ferry tickets for no-shows couldn't be refunded.
 
 - **Room Attendant (since left):** "Best day out I've had with work. But I was the only one from my team there because nobody else could get the Monday off."
-- **Sue Hennessey, Head Housekeeper:** "Six of my thirty went. The rest covered rooms. It was a party for whoever could get a day off."
+- **Sue Hennessey, Head Housekeeper:** "Two of my nine went. The rest covered rooms. It was a party for whoever could get a day off."
 - **Kwame Asante, Concierge:** "The ferry was fine for my chair. The coach wasn't. I was lifted on and off by colleagues, which nobody should have to do."
 - **Former Bar Manager:** "People still talk about it. Cheap wine, French market, a laugh on the ferry. Something different."
 
 ## 2019: London, Winter Wonderland and dinner
 
-Coaches left at 1pm. Winter Wonderland entry, free time, dinner at a chain restaurant near Marble Arch. Traffic leaving London meant the coaches got back to Bexhill at 1.10am. Nine staff were late for shifts the next morning.
+Coaches left at 1pm. Winter Wonderland entry, free time, dinner at a chain restaurant near Marble Arch. Traffic leaving London meant the coaches got back to Bexhill at 1.10am. Three staff were late for shifts the next morning.
 
 - **Grace Okafor, Room Attendant:** "Seven hours on a coach for four hours in London. I was back on at 7. Never again."
 - **Dariusz Zielinski, Night Manager:** "My team were on shift. We got nothing. Not even a mince pie."
@@ -95,4 +95,4 @@ Held on a Sunday evening in the hotel's own function room, with a buffet from th
 - **Nadia Karimi, Spa Receptionist:** "The vegan option was a bowl of salad leaves."
 - **Joanne Pitt, Room Attendant:** "Two weeks' notice. The rota was already done. I didn't go."
 - **Priya Nair, Sous Chef:** "We cooked it, served it, and cleared it. Then they called it our party."
-- **David Okoye, Finance Manager:** "Came in £690 under budget. Didn't feel like a win."
+- **David Okoye, Finance Manager:** "Came in £310 under budget. Didn't feel like a win."

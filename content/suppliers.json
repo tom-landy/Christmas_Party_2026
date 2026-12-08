@@ -214,7 +214,7 @@
   "location": "Bank, City of London",
   "included": "Hi-tech mini golf, three courses",
   "price": "£14 per person (golf only)",
-  "notes": "Holds up to 650. A group of 120 needs about 2 hours of play. Group food packages from £42 per person plus 12.5% service.",
+  "notes": "Holds up to 650. A group of 40 needs about an hour of play. Group food packages from £42 per person plus 12.5% service.",
   "price_type": "Published 2026",
   "url": "https://hirespace.com/Spaces/London/185517/Puttshack-Bank/Christmas/Events",
   "id": "S20"
@@ -278,7 +278,7 @@
   "category": "London: venues and party packages",
   "supplier": "Group set-menu dinner, central London restaurant",
   "location": "Central London",
-  "included": "3-course set menu, private room for 120",
+  "included": "3-course set menu, private room for up to 60",
   "price": "About £35 per person plus £500 room hire",
   "notes": "Typical price for a weekday private dining booking.",
   "price_type": "Estimate",
@@ -368,7 +368,7 @@
   "location": "Gildredge Road, Eastbourne",
   "included": "60-minute escape room, 2 to 6 players per room",
   "price": "About £22 per person",
-  "notes": "Only a few rooms, so a group of 120 would need to rotate.",
+  "notes": "Only a few rooms, so a group of 40 would need to rotate.",
   "price_type": "Estimate",
   "url": "https://nowescape.com/eastbourne-uk-escape-rooms/extraction",
   "id": "S34"
@@ -841,7 +841,7 @@
   "location": "Any Southern station",
   "included": "1/3 off Off-Peak fares for groups of 3 to 9 adults booked together",
   "price": "1/3 off",
-  "notes": "Group must travel together. 120 people would need many separate bookings.",
+  "notes": "Group must travel together. 40 people would need several separate bookings.",
   "price_type": "Published 2026",
   "url": "https://www.southernrailway.com/discounts-and-offers/groupsave",
   "id": "S77"
@@ -1061,7 +1061,7 @@
   "location": "Bexhill",
   "included": "Private room and a set 2-course menu",
   "price": "About £25 per person",
-  "notes": "Most pub function rooms take 40 to 80, so 120 would need two rooms or two sittings.",
+  "notes": "Most pub function rooms take 40 to 80.",
   "price_type": "Estimate",
   "url": "",
   "id": "S97"
@@ -1281,7 +1281,7 @@
   "location": "Bexhill",
   "included": "Paint a ceramic Christmas decoration",
   "price": "About £15 per person",
-  "notes": "Studios usually seat 20 to 30, so a large group needs several sessions.",
+  "notes": "Studios usually seat 20 to 30, so a group of 40 needs two sessions.",
   "price_type": "Estimate",
   "url": "",
   "id": "S117"
@@ -1325,7 +1325,7 @@
   "location": "Bexhill",
   "included": "Large coach and driver for the day",
   "price": "About £950 per coach",
-  "notes": "Two of these carry 140, so a third coach may not be needed.",
+  "notes": "Carries the whole group with seats to spare.",
   "price_type": "Estimate",
   "url": "",
   "id": "S121"

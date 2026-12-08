@@ -2,97 +2,103 @@
 
 ## What strong teams spot without being told
 
-- 120 said yes in a survey. Some won't turn up, and the wedding curveball cuts it further. Do they plan for 120 and say why, or allow for drop-out?
+- 40 said yes in a survey. Some won't turn up, and the wedding curveball cuts it further. Do they plan for 40 and say why, or allow for drop-out? Past parties averaged well under 80% turnout.
 - They hold back a contingency and justify the amount. The Finance Manager's comment hints at it but gives no figure.
-- 120 people need 3 coaches, and one must be wheelchair-accessible (Kwame).
-- The 17-year-olds: Option B's named-adult rule, the alcohol policy, transport home.
-- Something for the ~30 staff on shift, and for the night team.
+- 40 people fit one 49-seat coach, and it must be wheelchair-accessible (Kwame). Fixed costs like the coach, DJ and room hire weigh heavily on a group this size.
+- The 17-year-olds: licensed venue rules, the alcohol policy, transport home.
+- Something for the ~10 staff on shift, and for the night team.
 - No Friday or Saturday (Callum), and a Thursday loses Tomasz.
 - Payroll needs a month's notice (Amira), so staff contributions limit the date.
 - Separate events for staff on shift still count towards the HMRC £150 limit per head.
 
-All answers below use 120 attendees. Teams that plan for a different number, or hold back a different contingency, will get different figures. Mark the method and the justification.
+All answers below use 40 attendees and the prices in the Supplier pack. DJ at the top of its range (£400). Teams that plan for a different number, or hold back a different contingency, will get different figures. Mark the method and the justification.
 
-## Task 1: Costing (120 attendees)
-
-| | Option A | Option B | Option C |
-|---|---:|---:|---:|
-| Fixed costs | £1,500 | £3,000 | £3,950 |
-| Variable cost per person | £26 | £29 | £49 |
-| Total variable (x120) | £3,120 | £3,480 | £5,880 |
-| Total cost | £4,620 | £6,480 | £9,830 |
-| Cost per head | £38.50 | £54.00 | £81.92 |
-| Against £6,000, no contingency | £1,380 under | £480 over | £3,830 over |
-| Against £5,400, 10% contingency | £780 under | £1,080 over | £4,430 over |
-
-Fixed costs: A = agency £720 + DJ £400 + decorations £380. B = venue £1,150 + 3 coaches £960 + DJ £400 + casino £490. C = 3 coaches £3,450 + dining room £500.
-
-### Curveball 1: 100 attendees
+## Task 1: Costing (40 attendees)
 
 | | Option A | Option B | Option C |
 |---|---:|---:|---:|
-| Total cost | £4,100 | £5,900 | £8,850 |
-| Cost per head | £41.00 | £59.00 | £88.50 |
+| Fixed costs | £580 | £950 | £1,490 |
+| Variable cost per person | £25 | £30 | £40.50 |
+| Total variable (x40) | £1,000 | £1,200 | £1,620 |
+| Total cost | £1,580 | £2,150 | £3,110 |
+| Cost per head | £39.50 | £53.75 | £77.75 |
+| Against £2,000, no contingency | £420 under | £150 over | £1,110 over |
+| Against £1,800, 10% contingency | £220 under | £350 over | £1,310 over |
 
-Total cost falls but cost per head rises, because fixed costs are spread over fewer people. Option B still needs all 3 coaches, as two carry only 98.
+Option A: in-house in the Sovereign Suite (S01) with an outside caterer. Fixed: 2 agency staff for 5 hours £180 (S86) + DJ £400 (S57). Variable: hot buffet £20 (S54) + soft drinks £5 (S68). No transport, which loses Ana and others who don't drive.
 
-## Task 2: Break-even on plus-ones (£35 ticket)
+Option B: pub function room on a Sunday or Monday (S97) with a casino. Fixed: local coach £350 (S37) + wheelchair-accessible upgrade £150 (S45) + fun casino £450 (S65). Variable: 2-course menu £25 (S97) + soft drinks £5 (S68).
+
+Option C: London. Fixed: day coach £750 (S38) + accessible upgrade £150 (S45) + late return £90 (S46) + restaurant room hire £500 (S26). Variable: set menu £35 (S26) + Winter Wonderland standard entry £5.50 (S13).
+
+### Curveball 1: 33 attendees
+
+| | Option A | Option B | Option C |
+|---|---:|---:|---:|
+| Total cost | £1,405 | £1,940 | £2,826.50 |
+| Cost per head | £42.58 | £58.79 | £85.65 |
+
+Total cost falls but cost per head rises, because fixed costs are spread over fewer people. Option B now fits the budget with no contingency, but only just.
+
+## Task 2: Break-even on plus-ones (£35 ticket, 1 extra security officer for 6 hours = £120)
 
 | | Option A | Option B |
 |---|---:|---:|
-| Variable cost per plus-one | £26 | £29 |
-| Contribution per ticket | £9 | £6 |
-| Extra fixed costs | £160 | £480 |
-| Break-even | 17.8, so 18 tickets | 80 tickets |
-| Profit or loss at 30 tickets | £110 profit | £300 loss |
-| Margin of safety at 30 | 12 tickets | minus 50 tickets |
-| Ticket price to break even at 30 | already breaks even (£31.33 would be enough) | £45 |
+| Variable cost per plus-one | £25 | £30 |
+| Contribution per ticket | £10 | £5 |
+| Extra fixed costs | £120 | £120 |
+| Break-even | 12 tickets | 24 tickets |
+| Profit or loss at 10 tickets | £20 loss | £70 loss |
+| Margin of safety at 10 | minus 2 tickets | minus 14 tickets |
+| Ticket price to break even at 10 | £37 | £42 |
+
+Option B: 40 staff and 10 plus-ones need 50 seats, one more than a 49-seat coach. S37 also offers 53 seats, assumed here at the same price. Accept a second coach (£350) or a taxi if the team justifies it; that pushes break-even far higher.
 
 ### Curveball 3: £2 food price rise
 
 | | Option A | Option B | Option C |
 |---|---:|---:|---:|
-| Total cost at 120 | £4,860 | £6,720 | £10,070 |
-| Cost per head | £40.50 | £56.00 | £83.92 |
-| Plus-one contribution | £7 | £4 | n/a |
-| Plus-one break-even | 22.9, so 23 | 120 | n/a |
+| Total cost at 40 | £1,660 | £2,230 | £3,190 |
+| Cost per head | £41.50 | £55.75 | £79.75 |
+| Plus-one contribution | £8 | £3 | n/a |
+| Plus-one break-even | 15 | 40 | n/a |
 
-## Task 3: Cash flow forecasts (120 attendees)
+## Task 3: Cash flow forecasts (40 attendees)
 
 ### Option A
 
 | | Dec | Jan | Feb |
 |---|---:|---:|---:|
-| Opening balance | £0 | £2,625 | £4,500 |
-| Receipts | £3,000 | £3,000 | £0 |
-| Payments | £375 | £1,125 | £3,120 |
-| Net cash flow | £2,625 | £1,875 | -£3,120 |
-| Closing balance | £2,625 | £4,500 | £1,380 |
+| Opening balance | £0 | £855 | £1,420 |
+| Receipts | £1,000 | £1,000 | £0 |
+| Payments | £145 | £435 | £1,000 |
+| Net cash flow | £855 | £565 | -£1,000 |
+| Closing balance | £855 | £1,420 | £420 |
 
 ### Option B
 
 | | Dec | Jan | Feb |
 |---|---:|---:|---:|
-| Opening balance | £0 | £2,250 | £3,000 |
-| Receipts | £3,000 | £3,000 | £0 |
-| Payments | £750 | £2,250 | £3,480 |
-| Net cash flow | £2,250 | £750 | -£3,480 |
-| Closing balance | £2,250 | £3,000 | -£480 |
+| Opening balance | £0 | £762.50 | £1,050 |
+| Receipts | £1,000 | £1,000 | £0 |
+| Payments | £237.50 | £712.50 | £1,200 |
+| Net cash flow | £762.50 | £287.50 | -£1,200 |
+| Closing balance | £762.50 | £1,050 | -£150 |
 
 ### Option C (no staff contributions)
 
 | | Dec | Jan | Feb |
 |---|---:|---:|---:|
-| Opening balance | £0 | £2,012.50 | £2,050.00 |
-| Receipts | £3,000 | £3,000 | £0 |
-| Payments | £987.50 | £2,962.50 | £5,880 |
-| Net cash flow | £2,012.50 | £37.50 | -£5,880 |
-| Closing balance | £2,012.50 | £2,050.00 | -£3,830.00 |
+| Opening balance | £0 | £627.50 | £510 |
+| Receipts | £1,000 | £1,000 | £0 |
+| Payments | £372.50 | £1,117.50 | £1,620 |
+| Net cash flow | £627.50 | -£117.50 | -£1,620 |
+| Closing balance | £627.50 | £510 | -£1,110 |
 
-With staff contributions of £31.92 each (£3,830.40) in January, Option C closes February at £0.40, with no contingency. To keep £600 in hand, contributions rise to £36.92 each.
+With staff contributions of £27.75 each (£1,110) through January payroll, Option C closes February at £0, with no contingency. To keep £200 in hand, contributions rise to £32.75 each.
 
 ## Task 4: Compliance and contributions
 
 All three options are under £150 per head, so all are tax-free. Breaking the limit makes the full cost per head a taxable benefit for every attendee, reported on P11D with Class 1A National Insurance for Crestwood.
 
-Contribution per member of staff, at 120 attending. Option B: £4.00 to reach £6,000, or £9.00 with a £600 contingency. Option C: £31.92 to reach £6,000, or £36.92 with a £600 contingency. Relevant comments: Sam Turner (won't pay on 16 hours), Chloe Bennett (would pay for London), Amira Haddad (payroll needs written consent and a month's notice, which rules out January payroll if the decision is made late).
+Contribution per member of staff, at 40 attending. Option B: £3.75 to reach £2,000, or £8.75 with a £200 contingency. Option C: £27.75 to reach £2,000, or £32.75 with a £200 contingency. Relevant comments: Sam Turner (won't pay on 16 hours), Chloe Bennett (would pay for London), Amira Haddad (payroll needs written consent and a month's notice, which rules out January payroll if the decision is made late).

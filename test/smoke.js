@@ -9,7 +9,7 @@ const PORT = 3900 + Math.floor(Math.random() * 500);
 const BASE = `http://localhost:${PORT}`;
 
 // Phrases that only appear in teacher notes or unreleased curveballs.
-const TEACHER_ONLY = ['What strong teams spot', 'Against £5,400, 10% contingency', 'Option C (no staff contributions)', 'P11D'];
+const TEACHER_ONLY = ['What strong teams spot', 'Against £1,800, 10% contingency', 'Option C (no staff contributions)', 'P11D'];
 const CURVEBALL_TEXT = {
   wedding: 'A 60-room wedding has just been booked',
   coach: "The coach firm can't return after 11.30pm",
