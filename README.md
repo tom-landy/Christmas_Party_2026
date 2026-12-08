@@ -22,6 +22,10 @@ It runs entirely in the teacher's browser:
 - **Curveballs:** "Show on projector" puts one on screen and opens the projector view. Students no longer get curveballs on their own devices; read them out or show them on the projector.
 - **Pack size:** lists the links for each pack (below).
 
+## Task pages
+
+Both task pages have a **Don't forget** list (getting there and home, the wheelchair user, staff under 18, food, staff on shift, drink, the date, the money) that teams tick off, and a **planning sheet** at the bottom with a box for every part of the hand-in and a costs table. The sheet saves in the browser as students type, so a refresh loses nothing. It stays on that computer until someone presses **Clear our answers**, so on shared PCs clear it between classes. Students can print it, save it as a PDF or copy it all into their slides. The items are in `content.json` under each task's `checks` and `worksheet` blocks.
+
 ## Scoring tool
 
 `/scoring/` is for the teacher, linked from the teacher page and not from any student page. Enter one team's choices: when, where, every supplier they picked (with how many vehicles or tickets, and how many people each carries), their policies and any staff contribution. It shows projected attendance, total cost and cost per head, whether transport covers everyone, a score out of 2,000, and every member of staff sorted into listened to, not listened to, not coming because of the choices, and not coming anyway, each with the reason.

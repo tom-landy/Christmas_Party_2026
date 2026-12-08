@@ -181,50 +181,230 @@
     "sections": [
       {
         "blocks": [
-          { "type": "p", "text": "Coastal Ventures Group's events team has been hired by Crestwood Hospitality to plan the staff Christmas party. Everything you need is in the [Client pack](/client), [Previous parties](/previous) and [Supplier pack](/suppliers). Work in a team of up to three." }
+          {
+            "type": "p",
+            "text": "Coastal Ventures Group's events team has been hired by Crestwood Hospitality to plan the staff Christmas party. Everything you need is in the [Client pack](/client), [Previous parties](/previous) and [Supplier pack](/suppliers). Work in a team of up to three. Write your plan in the [planning sheet](#plan) at the bottom of this page."
+          }
         ]
       },
       {
         "heading": "Timings",
         "blocks": [
-          { "type": "list", "items": [
-            "**60 minutes:** read the packs and decide. Choose the party, cost it and work out who will come.",
-            "**25 minutes:** finish your plan-on-a-page and budget, and practise your pitch.",
-            "**Then:** each team pitches to the client for 3 minutes."
-          ] }
+          {
+            "type": "list",
+            "items": [
+              "**60 minutes:** read the packs and decide. Choose the party, cost it and work out who will come.",
+              "**25 minutes:** finish your plan-on-a-page and budget, and practise your pitch.",
+              "**Then:** each team pitches to the client for 3 minutes."
+            ]
+          }
         ]
       },
       {
         "heading": "Roles",
         "blocks": [
-          { "type": "roles", "items": [
-            { "role": "Project Lead", "text": "the plan-on-a-page. Keeps the team to time and opens the pitch." },
-            { "role": "Finance Lead", "text": "the costed budget." },
-            { "role": "People Lead", "text": "projected attendance: who will come, who won't, and why." }
-          ] },
-          { "type": "p", "text": "In a pair, the Project Lead also takes projected attendance." }
+          {
+            "type": "roles",
+            "items": [
+              {
+                "role": "Project Lead",
+                "text": "the plan-on-a-page. Keeps the team to time and opens the pitch."
+              },
+              {
+                "role": "Finance Lead",
+                "text": "the costed budget."
+              },
+              {
+                "role": "People Lead",
+                "text": "projected attendance: who will come, who won't, and why."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "text": "In a pair, the Project Lead also takes projected attendance."
+          }
         ]
       },
       {
         "heading": "What you hand in",
         "blocks": [
-          { "type": "list", "items": [
-            "**A plan-on-a-page:** the party itself. What it is, where, when, how people get there and home, food and drink, and anything for staff who are working.",
-            "**A costed budget:** every cost from the Supplier pack, with supplier IDs, the total and the cost per head. It must fit the £2,000 budget.",
-            "**Projected attendance, with your reasoning:** how many of the 50 staff will actually come, and how you know.",
-            "**A 3-minute pitch** in which every member of the team speaks."
-          ] }
+          {
+            "type": "list",
+            "items": [
+              "**A plan-on-a-page:** the party itself. What it is, where, when, how people get there and home, food and drink, and anything for staff who are working.",
+              "**A costed budget:** every cost from the Supplier pack, with supplier IDs, the total and the cost per head. It must fit the £2,000 budget.",
+              "**Projected attendance, with your reasoning:** how many of the 50 staff will actually come, and how you know.",
+              "**A 3-minute pitch** in which every member of the team speaks."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Don't forget",
+        "blocks": [
+          {
+            "type": "checks",
+            "sheet": "main",
+            "intro": "Teams often miss these. Your plan must answer every one. Tick each one off when your plan covers it.",
+            "items": [
+              {
+                "id": "travel",
+                "text": "**Getting there and getting home.** How does every person get to the party, and how do they get home at the end of the night? Not everyone drives."
+              },
+              {
+                "id": "wheelchair",
+                "text": "**The wheelchair user.** Can they get into the venue, around it, and onto the transport, both ways?"
+              },
+              {
+                "id": "under18",
+                "text": "**Staff under 18.** Can they get into your venue? What will they drink?"
+              },
+              {
+                "id": "food",
+                "text": "**Food.** Is there something for every diet and allergy in the staff survey?"
+              },
+              {
+                "id": "shift",
+                "text": "**Staff working that night.** Who is on shift, and what do they get?"
+              },
+              {
+                "id": "drink",
+                "text": "**Drink.** What is there for staff who don't drink? Who is in charge on the night?"
+              },
+              {
+                "id": "date",
+                "text": "**The date.** Which day and month, and who can't come then?"
+              },
+              {
+                "id": "money",
+                "text": "**The money.** Is every cost in your budget, including transport both ways? Is it under £2,000 and under £150 a head?"
+              }
+            ]
+          }
         ]
       },
       {
         "heading": "How you are judged",
         "blocks": [
-          { "type": "list", "items": [
-            "Whether the party answers what staff said in the Client pack.",
-            "Whether the budget adds up and stays within £2,000.",
-            "How realistic your attendance figure is.",
-            "The pitch, and your answers to the client's questions."
-          ] }
+          {
+            "type": "list",
+            "items": [
+              "Whether the party answers what staff said in the Client pack.",
+              "Whether the budget adds up and stays within £2,000.",
+              "How realistic your attendance figure is.",
+              "The pitch, and your answers to the client's questions."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Your planning sheet",
+        "id": "plan",
+        "blocks": [
+          {
+            "type": "worksheet",
+            "sheet": "main",
+            "intro": "Write your plan here as you go. It saves on this computer as you type. Before the lesson ends, print it or copy it into your slides.",
+            "parts": [
+              {
+                "heading": "Your team",
+                "fields": [
+                  {
+                    "id": "team",
+                    "kind": "line",
+                    "label": "Team members"
+                  }
+                ]
+              },
+              {
+                "heading": "1. Plan-on-a-page",
+                "fields": [
+                  {
+                    "id": "party",
+                    "label": "The party: what is it, and where?"
+                  },
+                  {
+                    "id": "when",
+                    "kind": "line",
+                    "label": "When: date, day, start and finish time"
+                  },
+                  {
+                    "id": "travel",
+                    "label": "Getting there and getting home",
+                    "hint": "How does every person travel, both ways? Who doesn't drive?"
+                  },
+                  {
+                    "id": "access",
+                    "label": "The wheelchair user and staff under 18",
+                    "hint": "Can everyone get in and get around? What changes for them?"
+                  },
+                  {
+                    "id": "food",
+                    "label": "Food and drink",
+                    "hint": "Every diet and allergy, and staff who don't drink."
+                  },
+                  {
+                    "id": "shift",
+                    "label": "Staff working that night",
+                    "hint": "Who is on shift, and what do they get?"
+                  }
+                ]
+              },
+              {
+                "heading": "2. Costed budget",
+                "fields": [
+                  {
+                    "id": "costs",
+                    "kind": "costs",
+                    "label": "Every cost, with its supplier ID",
+                    "hint": "Include transport both ways. For a per-person cost, multiply the price by the number coming."
+                  },
+                  {
+                    "id": "total",
+                    "kind": "line",
+                    "label": "Total cost"
+                  },
+                  {
+                    "id": "perhead",
+                    "kind": "line",
+                    "label": "Cost per head"
+                  },
+                  {
+                    "id": "left",
+                    "kind": "line",
+                    "label": "Left from £2,000"
+                  }
+                ]
+              },
+              {
+                "heading": "3. Projected attendance",
+                "fields": [
+                  {
+                    "id": "coming",
+                    "kind": "line",
+                    "label": "How many of the 50 staff will come?"
+                  },
+                  {
+                    "id": "why",
+                    "label": "Your reasoning: who won't come, and why?",
+                    "rows": 5
+                  }
+                ]
+              },
+              {
+                "heading": "4. Your pitch",
+                "fields": [
+                  {
+                    "id": "pitch",
+                    "label": "Who says what",
+                    "hint": "3 minutes. Every member of the team speaks.",
+                    "rows": 4
+                  }
+                ]
+              }
+            ]
+          }
         ]
       }
     ]
@@ -235,35 +415,258 @@
     "sections": [
       {
         "blocks": [
-          { "type": "p", "text": "You are Crestwood's finance team. David Okoye, Finance Manager, wants a costed recommendation for the staff Christmas party, with the numbers to back it up. The brief and staff views are in the [Client pack](/client), past events in [Previous parties](/previous), and suppliers and prices in the [Supplier pack](/suppliers). Work in a team of up to three." }
+          {
+            "type": "p",
+            "text": "You are Crestwood's finance team. David Okoye, Finance Manager, wants a costed recommendation for the staff Christmas party, with the numbers to back it up. The brief and staff views are in the [Client pack](/client), past events in [Previous parties](/previous), and suppliers and prices in the [Supplier pack](/suppliers). Work in a team of up to three. Write your plan in the [planning sheet](#plan) at the bottom of this page."
+          }
         ]
       },
       {
         "heading": "Timings",
         "blocks": [
-          { "type": "list", "items": [
-            "**60 minutes:** read the packs, then cost three party ideas: one local, one in Brighton and one in London.",
-            "**25 minutes:** check your figures, choose your recommendation and practise your pitch.",
-            "**Then:** each team presents to the Finance Manager for 3 minutes."
-          ] }
+          {
+            "type": "list",
+            "items": [
+              "**60 minutes:** read the packs, then cost three party ideas: one local, one in Brighton and one in London.",
+              "**25 minutes:** check your figures, choose your recommendation and practise your pitch.",
+              "**Then:** each team presents to the Finance Manager for 3 minutes."
+            ]
+          }
         ]
       },
       {
         "heading": "Roles",
         "blocks": [
-          { "type": "p", "text": "Each person costs one party idea: one local, one in Brighton, one in London. The **Finance Director** also keeps the team to time, makes the final recommendation and opens the pitch. In a pair, split the third idea between you." }
+          {
+            "type": "p",
+            "text": "Each person costs one party idea: one local, one in Brighton, one in London. The **Finance Director** also keeps the team to time, makes the final recommendation and opens the pitch. In a pair, split the third idea between you."
+          }
         ]
       },
       {
         "heading": "Tasks",
         "blocks": [
-          { "type": "task", "label": "Task 1: Cost three party ideas.", "text": "Plan three party ideas from the Supplier pack: one local, one in Brighton and one in London. For each one:", "items": [
-            "List every cost, with its supplier ID.",
-            "Say whether each cost is **fixed** (the same however many come) or **variable** (per person).",
-            "Work out the total cost and the cost per head for the number of staff you expect.",
-            "Say whether it fits the £2,000 budget, and whether it is under the HMRC £150 per head limit."
-          ] },
-          { "type": "task", "label": "Pitch.", "text": "3 minutes to the Finance Manager. Recommend one of your three ideas and back it up with your figures. Every member of the team speaks." }
+          {
+            "type": "task",
+            "label": "Task 1: Cost three party ideas.",
+            "text": "Plan three party ideas from the Supplier pack: one local, one in Brighton and one in London. For each one:",
+            "items": [
+              "List every cost, with its supplier ID.",
+              "Say whether each cost is **fixed** (the same however many come) or **variable** (per person).",
+              "Work out the total cost and the cost per head for the number of staff you expect.",
+              "Say whether it fits the £2,000 budget, and whether it is under the HMRC £150 per head limit."
+            ]
+          },
+          {
+            "type": "task",
+            "label": "Pitch.",
+            "text": "3 minutes to the Finance Manager. Recommend one of your three ideas and back it up with your figures. Every member of the team speaks."
+          }
+        ]
+      },
+      {
+        "heading": "Don't forget",
+        "blocks": [
+          {
+            "type": "checks",
+            "sheet": "unit3",
+            "intro": "Teams often miss these costs. Check all three ideas against every one, and tick it off when they do.",
+            "items": [
+              {
+                "id": "travel",
+                "text": "**Getting there and getting home** is costed for every idea, both ways. Not everyone drives."
+              },
+              {
+                "id": "wheelchair",
+                "text": "**The wheelchair user** can get into each venue and onto the transport. If not, cost the accessible option."
+              },
+              {
+                "id": "under18",
+                "text": "**Staff under 18** can get into each venue. If there is an over-18 rule, say what you would do and what it costs."
+              },
+              {
+                "id": "food",
+                "text": "**Food** for every diet and allergy in the staff survey is in the costs."
+              },
+              {
+                "id": "shift",
+                "text": "**Staff working that night** are covered or given something, and it is costed."
+              },
+              {
+                "id": "perperson",
+                "text": "**Per-person costs** are multiplied by the number you expect to come, not by 50."
+              },
+              {
+                "id": "money",
+                "text": "**Every idea** is checked against the £2,000 budget and the £150 a head limit."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Your planning sheet",
+        "id": "plan",
+        "blocks": [
+          {
+            "type": "worksheet",
+            "sheet": "unit3",
+            "intro": "Write your plan here as you go. It saves on this computer as you type. Before the lesson ends, print it or copy it into your slides.",
+            "parts": [
+              {
+                "heading": "Your team",
+                "fields": [
+                  {
+                    "id": "team",
+                    "kind": "line",
+                    "label": "Team members"
+                  }
+                ]
+              },
+              {
+                "heading": "Idea 1: local",
+                "fields": [
+                  {
+                    "id": "local-what",
+                    "label": "The party: what, where and when"
+                  },
+                  {
+                    "id": "local-travel",
+                    "label": "Getting there and getting home",
+                    "hint": "How does everyone travel both ways, the wheelchair user included?"
+                  },
+                  {
+                    "id": "local-costs",
+                    "kind": "costs",
+                    "label": "Every cost, with its supplier ID",
+                    "hint": "Is each cost fixed or per person? For a per-person cost, multiply the price by the number coming."
+                  },
+                  {
+                    "id": "local-coming",
+                    "kind": "line",
+                    "label": "Number you expect to come"
+                  },
+                  {
+                    "id": "local-total",
+                    "kind": "line",
+                    "label": "Total cost"
+                  },
+                  {
+                    "id": "local-perhead",
+                    "kind": "line",
+                    "label": "Cost per head"
+                  },
+                  {
+                    "id": "local-fits",
+                    "kind": "line",
+                    "label": "Under £2,000? Under £150 a head?"
+                  }
+                ]
+              },
+              {
+                "heading": "Idea 2: Brighton",
+                "fields": [
+                  {
+                    "id": "brighton-what",
+                    "label": "The party: what, where and when"
+                  },
+                  {
+                    "id": "brighton-travel",
+                    "label": "Getting there and getting home",
+                    "hint": "How does everyone travel both ways, the wheelchair user included?"
+                  },
+                  {
+                    "id": "brighton-costs",
+                    "kind": "costs",
+                    "label": "Every cost, with its supplier ID",
+                    "hint": "Is each cost fixed or per person? For a per-person cost, multiply the price by the number coming."
+                  },
+                  {
+                    "id": "brighton-coming",
+                    "kind": "line",
+                    "label": "Number you expect to come"
+                  },
+                  {
+                    "id": "brighton-total",
+                    "kind": "line",
+                    "label": "Total cost"
+                  },
+                  {
+                    "id": "brighton-perhead",
+                    "kind": "line",
+                    "label": "Cost per head"
+                  },
+                  {
+                    "id": "brighton-fits",
+                    "kind": "line",
+                    "label": "Under £2,000? Under £150 a head?"
+                  }
+                ]
+              },
+              {
+                "heading": "Idea 3: London",
+                "fields": [
+                  {
+                    "id": "london-what",
+                    "label": "The party: what, where and when"
+                  },
+                  {
+                    "id": "london-travel",
+                    "label": "Getting there and getting home",
+                    "hint": "How does everyone travel both ways, the wheelchair user included?"
+                  },
+                  {
+                    "id": "london-costs",
+                    "kind": "costs",
+                    "label": "Every cost, with its supplier ID",
+                    "hint": "Is each cost fixed or per person? For a per-person cost, multiply the price by the number coming."
+                  },
+                  {
+                    "id": "london-coming",
+                    "kind": "line",
+                    "label": "Number you expect to come"
+                  },
+                  {
+                    "id": "london-total",
+                    "kind": "line",
+                    "label": "Total cost"
+                  },
+                  {
+                    "id": "london-perhead",
+                    "kind": "line",
+                    "label": "Cost per head"
+                  },
+                  {
+                    "id": "london-fits",
+                    "kind": "line",
+                    "label": "Under £2,000? Under £150 a head?"
+                  }
+                ]
+              },
+              {
+                "heading": "Your recommendation",
+                "fields": [
+                  {
+                    "id": "rec",
+                    "label": "Which idea do you recommend, and why?",
+                    "hint": "Back it up with your figures.",
+                    "rows": 5
+                  }
+                ]
+              },
+              {
+                "heading": "Your pitch",
+                "fields": [
+                  {
+                    "id": "pitch",
+                    "label": "Who says what",
+                    "hint": "3 minutes. Every member of the team speaks.",
+                    "rows": 4
+                  }
+                ]
+              }
+            ]
+          }
         ]
       }
     ]

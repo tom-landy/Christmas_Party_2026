@@ -128,6 +128,10 @@ function renderBlocks(blocks, ctx) {
           return renderTable(b);
         case 'comments':
           return renderComments(ctx.client);
+        case 'checks':
+          return renderChecks(b);
+        case 'worksheet':
+          return renderWorksheet(b);
         default:
           return '';
       }
@@ -135,10 +139,59 @@ function renderBlocks(blocks, ctx) {
     .join('\n');
 }
 
+// "Don't forget" list: each item is a tick box the team ticks once their plan covers it.
+function renderChecks(b) {
+  return `<div class="checks" data-sheet="${esc(b.sheet)}">
+<p class="checks-intro">${inline(b.intro)}</p>
+<ul class="checks-list">${b.items
+    .map((i) => `<li><label><input type="checkbox" data-check="${esc(i.id)}"> <span>${inline(i.text)}</span></label></li>`)
+    .join('')}</ul>
+</div>`;
+}
+
+// Planning sheet: text boxes and a costs table the team fills in. public/js/worksheet.js saves
+// everything in the browser as they type, and prints or copies it.
+function renderWorksheet(b) {
+  const field = (f) => {
+    const id = `ws-${f.id}`;
+    const hintId = `${id}-hint`;
+    const hint = f.hint ? `<span class="ws-hint" id="${hintId}">${inline(f.hint)}</span>` : '';
+    const described = f.hint ? ` aria-describedby="${hintId}"` : '';
+    if (f.kind === 'costs') {
+      return `<div class="ws-field"><p class="ws-label" id="${id}-label">${inline(f.label)}</p>${hint}
+<div class="table-wrap"><table class="ws-costs" data-costs="${esc(f.id)}" aria-labelledby="${id}-label"><thead><tr><th>Supplier ID</th><th>What it is</th><th>Fixed or per person?</th><th>Cost £ (show your working)</th></tr></thead><tbody></tbody></table></div>
+<button type="button" class="button secondary small" data-add-row="${esc(f.id)}">Add a row</button></div>`;
+    }
+    if (f.kind === 'line') {
+      return `<div class="ws-field ws-short"><label for="${id}">${inline(f.label)}</label>${hint}<input id="${id}" type="text" data-save="${esc(f.id)}" autocomplete="off"${described}></div>`;
+    }
+    return `<div class="ws-field"><label for="${id}">${inline(f.label)}</label>${hint}<textarea id="${id}" rows="${f.rows || 3}" data-save="${esc(f.id)}"${described}></textarea></div>`;
+  };
+  // Short one-line fields that sit next to each other share a row.
+  const fields = (list) => {
+    const out = [];
+    let row = [];
+    const flush = () => { if (row.length) out.push(`<div class="ws-row">${row.join('')}</div>`); row = []; };
+    list.forEach((f) => { if (f.kind === 'line') row.push(field(f)); else { flush(); out.push(field(f)); } });
+    flush();
+    return out.join('\n');
+  };
+  return `<div class="worksheet" data-sheet="${esc(b.sheet)}">
+<p class="ws-intro">${inline(b.intro)}</p>
+${b.parts.map((part) => `<fieldset class="ws-part"><legend>${esc(part.heading)}</legend>\n${fields(part.fields)}\n</fieldset>`).join('\n')}
+<div class="button-row ws-actions">
+  <button type="button" class="button" data-ws="print">Print or save as PDF</button>
+  <button type="button" class="button secondary" data-ws="copy">Copy everything</button>
+  <button type="button" class="button secondary" data-ws="clear">Clear our answers</button>
+</div>
+<p class="status" id="ws-status" aria-live="polite"></p>
+</div>`;
+}
+
 function renderSections(sections, ctx) {
   return sections
     .map(
-      (s) => `<section>
+      (s) => `<section${s.id ? ` id="${esc(s.id)}"` : ''}${s.heading === "Don't forget" ? ' class="dont-forget"' : ''}>
 ${s.heading ? `<h2>${esc(s.heading)}</h2>` : ''}
 ${renderBlocks(s.blocks, ctx)}
 </section>`
@@ -336,7 +389,7 @@ ${sections}
 }
 
 function taskPage(c, key, active, pack) {
-  return layout(c, { pack, title: c[key].title, active, body: `<h1>${esc(c[key].title)}</h1>\n${renderSections(c[key].sections, {})}` });
+  return layout(c, { pack, title: c[key].title, active, scripts: ['/js/worksheet.js'], body: `<h1>${esc(c[key].title)}</h1>\n${renderSections(c[key].sections, {})}` });
 }
 
 function teacherPage(c) {

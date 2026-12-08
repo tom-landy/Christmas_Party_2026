@@ -564,6 +564,49 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 .pick-head { --cat: var(--navy); position: sticky; top: 0; z-index: 1; background: var(--cat); color: #fff; font-weight: 800; font-size: 0.85rem; padding: 0.35rem 0.6rem; }
 .pick-item.is-added { background: #EEF6F1; }
 
+/* ---------- task pages: "Don't forget" and the planning sheet ---------- */
+
+.dont-forget > h2 { color: var(--coral); }
+.checks { background: var(--gold-soft); border: 3px solid var(--gold); border-left-width: 10px; border-radius: var(--radius); padding: 0.9rem 1.1rem 0.6rem; margin: 0.75rem 0 1.5rem; }
+.checks-intro { font-weight: 700; margin: 0 0 0.5rem; }
+.checks-list { list-style: none; padding: 0; margin: 0; max-width: none; }
+.checks-list li { margin: 0; border-top: 1px solid rgba(15,42,61,0.12); }
+.checks-list li:first-child { border-top: 0; }
+.checks-list label { display: flex; gap: 0.7rem; align-items: flex-start; padding: 0.55rem 0.2rem; cursor: pointer; }
+.checks-list input { width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; flex: none; accent-color: var(--green); }
+.checks-list input:checked + span { color: var(--muted); }
+.checks-list input:checked + span strong { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.worksheet { margin: 0.75rem 0 1rem; }
+.ws-intro { font-weight: 600; }
+.ws-part { border: 2px solid var(--line); border-radius: var(--radius); background: #fff; padding: 0.6rem 1.1rem 1rem; margin: 0 0 1rem; min-width: 0; }
+.ws-part legend { font-weight: 800; font-size: 1.15rem; color: var(--navy); padding: 0 0.4rem; }
+.ws-field { margin: 0.7rem 0 0; min-width: 0; }
+.ws-field > label, .ws-label { display: block; font-weight: 700; margin: 0; }
+.ws-hint { display: block; color: var(--muted); font-size: 0.9rem; margin-top: 0.1rem; }
+.ws-field textarea, .ws-field input, .ws-costs select { font: inherit; width: 100%; padding: 0.45rem 0.6rem; border: 2px solid #C9D3D9; border-radius: var(--radius); background: #FFFDF8; margin-top: 0.3rem; min-height: 40px; }
+.ws-field textarea { resize: vertical; line-height: 1.45; overflow: hidden; }
+.ws-field textarea:focus, .ws-field input:focus, .ws-costs select:focus { border-color: var(--teal); outline: 3px solid rgba(11,110,120,0.25); outline-offset: 0; }
+.ws-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0 1rem; }
+.ws-costs { min-width: 34rem; }
+.ws-costs th { white-space: normal; font-size: 0.9rem; }
+.ws-costs td { padding: 0.25rem 0.35rem; white-space: normal; }
+.ws-costs td input, .ws-costs td select { margin: 0; min-height: 36px; padding: 0.3rem 0.45rem; }
+.ws-costs th:nth-child(1), .ws-costs td:nth-child(1) { width: 7rem; }
+.ws-costs th:nth-child(3), .ws-costs td:nth-child(3) { width: 9.5rem; }
+.ws-costs th:nth-child(4), .ws-costs td:nth-child(4) { width: 11rem; }
+.ws-field .table-wrap { margin: 0.4rem 0 0.5rem; }
+.ws-actions { margin-top: 0.5rem; }
+
+@media print {
+  .site-header, .site-footer, .snow, .snow-toggle { display: none !important; }
+  .ws-part { break-inside: avoid; border-color: #000; }
+  .ws-field textarea, .ws-field input, .ws-costs select { border: 1px solid #000; background: none; }
+  .ws-costs { min-width: 0; }
+  .checks { background: none; border-color: #000; }
+  #ws-status { display: none; }
+}
+
 /* ---------- dashboard ---------- */
 
 body.dashboard main { max-width: 90rem; }

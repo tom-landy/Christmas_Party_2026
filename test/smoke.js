@@ -89,6 +89,11 @@ try {
   const scoringHtml = read('scoring/index.html');
   assert(scoringHtml.includes('name="robots" content="noindex'), 'scoring page is not indexed');
   for (const f of STUDENT_FILES) assert(!read(f).includes('/scoring'), `${f} links to the scoring tool`);
+  for (const f of ['main/index.html', 'unit3/index.html', 'full/main/index.html', 'full/unit3/index.html']) {
+    const h = read(f);
+    assert(h.includes('/js/worksheet.js') && h.includes('id="plan"') && h.includes('data-check="under18"') && h.includes('data-check="wheelchair"') && h.includes('data-check="travel"'), `${f} has the Don't forget list and planning sheet`);
+  }
+  assert((read('unit3/index.html').match(/data-costs=/g) || []).length === 3, 'Unit 3 sheet has a costs table for each idea');
   const dashHtml = read('dashboard/index.html');
   assert(dashHtml.includes('name="robots" content="noindex'), 'dashboard is not indexed');
   assert(dashHtml.includes('/js/dashboard.js') && dashHtml.includes('id="board"'), 'dashboard page has its board and script');
