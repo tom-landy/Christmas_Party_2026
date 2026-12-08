@@ -259,6 +259,10 @@ function suppliersPage(c, pack) {
   const groupOf = (t) => known.find((k) => String(t || '').startsWith(k)) || String(t || '');
   const priceTypes = [...known, ...new Set(suppliers.map((s) => groupOf(s.price_type)).filter((t) => t && !known.includes(t)))];
 
+  // Venues and activities belong to Local or London by their category name. Everything else
+  // (transport, food, drinks, entertainment, staff) is needed either way, so shows under both.
+  const whereOf = (cat) => (/^local\b/i.test(cat) ? 'local' : /^london\b/i.test(cat) ? 'london' : 'any');
+
   const card = (s) => {
       const name = s.url
         ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.supplier)}</a>`
@@ -267,7 +271,7 @@ function suppliersPage(c, pack) {
       const group = groupOf(s.price_type);
       const dash = '<span class="none">None listed</span>';
       // Every card has the same six sections in the same order so rows line up across the grid.
-      return `<article class="card supplier ${catClass(s.category)}" data-category="${esc(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
+      return `<article class="card supplier ${catClass(s.category)}" data-category="${esc(s.category)}" data-where="${whereOf(s.category)}" data-price-type="${esc(group)}" data-search="${esc(search)}">
   <div class="supplier-top"><span class="supplier-id">${esc(s.id)}</span></div>
   <h3 class="supplier-name">${name}</h3>
   <p class="supplier-field"><span class="field">Location</span>${s.location ? esc(s.location) : dash}</p>
@@ -302,7 +306,8 @@ ${items.map(card).join('\n')}
       body: `${catStyle}
 <h1>${esc(c.suppliers.title)}</h1>
 <p class="note">${esc(c.suppliers.note)}</p>
-<div class="filters" data-filter-root="suppliers">
+<div data-filter-root="suppliers">
+<div class="filters">
   ${chipRow('Category', 'category', categories, (v) => catClass(v))}
   ${chipRow('Price type', 'price-type', priceTypes)}
   <div class="filter-row filter-search">
@@ -310,6 +315,16 @@ ${items.map(card).join('\n')}
     <input id="supplier-search" type="search" placeholder="Supplier, location or what's included" autocomplete="off">
   </div>
   <p class="count" aria-live="polite"><span data-count>${suppliers.length}</span> of ${suppliers.length} suppliers shown</p>
+</div>
+<div class="where-bar" role="group" aria-labelledby="where-label">
+  <span class="where-label" id="where-label">Location</span>
+  <div class="where-options">
+    ${chip('where', '', 'All', true, 'where-all')}
+    ${chip('where', 'local', 'Local (Bexhill area)', false, 'where-local')}
+    ${chip('where', 'london', 'London', false, 'where-london')}
+  </div>
+  <p class="where-hint">Transport, food, drinks, entertainment and staff show under both.</p>
+</div>
 </div>
 <div data-list="suppliers">
 ${sections}

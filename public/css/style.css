@@ -311,6 +311,30 @@ input[type="search"] {
 .chip[class*="cat-"]::before { content: ""; display: inline-block; width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--cat); margin-right: 0.45rem; vertical-align: 0.05em; }
 .chip[class*="cat-"]:hover { background: var(--cat-soft); }
 .chip[class*="cat-"][aria-pressed="true"] { background: var(--cat); border-color: var(--cat); color: #fff; }
+
+/* Location switch between the filters and the supplier sections */
+.where-bar {
+  display: grid; grid-template-columns: var(--label-w, 7rem) 1fr; align-items: center; gap: 0.5rem 1rem;
+  background: var(--navy); color: #fff; border-radius: var(--radius); padding: 1rem; margin: 1rem 0 1.5rem;
+}
+.where-label { font-weight: 800; font-size: 1.15rem; }
+.where-options { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 0.6rem; }
+.where-bar .chip {
+  min-height: 52px; font-size: 1.1rem; font-weight: 800; width: 100%;
+  background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.55);
+}
+.where-bar .chip:hover { background: rgba(255,255,255,0.1); }
+.where-bar .chip[aria-pressed="true"] { color: #fff; }
+.where-bar .where-all[aria-pressed="true"] { background: var(--coral); border-color: var(--coral); }
+.where-bar .where-local[aria-pressed="true"] { background: #0B6E78; border-color: #fff; }
+.where-bar .where-london[aria-pressed="true"] { background: #1F4E8C; border-color: #fff; }
+.where-hint { grid-column: 2; margin: 0; font-size: 0.9rem; color: #D5DEE4; }
+@media (max-width: 40rem) {
+  .where-bar { grid-template-columns: 1fr; }
+  .where-options { grid-template-columns: 1fr 1fr 1fr; }
+  .where-bar .chip { font-size: 0.95rem; padding: 0.4rem; }
+  .where-hint { grid-column: 1; }
+}
 .chip[class*="cat-"][aria-pressed="true"]::before { background: #fff; }
 .card[class*="cat-"] { border-top-color: var(--cat); }
 .card[class*="cat-"] .supplier-id { background: var(--cat); }
@@ -394,7 +418,7 @@ input[type="search"] {
 /* ---------- print ---------- */
 
 @media print {
-  .site-header nav, .present, .filters, .chip, button, .button,
+  .site-header nav, .present, .filters, .where-bar, .chip, button, .button,
   .big-buttons, .panel, .hero::after, .hero-mark, .brand-mark { display: none !important; }
   .site-header, .hero { background: none; color: #000; padding: 0; border: 0; }
   .brand, .brand-sub, .hero h1, .hero .lead, .hero-kicker { color: #000; }

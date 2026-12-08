@@ -1,5 +1,5 @@
 // Chip filters and text search for comment and supplier cards (suppliers are grouped in category sections).
-// Each chip group is single-select. Cards carry data-<group> attributes.
+// Each chip group is single-select. Cards carry data-<group> attributes; a card marked "any" matches every choice.
 (function () {
   var root = document.querySelector('[data-filter-root]');
   if (!root) return;
@@ -20,7 +20,8 @@
     var shown = 0;
     cards.forEach(function (card) {
       var ok = Object.keys(active).every(function (g) {
-        return !active[g] || card.dataset[toCamel(g)] === active[g];
+        var v = card.dataset[toCamel(g)];
+        return !active[g] || v === active[g] || v === 'any';
       });
       if (ok && q) ok = (card.dataset.search || '').indexOf(q) !== -1;
       card.hidden = !ok;
