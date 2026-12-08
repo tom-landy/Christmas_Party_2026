@@ -180,32 +180,38 @@
     "sections": [
       {
         "blocks": [
-          { "type": "p", "text": "Coastal Ventures Group's events team has been hired by Crestwood Hospitality to plan the staff Christmas party. Everything you need is in the [Client pack](/client), [Previous parties](/previous) and [Supplier pack](/suppliers). You pitch your plan to the client in one hour." }
+          { "type": "p", "text": "Coastal Ventures Group's events team has been hired by Crestwood Hospitality to plan the staff Christmas party. Everything you need is in the [Client pack](/client), [Previous parties](/previous) and [Supplier pack](/suppliers). Work in a team of up to three." }
+        ]
+      },
+      {
+        "heading": "Timings",
+        "blocks": [
+          { "type": "list", "items": [
+            "**60 minutes:** read the packs and decide. Choose the party, cost it and work out who will come.",
+            "**25 minutes:** finish your plan-on-a-page and budget, and practise your pitch.",
+            "**Then:** each team pitches to the client for 3 minutes."
+          ] }
         ]
       },
       {
         "heading": "Roles",
         "blocks": [
           { "type": "roles", "items": [
-            { "role": "Project Manager", "text": "objective, scope and Gantt chart. Chairs the team, keeps time and opens the pitch." },
-            { "role": "Finance Lead", "text": "the budget." },
-            { "role": "Stakeholder and Comms Lead", "text": "stakeholder analysis and communications." },
-            { "role": "Operations Lead", "text": "venue, date, timings, transport and food." },
-            { "role": "Risk and Compliance Lead", "text": "the risk log, legal and policy issues, and an issue log for anything that changes during the hour." }
+            { "role": "Project Lead", "text": "the plan-on-a-page. Keeps the team to time and opens the pitch." },
+            { "role": "Finance Lead", "text": "the costed budget." },
+            { "role": "People Lead", "text": "projected attendance: who will come, who won't, and why." }
           ] },
-          { "type": "p", "text": "In a team of four, the Operations Lead also takes risk and compliance." }
+          { "type": "p", "text": "In a pair, the Project Lead also takes projected attendance." }
         ]
       },
       {
         "heading": "What you hand in",
         "blocks": [
           { "type": "list", "items": [
-            "A plan-on-a-page: one slide in your team's Teams folder.",
-            "A costed budget.",
-            "A Mendelow grid.",
-            "Projected attendance, with your reasoning.",
-            "A risk log with RAG ratings, and an issue log.",
-            "A 3-minute pitch in which every role speaks."
+            "**A plan-on-a-page:** the party itself. What it is, where, when, how people get there and home, food and drink, and anything for staff who are working.",
+            "**A costed budget:** every cost from the Supplier pack, with supplier IDs, the total and the cost per head. It must fit the £2,000 budget.",
+            "**Projected attendance, with your reasoning:** how many of the 50 staff will actually come, and how you know.",
+            "**A 3-minute pitch** in which every member of the team speaks."
           ] }
         ]
       },
@@ -213,9 +219,9 @@
         "heading": "How you are judged",
         "blocks": [
           { "type": "list", "items": [
-            "How many staff your plan would actually get to the party, and how you know.",
-            "Whether the budget is accurate and would survive things going wrong.",
-            "Your risk log and how you dealt with changes during the hour.",
+            "Whether the party answers what staff said in the Client pack.",
+            "Whether the budget adds up and stays within £2,000.",
+            "How realistic your attendance figure is.",
             "The pitch, and your answers to the client's questions."
           ] }
         ]

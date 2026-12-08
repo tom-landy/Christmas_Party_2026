@@ -18,7 +18,7 @@ The teacher page is at `/teacher/`. It has no password and isn't linked from any
 It runs entirely in the teacher's browser:
 
 - **Projector view:** full screen with the timer large, plus any updates (curveballs) you have shown. Esc or Close comes back.
-- **Timer:** 60 minutes, start, pause, reset. It carries on if the page is refreshed or reopened on the same computer.
+- **Timer:** set to 60, 25 or 3 minutes, then start, pause, reset. It carries on if the page is refreshed or reopened on the same computer.
 - **Curveballs:** "Show on projector" puts one on screen and opens the projector view. Students no longer get curveballs on their own devices; read them out or show them on the projector.
 - **Pack size:** lists the links for each pack (below).
 

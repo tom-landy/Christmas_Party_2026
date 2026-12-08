@@ -352,6 +352,8 @@ input[type="search"] {
 .button:disabled { opacity: 0.5; cursor: default; }
 .button[data-release] { background: var(--coral); border-color: var(--coral); }
 .button-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.timer-presets { align-items: center; margin-top: 0.75rem; }
+.timer-presets .filter-label { margin-right: 0.25rem; }
 .big-timer { font-size: 3.5rem; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0.25rem 0 0.75rem; color: var(--navy); }
 .big-timer.running { color: var(--teal); }
 .check { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; font-weight: 600; min-height: 44px; }

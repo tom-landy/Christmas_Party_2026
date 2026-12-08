@@ -1,4 +1,4 @@
-// Teacher page: 60-minute timer, curveballs shown on the projector, and a full-screen projector view.
+// Teacher page: timer (60, 25 or 3 minutes), curveballs shown on the projector, and a full-screen projector view.
 // Everything runs in this browser. The timer and shown updates are saved in localStorage,
 // so a refresh or reopening the page on the same computer carries on where it was.
 (function () {
@@ -17,7 +17,7 @@
       var s = JSON.parse(localStorage.getItem(KEY));
       if (s && typeof s.remaining === 'number') return s;
     } catch (e) {}
-    return { remaining: DEFAULT_MS, running: false, startedAt: 0, shown: [] };
+    return { remaining: DEFAULT_MS, length: DEFAULT_MS, running: false, startedAt: 0, shown: [] };
   }
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
@@ -94,7 +94,11 @@
       state.remaining = left();
       state.running = false;
     } else if (b.dataset.timer === 'reset') {
-      state.remaining = DEFAULT_MS;
+      state.remaining = state.length || DEFAULT_MS;
+      state.running = false;
+    } else if (b.dataset.length) {
+      state.length = Number(b.dataset.length) * 60 * 1000;
+      state.remaining = state.length;
       state.running = false;
     } else if (b.dataset.show) {
       var i = state.shown.indexOf(b.dataset.show);
