@@ -207,6 +207,7 @@ function homePage(c, pack) {
     title: c.site.title,
     active: '/',
     bodyClass: 'home',
+    scripts: ['/js/snow.js'],
     hero: `<section class="hero">
   <div class="hero-inner">
     <img class="hero-mark" src="/img/crestwood-mark.svg" alt="" width="120" height="120">

@@ -117,6 +117,18 @@ main { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
 .present-close:hover, .present-close:focus-visible { border-color: var(--gold); color: var(--gold); }
 body.presenting { overflow: hidden; }
 
+/* ---------- falling snow (home page only, added by snow.js) ---------- */
+
+.snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.snow span {
+  position: absolute; top: -12px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 3px rgba(15,42,61,0.35);
+  animation-name: snow-fall, snow-sway; animation-timing-function: linear, ease-in-out;
+  animation-iteration-count: infinite, infinite; animation-direction: normal, alternate;
+}
+@keyframes snow-fall { to { top: 105vh; } }
+@keyframes snow-sway { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+
 /* ---------- landing ---------- */
 
 .hero {
@@ -419,7 +431,7 @@ input[type="search"] {
 /* ---------- print ---------- */
 
 @media print {
-  .site-header nav, .present, .filters, .where-bar, .chip, button, .button,
+  .site-header nav, .present, .snow, .filters, .where-bar, .chip, button, .button,
   .big-buttons, .panel, .hero::after, .hero-mark, .brand-mark { display: none !important; }
   .site-header, .hero { background: none; color: #000; padding: 0; border: 0; }
   .brand, .brand-sub, .hero h1, .hero .lead, .hero-kicker { color: #000; }
