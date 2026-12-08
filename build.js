@@ -365,7 +365,8 @@ function teacherPage(c) {
 <section class="panel">
 <h2>Score a team's plan</h2>
 <p>Enter a team's choices and see their projected attendance, cost, which staff were listened to, and a score out of 2,000.</p>
-<div class="button-row"><a class="button" href="/scoring/">Open the scoring tool</a></div>
+<div class="button-row"><a class="button" href="/scoring/" target="_blank" rel="noopener">Open the scoring tool</a> <a class="button secondary" href="/dashboard/" target="_blank" rel="noopener">Open the dashboard</a></div>
+<p class="note">Put the dashboard on the projector in one window and score teams in another. The dashboard updates as soon as a team is saved or changed.</p>
 </section>
 
 <section class="panel">
@@ -430,11 +431,11 @@ ${readMarkdown('teacher.md')}
 
 function scoringPage(c) {
   const suppliers = readSuppliers();
-  const catOrder = (c.suppliers.categories || []).map((d) => d.name);
   const data = {
     suppliers: suppliers.map((s) => ({ id: s.id, category: s.category, supplier: s.supplier, location: s.location, included: s.included, notes: s.notes, price: String(s.price) })),
     comments: c.client.comments.map((x) => ({ name: x.name, role: x.role, department: x.department })),
     departments: c.client.departments,
+    categories: (c.suppliers.categories || []).map((d) => ({ name: d.name, colour: d.colour })),
   };
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const box = (attr, value, label) => `<label class="tick"><input type="checkbox" ${attr}="${value}"> ${esc(label)}</label>`;
@@ -474,6 +475,8 @@ function scoringPage(c) {
   <div class="score-team">
     <label for="team">Team</label>
     <input id="team" type="text" placeholder="Team name" autocomplete="off">
+    <select id="load-team" aria-label="Load a saved team"></select>
+    <button type="button" class="button secondary small" id="reset-all">Reset all</button>
   </div>
   ${group('When', `${listBox('months', 'Dec', 'December')}${listBox('months', 'Jan', 'January')}
   <span class="tick-break"></span>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => listBox('days', d, d)).join('')}
@@ -482,10 +485,14 @@ function scoringPage(c) {
   <fieldset class="score-group">
     <legend>Suppliers</legend>
     <p class="hint">Add everything the team chose. Prices fill in from the pack and can be changed. Where the pack gives a range, the lowest figure is used. Per-person prices follow attendance; a room hire on top shows as a separate fixed amount. For transport, enter how many vehicles or tickets, and how many people each one carries.</p>
-    <div class="pick-controls">
-      <input id="pick-search" type="search" placeholder="Search by ID or name, e.g. S54 or coach" autocomplete="off" aria-label="Search suppliers">
-      <select id="pick-cat" aria-label="Category"><option value="">All categories</option>${catOrder.map((n) => `<option>${esc(n)}</option>`).join('')}</select>
+    <div class="pick-where" role="group" aria-label="Location">
+      <button type="button" data-pick-where="" aria-pressed="true">All</button>
+      <button type="button" data-pick-where="local" aria-pressed="false">Local</button>
+      <button type="button" data-pick-where="brighton" aria-pressed="false">Brighton</button>
+      <button type="button" data-pick-where="london" aria-pressed="false">London</button>
     </div>
+    <div class="pick-cats" id="pick-cats" role="group" aria-label="Category"></div>
+    <input id="pick-search" class="pick-search" type="search" placeholder="Search by ID or name, e.g. S54 or coach" autocomplete="off" aria-label="Search suppliers">
     <ul class="pick-list" id="pick-list"></ul>
     <div class="table-wrap"><table class="lines-table">
       <thead><tr><th>Chosen</th><th class="num">Unit £</th><th class="num">How many</th><th class="num">Cost</th><th><span class="visually-hidden">Remove</span></th></tr></thead>
@@ -503,9 +510,12 @@ function scoringPage(c) {
     <div class="score-team"><label for="contribution">Each member of staff pays £</label><input id="contribution" type="number" min="0" step="0.01" placeholder="0"></div>
   </fieldset>
   <div class="button-row">
+    <button type="button" class="button" id="save-dash">Save to dashboard</button>
+    <a class="button secondary" href="/dashboard/" target="_blank" rel="noopener">Open dashboard</a>
     <button type="button" class="button secondary" id="reset">Clear for next team</button>
     <button type="button" class="button secondary" id="print">Print results</button>
   </div>
+  <p class="status" id="save-status" aria-live="polite"></p>
 </div>
 <aside class="score-results" aria-live="polite">
   <div class="score-card">
@@ -548,6 +558,28 @@ ${resultList('out', 'Not coming anyway', 'who-out')}
   });
 }
 
+function dashboardPage(c) {
+  return layout(c, {
+    title: 'Party dashboard',
+    active: '/dashboard',
+    bodyClass: 'teacher dashboard',
+    scripts: ['/js/dashboard.js'],
+    body: `<div class="dash-head">
+  <div>
+    <h1>Party dashboard</h1>
+    <p class="dash-sub"><span id="team-count">0 teams</span>. Updates as you score teams in the other window.</p>
+  </div>
+  <div class="button-row">
+    <button type="button" class="button secondary" id="fullscreen">Full screen</button>
+    <button type="button" class="button secondary" id="clear-all">Clear all</button>
+  </div>
+</div>
+<div class="awards" id="awards"></div>
+<ol class="board" id="board"></ol>
+<p class="dash-empty" id="empty">No teams yet. In the <a href="/scoring/">scoring tool</a>, enter a team and press <strong>Save to dashboard</strong>.</p>`,
+  });
+}
+
 function notFoundPage(c) {
   return layout(c, { title: 'Page not found', body: '<h1>Page not found</h1><p><a href="/">Back to the start</a></p>' });
 }
@@ -575,6 +607,7 @@ function build() {
   }
   write('teacher/index.html', teacherPage(c));
   write('scoring/index.html', scoringPage(c));
+  write('dashboard/index.html', dashboardPage(c));
   write('404.html', notFoundPage(c));
   console.log(`Built site in ${path.relative(process.cwd(), OUT) || '.'}`);
 }

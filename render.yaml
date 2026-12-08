@@ -15,6 +15,9 @@ services:
       - path: /scoring/*
         name: X-Robots-Tag
         value: noindex, nofollow
+      - path: /dashboard/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
     routes:
       - type: redirect
         source: /tlevel
@@ -58,3 +61,6 @@ services:
       - type: redirect
         source: /scoring
         destination: /scoring/
+      - type: redirect
+        source: /dashboard
+        destination: /dashboard/

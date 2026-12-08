@@ -426,36 +426,79 @@
   $('#contribution').addEventListener('input', function (e) { state.contribution = e.target.value; update(); });
   $('#own-way').addEventListener('input', function (e) { state.ownWay = e.target.value; update(); });
 
-  // Supplier picker.
+  // Supplier picker: location buttons, category buttons and search, grouped by category.
   var search = $('#pick-search');
-  var catSel = $('#pick-cat');
   var pickList = $('#pick-list');
+  var catsEl = $('#pick-cats');
+  var pick = { where: '', cat: '' };
+  var colourOf = {};
+  (data.categories || []).forEach(function (c) { colourOf[c.name] = c.colour; });
+  var catNames = (data.categories || []).map(function (c) { return c.name; });
+  data.suppliers.forEach(function (s) { if (catNames.indexOf(s.category) === -1) catNames.push(s.category); });
+  var locOf = function (cat) { var m = /^(Local|Brighton|London)\b/i.exec(cat); return m ? m[1].toLowerCase() : ''; };
+  // A location shows its own categories plus the shared ones (transport, food, drinks and so on).
+  var catVisible = function (cat) { return !pick.where || !locOf(cat) || locOf(cat) === pick.where; };
+
+  function renderCats() {
+    catsEl.textContent = '';
+    var all = el('button', 'pick-cat', 'All categories');
+    all.type = 'button';
+    all.setAttribute('aria-pressed', pick.cat ? 'false' : 'true');
+    all.addEventListener('click', function () { pick.cat = ''; renderCats(); renderPicker(); });
+    catsEl.appendChild(all);
+    catNames.forEach(function (name) {
+      if (!catVisible(name)) return;
+      var b = el('button', 'pick-cat', name);
+      b.type = 'button';
+      b.style.setProperty('--cat', colourOf[name] || '#4B5D6B');
+      b.setAttribute('aria-pressed', pick.cat === name ? 'true' : 'false');
+      b.addEventListener('click', function () { pick.cat = pick.cat === name ? '' : name; renderCats(); renderPicker(); });
+      catsEl.appendChild(b);
+    });
+  }
+
   function renderPicker() {
     var q = search.value.trim().toLowerCase();
-    var cat = catSel.value;
     pickList.textContent = '';
     var shown = 0;
-    data.suppliers.forEach(function (s) {
-      if (cat && s.category !== cat) return;
-      if (q && (s.id + ' ' + s.supplier + ' ' + s.location).toLowerCase().indexOf(q) === -1) return;
-      var added = state.lines.some(function (l) { return l.id === s.id; });
-      var li = el('li', 'pick-item');
-      var b = el('button', 'pick-add', added ? 'Added' : 'Add');
-      b.type = 'button';
-      b.disabled = added;
-      b.addEventListener('click', function () { addLine(s.id); });
-      var info = el('div', 'pick-info');
-      info.appendChild(el('strong', null, s.id + ' ' + s.supplier));
-      info.appendChild(el('span', null, s.price));
-      li.appendChild(b);
-      li.appendChild(info);
-      pickList.appendChild(li);
-      shown++;
+    catNames.forEach(function (cat) {
+      if (!catVisible(cat) || (pick.cat && pick.cat !== cat)) return;
+      var items = data.suppliers.filter(function (s) {
+        return s.category === cat && (!q || (s.id + ' ' + s.supplier + ' ' + s.location).toLowerCase().indexOf(q) !== -1);
+      });
+      if (!items.length) return;
+      var head = el('li', 'pick-head', cat);
+      head.style.setProperty('--cat', colourOf[cat] || '#4B5D6B');
+      pickList.appendChild(head);
+      items.forEach(function (s) {
+        var added = state.lines.some(function (l) { return l.id === s.id; });
+        var li = el('li', 'pick-item' + (added ? ' is-added' : ''));
+        var b = el('button', 'pick-add', added ? 'Added' : 'Add');
+        b.type = 'button';
+        b.disabled = added;
+        b.addEventListener('click', function () { addLine(s.id); });
+        var info = el('div', 'pick-info');
+        info.appendChild(el('strong', null, s.id + ' ' + s.supplier));
+        info.appendChild(el('span', null, s.price + (s.location ? ' · ' + s.location : '')));
+        li.appendChild(b);
+        li.appendChild(info);
+        pickList.appendChild(li);
+        shown++;
+      });
     });
     if (!shown) pickList.appendChild(el('li', 'pick-none', 'No suppliers match.'));
   }
   search.addEventListener('input', renderPicker);
-  catSel.addEventListener('change', renderPicker);
+  $$('[data-pick-where]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      pick.where = b.dataset.pickWhere;
+      if (pick.cat && !catVisible(pick.cat)) pick.cat = '';
+      $$('[data-pick-where]').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      renderCats();
+      renderPicker();
+    });
+  });
+  renderCats();
 
   function addLine(id) {
     var s = byId[id];
@@ -599,6 +642,7 @@
     renderLines(r);
     renderResults(r);
     save();
+    if (typeof syncSaved === 'function') syncSaved(r);
   }
 
   $('#reset').addEventListener('click', function () {
@@ -609,6 +653,90 @@
     renderPicker();
   });
   $('#print').addEventListener('click', function () { window.print(); });
+  // Wipe every saved team (the dashboard empties too) and the current form.
+  $('#reset-all').addEventListener('click', function () {
+    if (!confirm('Delete every saved team and clear the dashboard? This cannot be undone.')) return;
+    try { localStorage.removeItem('crestwood-dashboard-v1'); } catch (e) {}
+    state = blank();
+    syncInputs();
+    update();
+    renderPicker();
+    renderLoadList();
+    $('#save-status').textContent = 'All teams cleared.';
+  });
+
+  // ---------- dashboard (/dashboard/) ----------
+  // Saved teams live in this browser. A dashboard open in another window updates as soon as
+  // they change. Once a team is saved, later edits to it update the dashboard automatically.
+  var DASH = 'crestwood-dashboard-v1';
+  function readTeams() {
+    try { return JSON.parse(localStorage.getItem(DASH)) || []; } catch (e) { return []; }
+  }
+  function writeTeams(teams) {
+    try { localStorage.setItem(DASH, JSON.stringify(teams)); } catch (e) {}
+  }
+  function findTeam(teams, name) {
+    var at = -1;
+    teams.forEach(function (t, i) { if (t.team.toLowerCase() === name.toLowerCase()) at = i; });
+    return at;
+  }
+  function entryFor(r) {
+    return {
+      team: state.team.trim(), saved: Date.now(), score: r.score, verdict: r.verdict,
+      attendance: r.attendance, total: Math.round(r.total * 100) / 100, net: Math.round(r.net * 100) / 100,
+      perHead: Math.round(r.perHead * 100) / 100,
+      listened: r.lists.listened.length, ignored: r.lists.ignored.length, lost: r.lists.lost.length,
+      places: ['local', 'brighton', 'london'].filter(function (k) { return r.flags[k]; }),
+      months: (state.months || []).slice(), days: (state.days || []).slice(), times: (state.times || []).slice(),
+      parts: r.parts.map(function (p) { return { label: p.label, pts: p.pts, max: p.max }; }),
+      problems: r.warnings.length,
+      state: JSON.parse(JSON.stringify(state)),
+    };
+  }
+  // Called after every change: keeps an already-saved team up to date.
+  function syncSaved(r) {
+    var name = (state.team || '').trim();
+    if (!name) return;
+    var teams = readTeams();
+    var at = findTeam(teams, name);
+    if (at === -1) return;
+    teams[at] = entryFor(r);
+    writeTeams(teams);
+  }
+  function renderLoadList() {
+    var sel = $('#load-team');
+    var teams = readTeams();
+    sel.textContent = '';
+    var first = el('option', null, teams.length ? 'Load a saved team…' : 'No saved teams yet');
+    first.value = '';
+    sel.appendChild(first);
+    teams.forEach(function (t) { var o = el('option', null, t.team); o.value = t.team; sel.appendChild(o); });
+    sel.disabled = !teams.length;
+  }
+  $('#save-dash').addEventListener('click', function () {
+    var name = (state.team || '').trim();
+    if (!name) { $('#save-status').textContent = 'Give the team a name first.'; $('#team').focus(); return; }
+    var teams = readTeams();
+    var at = findTeam(teams, name);
+    var entry = entryFor(compute(state, data));
+    if (at !== -1) teams[at] = entry; else teams.push(entry);
+    writeTeams(teams);
+    renderLoadList();
+    $('#save-status').textContent = name + ' is on the dashboard. Changes to this team now update it live.';
+  });
+  $('#load-team').addEventListener('change', function (e) {
+    var teams = readTeams();
+    var at = findTeam(teams, e.target.value || '');
+    e.target.value = '';
+    if (at === -1) return;
+    state = Object.assign(blank(), teams[at].state);
+    syncInputs();
+    update();
+    renderPicker();
+    $('#save-status').textContent = 'Loaded ' + state.team + '. Changes update the dashboard live.';
+  });
+  window.addEventListener('storage', function (e) { if (e.key === DASH) renderLoadList(); });
+  renderLoadList();
 
   syncInputs();
   renderPicker();

@@ -89,6 +89,11 @@ try {
   const scoringHtml = read('scoring/index.html');
   assert(scoringHtml.includes('name="robots" content="noindex'), 'scoring page is not indexed');
   for (const f of STUDENT_FILES) assert(!read(f).includes('/scoring'), `${f} links to the scoring tool`);
+  const dashHtml = read('dashboard/index.html');
+  assert(dashHtml.includes('name="robots" content="noindex'), 'dashboard is not indexed');
+  assert(dashHtml.includes('/js/dashboard.js') && dashHtml.includes('id="board"'), 'dashboard page has its board and script');
+  for (const f of STUDENT_FILES) assert(!read(f).includes('/dashboard'), `${f} links to the dashboard`);
+  assert(scoringHtml.includes('id="save-dash"') && scoringHtml.includes('id="reset-all"') && scoringHtml.includes('data-pick-where="brighton"'), 'scoring page has save, reset all and location buttons');
   const dataJson = JSON.parse(scoringHtml.match(/<script type="application\/json" id="scoring-data">([\s\S]*?)<\/script>/)[1]);
   assert.strictEqual(dataJson.suppliers.length, suppliers.length);
   assert.strictEqual(dataJson.comments.length, content.client.comments.length);

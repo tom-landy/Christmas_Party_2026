@@ -26,6 +26,14 @@ It runs entirely in the teacher's browser:
 
 `/scoring/` is for the teacher, linked from the teacher page and not from any student page. Enter one team's choices: when, where, every supplier they picked (with how many vehicles or tickets, and how many people each carries), their policies and any staff contribution. It shows projected attendance, total cost and cost per head, whether transport covers everyone, a score out of 2,000, and every member of staff sorted into listened to, not listened to, not coming because of the choices, and not coming anyway, each with the reason.
 
+Use the All, Local, Brighton and London buttons and the category buttons to narrow the supplier list.
+
+## Dashboard
+
+`/dashboard/` is a leaderboard of every team saved with **Save to dashboard** on the scoring tool: rank, score, verdict, attendance, cost to Crestwood, cost per head, staff listened to and lost, plus four awards. Open it in a second window (on the projector, say). It updates within a moment whenever a team is saved, and keeps updating while you change a saved team. Use the team list on the scoring tool to reload a saved team.
+
+Teams are kept in this browser only, so the dashboard and the scoring tool must be open in the same browser on the same computer. **Reset all** on the scoring tool deletes every saved team and clears the form; **Clear all** on the dashboard does the same for the leaderboard.
+
 The rules for each member of staff are in `public/js/scoring.js`, written out one person at a time. If you change a staff comment in `content.json`, change their rule there too.
 
 ## Core and Full pack
