@@ -174,7 +174,7 @@ function layout(c, { title, active, body, hero = '', scripts = [], bodyClass = '
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0F2A3D">
-${bodyClass === 'teacher' ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>${esc(title)}${title === c.site.title ? '' : ` | ${esc(c.site.title)}`}</title>
+${/\bteacher\b/.test(bodyClass) ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<title>${esc(title)}${title === c.site.title ? '' : ` | ${esc(c.site.title)}`}</title>
 <link rel="icon" href="/img/crestwood-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -363,6 +363,12 @@ function teacherPage(c) {
     body: `<h1>Teacher</h1>
 
 <section class="panel">
+<h2>Score a team's plan</h2>
+<p>Enter a team's choices and see their projected attendance, cost, which staff were listened to, and a score out of 2,000.</p>
+<div class="button-row"><a class="button" href="/scoring/">Open the scoring tool</a></div>
+</section>
+
+<section class="panel">
 <h2>Projector</h2>
 <p>Put this page on the projector and press <strong>Projector view</strong>. It shows the timer large, and any update you show from the list below. Press Esc or the close button to come back here.</p>
 <div class="button-row">
@@ -422,6 +428,114 @@ ${readMarkdown('teacher.md')}
   });
 }
 
+function scoringPage(c) {
+  const suppliers = readSuppliers();
+  const catOrder = (c.suppliers.categories || []).map((d) => d.name);
+  const data = {
+    suppliers: suppliers.map((s) => ({ id: s.id, category: s.category, supplier: s.supplier, location: s.location, included: s.included, notes: s.notes, price: String(s.price) })),
+    comments: c.client.comments.map((x) => ({ name: x.name, role: x.role, department: x.department })),
+    departments: c.client.departments,
+  };
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  const box = (attr, value, label) => `<label class="tick"><input type="checkbox" ${attr}="${value}"> ${esc(label)}</label>`;
+  const listBox = (field, value, label) => `<label class="tick"><input type="checkbox" data-list-field="${field}" value="${value}"> ${esc(label)}</label>`;
+  const policies = [
+    ['dateEarly', 'Date announced by mid-December'],
+    ['agencyCover', 'Agency cover booked for staff who would be on shift'],
+    ['shiftStaff', 'Something for staff who are working (lunch, voucher)'],
+    ['nightTeam', 'Something for the night team'],
+    ['nightCover', 'Night cover booked so night staff can come'],
+    ['lateStart', 'Later start the morning after for housekeeping'],
+    ['toil', 'Day off in lieu for whoever is on call'],
+    ['alcoholPolicy', 'Clear alcohol policy'],
+    ['namedManager', 'Named manager in charge on the night'],
+    ['mixedTables', 'Departments mixed at tables'],
+    ['partners', 'Partners can come'],
+    ['freeBar', 'Free bar'],
+    ['halal', 'Labelled halal food'],
+    ['vegan', 'Proper vegan option'],
+    ['healthy', 'Healthy food option'],
+    ['allergen', 'Caterer meets staff with allergies'],
+    ['accessible', 'Wheelchair-accessible transport sorted'],
+    ['inHouse', 'Held at the Crestwood'],
+    ['under18Sorted', 'Over-18 rule sorted (e.g. visit before the cut-off time)'],
+  ];
+  const group = (title, inner, hint = '') => `<fieldset class="score-group"><legend>${title}</legend>${hint ? `<p class="hint">${hint}</p>` : ''}<div class="ticks">${inner}</div></fieldset>`;
+  const resultList = (key, title, cls) => `<section class="who-list ${cls}"><h3>${title} <span class="who-count" id="count-${key}">0</span></h3><ul id="list-${key}"></ul></section>`;
+  return layout(c, {
+    title: 'Score a party plan',
+    active: '/scoring',
+    bodyClass: 'teacher scoring',
+    scripts: ['/js/scoring.js'],
+    body: `<h1>Score a party plan</h1>
+<p>Enter one team's choices. Tick more than one option in any group if the team has. The results update as you go and are saved in this browser. Use <strong>Clear for next team</strong> between teams.</p>
+<div class="score-layout">
+<div class="score-inputs">
+  <div class="score-team">
+    <label for="team">Team</label>
+    <input id="team" type="text" placeholder="Team name" autocomplete="off">
+  </div>
+  ${group('When', `${listBox('months', 'Dec', 'December')}${listBox('months', 'Jan', 'January')}
+  <span class="tick-break"></span>${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => listBox('days', d, d)).join('')}
+  <span class="tick-break"></span>${listBox('times', 'daytime', 'Daytime or lunch')}${listBox('times', 'evening', 'Evening, home by 11.30pm')}${listBox('times', 'late', 'Late, after 11.30pm')}`)}
+  ${group('Where', `${box('data-where', 'local', 'Local')}${box('data-where', 'brighton', 'Brighton')}${box('data-where', 'london', 'London')}`, 'Picked up from the suppliers too. Tick here if the team named a place without a supplier.')}
+  <fieldset class="score-group">
+    <legend>Suppliers</legend>
+    <p class="hint">Add everything the team chose. Prices fill in from the pack and can be changed. Per-person prices follow attendance. For transport, enter how many vehicles or tickets, and how many people each one carries.</p>
+    <div class="pick-controls">
+      <input id="pick-search" type="search" placeholder="Search by ID or name, e.g. S54 or coach" autocomplete="off" aria-label="Search suppliers">
+      <select id="pick-cat" aria-label="Category"><option value="">All categories</option>${catOrder.map((n) => `<option>${esc(n)}</option>`).join('')}</select>
+    </div>
+    <ul class="pick-list" id="pick-list"></ul>
+    <div class="table-wrap"><table class="lines-table">
+      <thead><tr><th>Chosen</th><th class="num">Unit £</th><th class="num">How many</th><th class="num">Cost</th><th><span class="visually-hidden">Remove</span></th></tr></thead>
+      <tbody id="lines"></tbody>
+    </table></div>
+    <p class="hint" id="lines-empty">Nothing added yet.</p>
+    <div class="score-team">
+      <label for="own-way">Making their own way (driving, lifts)</label>
+      <input id="own-way" type="number" min="0" step="1" placeholder="0">
+    </div>
+  </fieldset>
+  ${group('Plans and policies', policies.map(([k, l]) => box('data-policy', k, l)).join(''), 'Halal, vegan, allergy, accessible transport and shift staff tick themselves if the team chose a matching supplier.')}
+  <fieldset class="score-group">
+    <legend>Staff contribution</legend>
+    <div class="score-team"><label for="contribution">Each member of staff pays £</label><input id="contribution" type="number" min="0" step="0.01" placeholder="0"></div>
+  </fieldset>
+  <div class="button-row">
+    <button type="button" class="button secondary" id="reset">Clear for next team</button>
+    <button type="button" class="button secondary" id="print">Print results</button>
+  </div>
+</div>
+<aside class="score-results" aria-live="polite">
+  <div class="score-card">
+    <p class="score-big"><span id="score">0</span><span class="score-of">/2,000</span></p>
+    <p class="score-verdict" id="verdict"></p>
+    <div class="meter"><div class="meter-fill" id="score-meter"></div></div>
+    <ul class="parts" id="parts"></ul>
+  </div>
+  <dl class="score-facts">
+    <dt>Projected attendance</dt><dd id="r-attendance"></dd>
+    <dt>Total cost</dt><dd id="r-total"></dd>
+    <dt>Cost per head</dt><dd id="r-perhead"></dd>
+    <dt>Budget (£2,000)</dt><dd id="r-left"></dd>
+    <dt>Transport</dt><dd id="r-transport"></dd>
+  </dl>
+  <div class="score-warnings" id="warnings-box"><h3>Problems</h3><ul id="warnings"></ul></div>
+</aside>
+</div>
+<h2>Staff</h2>
+<p class="hint">Judged on what each person said in the Client pack. Attendance starts at the 40 who said yes, loses everyone the plan puts off and gains anyone it wins back.</p>
+<div class="who-grid">
+${resultList('listened', 'Listened to', 'who-listened')}
+${resultList('ignored', 'Not listened to', 'who-ignored')}
+${resultList('lost', 'Not coming because of these choices', 'who-lost')}
+${resultList('out', 'Not coming anyway', 'who-out')}
+</div>
+<script type="application/json" id="scoring-data">${json}</script>`,
+  });
+}
+
 function notFoundPage(c) {
   return layout(c, { title: 'Page not found', body: '<h1>Page not found</h1><p><a href="/">Back to the start</a></p>' });
 }
@@ -448,6 +562,7 @@ function build() {
     write(`${base}unit3/index.html`, taskPage(c, 'unit3', '/unit3', pack));
   }
   write('teacher/index.html', teacherPage(c));
+  write('scoring/index.html', scoringPage(c));
   write('404.html', notFoundPage(c));
   console.log(`Built site in ${path.relative(process.cwd(), OUT) || '.'}`);
 }

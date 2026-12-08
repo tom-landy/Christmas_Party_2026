@@ -12,6 +12,9 @@ services:
       - path: /teacher/*
         name: X-Robots-Tag
         value: noindex, nofollow
+      - path: /scoring/*
+        name: X-Robots-Tag
+        value: noindex, nofollow
     routes:
       - type: redirect
         source: /tlevel
@@ -52,3 +55,6 @@ services:
       - type: redirect
         source: /full/unit3
         destination: /full/unit3/
+      - type: redirect
+        source: /scoring
+        destination: /scoring/

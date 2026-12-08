@@ -85,6 +85,50 @@ try {
   }
   console.log('ok  every link goes to a page that exists, and the full pack links stay in the full pack');
 
+  // Scoring tool: built, not linked from student pages, not indexed, and the rules behave.
+  const scoringHtml = read('scoring/index.html');
+  assert(scoringHtml.includes('name="robots" content="noindex'), 'scoring page is not indexed');
+  for (const f of STUDENT_FILES) assert(!read(f).includes('/scoring'), `${f} links to the scoring tool`);
+  const dataJson = JSON.parse(scoringHtml.match(/<script type="application\/json" id="scoring-data">([\s\S]*?)<\/script>/)[1]);
+  assert.strictEqual(dataJson.suppliers.length, suppliers.length);
+  assert.strictEqual(dataJson.comments.length, content.client.comments.length);
+  const Scoring = require(path.join(ROOT, 'public', 'js', 'scoring.js'));
+  const line = (id, extra = {}) => {
+    const s = dataJson.suppliers.find((x) => x.id === id);
+    return { id, price: Scoring.unitPrice(s), qty: 1, perPerson: Scoring.perPerson(s), each: Scoring.isTransport(s) ? Scoring.seatsEach(s) : 0, ...extra };
+  };
+  const names = (r, k) => r.lists[k].map((x) => x.name);
+  // Every comment lands in exactly one list.
+  const empty = Scoring.compute({ lines: [] }, dataJson);
+  assert.strictEqual(['listened', 'ignored', 'lost', 'out'].reduce((a, k) => a + empty.lists[k].length, 0), content.client.comments.length);
+
+  // A careless London trip on a Friday in December, with a staff contribution.
+  const bad = Scoring.compute({
+    months: ['Dec'], days: ['Fri'], times: ['late'], contribution: 25,
+    lines: [line('S38'), line('S26'), line('S13')], policies: {},
+  }, dataJson);
+  ['Grace Okafor', 'Gary Mills', 'Callum Reid', 'Sam Turner', 'Kwame Asante', 'Elena Petrova'].forEach((n) => assert(names(bad, 'lost').includes(n), `bad plan should lose ${n}`));
+  assert(names(bad, 'listened').includes('Bogdan Ionescu'), 'London listens to Bogdan');
+  assert(names(bad, 'lost').includes('Chloe Bennett'), 'a December Friday loses restaurant staff');
+  assert(bad.warnings.some((w) => /Friday and Saturday/.test(w)), 'warns about Friday');
+  assert(bad.warnings.some((w) => /late-return/.test(w)), 'warns about the late return');
+
+  // A careful local plan on a Sunday lunchtime in January.
+  const good = Scoring.compute({
+    months: ['Jan'], days: ['Mon'], times: ['daytime'], contribution: 0, ownWay: 10,
+    lines: [line('S04', { perPerson: true }), line('S27'), line('S37'), line('S45'), line('S124'), line('S126'), line('S127'), line('S90', { perPerson: false, qty: 10 })],
+    policies: { dateEarly: true, agencyCover: true, alcoholPolicy: true, namedManager: true, mixedTables: true, toil: true, partners: true },
+  }, dataJson);
+  assert(good.transportOk, `good plan has transport (${good.seats} seats, ${good.attendance} attending)`);
+  assert(good.attendance > bad.attendance, 'good plan gets more people');
+  assert(good.score > bad.score + 600, `good plan scores well above bad (${good.score} vs ${bad.score})`);
+  ['Joanne Pitt', 'Kofi Mensah', 'Tomasz Nowak'].forEach((n) => assert(good.lists.listened.some((x) => x.name === n && x.won), `${n} is won back`));
+
+  // Taxis: number of cars times people each.
+  const taxi = Scoring.compute({ lines: [line('S146', { qty: 3, each: 6 })], times: ['evening'] }, dataJson);
+  assert.strictEqual(taxi.seats, 18, 'three taxis carrying 6 each = 18 places');
+  console.log(`ok  scoring tool: weak plan ${bad.score}/2000 (${bad.attendance} coming), strong plan ${good.score}/2000 (${good.attendance} coming)`);
+
   console.log('\nAll checks passed.');
 } catch (e) {
   console.error('FAIL', e.message);

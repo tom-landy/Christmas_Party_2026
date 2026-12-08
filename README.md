@@ -22,6 +22,12 @@ It runs entirely in the teacher's browser:
 - **Curveballs:** "Show on projector" puts one on screen and opens the projector view. Students no longer get curveballs on their own devices; read them out or show them on the projector.
 - **Pack size:** lists the links for each pack (below).
 
+## Scoring tool
+
+`/scoring/` is for the teacher, linked from the teacher page and not from any student page. Enter one team's choices: when, where, every supplier they picked (with how many vehicles or tickets, and how many people each carries), their policies and any staff contribution. It shows projected attendance, total cost and cost per head, whether transport covers everyone, a score out of 2,000, and every member of staff sorted into listened to, not listened to, not coming because of the choices, and not coming anyway, each with the reason.
+
+The rules for each member of staff are in `public/js/scoring.js`, written out one person at a time. If you change a staff comment in `content.json`, change their rule there too.
+
 ## Core and Full pack
 
 Students get the Core pack at the normal links: 20 staff comments and 60 suppliers. The Full pack (all 40 comments and 167 suppliers) is a copy of the site under `/full/`, for example `/full/suppliers/`. Every Full pack page links to other Full pack pages. Core pages don't include the hidden comments or suppliers at all.
