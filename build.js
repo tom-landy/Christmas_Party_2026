@@ -664,7 +664,6 @@ function resultsPage(c) {
 <section class="panel">
 <h2>Leaderboard</h2>
 <div class="table-wrap"><table id="board-table"></table></div>
-<p class="note" id="board-note"></p>
 </section>
 <section>
 <h2>Feedback by team</h2>

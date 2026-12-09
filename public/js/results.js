@@ -52,9 +52,6 @@
       ? rows.map((r) => `<tr><td class="rk">${r.rank}</td><td>${esc(r.t.team)}</td><td>${chosen(r)}</td>${g.criteria.map((c) => `<td class="num">${esc(r.t.scores[c.key])}</td>`).join('')}<td class="num tot">${r.total}</td></tr>`).join('')
       : `<tr><td colspan="${g.criteria.length + 4}">No results yet for ${esc(g.label)}.</td></tr>`;
     document.getElementById('board-table').innerHTML = head + `<tbody>${body}</tbody>`;
-    document.getElementById('board-note').textContent = rows.length
-      ? 'Ties go to the higher score on the first criterion, then the next.'
-      : '';
 
     document.getElementById('feedback').innerHTML = rows.length
       ? rows.map((r) => `<details class="card fb-card"><summary>${r.rank}. ${esc(r.t.team)} <span>${r.total} / ${outOf}</span></summary>
