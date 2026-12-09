@@ -482,14 +482,19 @@ ${readMarkdown('teacher.md')}
   });
 }
 
-function scoringPage(c) {
+function scoringData(c) {
   const suppliers = readSuppliers();
-  const data = {
+  return {
     suppliers: suppliers.map((s) => ({ id: s.id, category: s.category, supplier: s.supplier, location: s.location, included: s.included, notes: s.notes, price: String(s.price) })),
     comments: c.client.comments.map((x) => ({ name: x.name, role: x.role, department: x.department })),
     departments: c.client.departments,
     categories: (c.suppliers.categories || []).map((d) => ({ name: d.name, colour: d.colour })),
   };
+}
+
+function scoringPage(c) {
+  const suppliers = readSuppliers();
+  const data = scoringData(c);
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const box = (attr, value, label) => `<label class="tick"><input type="checkbox" ${attr}="${value}"> ${esc(label)}</label>`;
   const listBox = (field, value, label) => `<label class="tick"><input type="checkbox" data-list-field="${field}" value="${value}"> ${esc(label)}</label>`;
@@ -642,6 +647,23 @@ function dashboardPage(c) {
 
 function resultsPage(c) {
   const data = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'results.json'), 'utf8'));
+  // Projected attendance: each team's chosen plan goes through the same model as the scoring tool.
+  const Scoring = require(path.join(ROOT, 'public', 'js', 'scoring.js'));
+  const sdata = scoringData(c);
+  const byId = Object.fromEntries(sdata.suppliers.map((s) => [s.id, s]));
+  for (const g of data.groups) {
+    for (const t of g.teams) {
+      if (!t.plan) continue;
+      const lines = t.plan.lines.filter((l) => byId[l.id]).map((l) => ({ ...Scoring.newLine(byId[l.id]), ...l }));
+      const r = Scoring.compute({ ...t.plan, lines }, sdata);
+      const pick = (k) => r.lists[k].map((x) => ({ name: x.name, department: x.department, reason: x.reason }));
+      t.attendance = r.attendance;
+      t.staff = sdata.comments.length ? 50 : 50;
+      t.won = pick('listened');
+      t.lost = pick('lost');
+      delete t.plan;
+    }
+  }
   const json = JSON.stringify(data).replace(/</g, '\\u003c');
   const updated = data.updated
     ? new Date(data.updated).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
@@ -669,6 +691,7 @@ function resultsPage(c) {
   </div>
   <p class="announce" id="announce" aria-live="polite"></p>
   <div class="podium"><div class="steps" id="steps"></div><div class="podium-base"></div></div>
+  <div class="awards" id="awards"></div>
   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 </section>
 <section class="panel board-panel">

@@ -96,6 +96,7 @@
         ${r ? medal(n) : ''}
         <div class="who">${r ? esc(r.t.team) : 'Awaiting results'}</div>
         <div class="pts">${r ? `<b>${r.total}</b> / ${outOf}` : '&nbsp;'}</div>
+        ${r && r.t.attendance != null ? `<div class="coming">${r.t.attendance} of ${r.t.staff || 50} staff coming</div>` : ''}
         <div class="block">${n}</div></div>`;
     }).join('');
     const on = (n) => { const s = steps.querySelector(`[data-n="${n}"]`); if (s) s.classList.add('on'); };
@@ -111,13 +112,25 @@
     later(confetti, 9600);
   }
 
+  // ---------- awards: most staff coming, most staff won over ----------
+  function awards(rows) {
+    const box = document.getElementById('awards');
+    const withAtt = rows.filter((r) => r.t.attendance != null);
+    if (!withAtt.length) { box.innerHTML = ''; return; }
+    const best = (fn) => { const top = Math.max(...withAtt.map(fn)); return { top, who: withAtt.filter((r) => fn(r) === top).map((r) => r.t.team) }; };
+    const att = best((r) => r.t.attendance);
+    const won = best((r) => (r.t.won || []).length);
+    const card = (title, value, who) => `<div class="award"><span class="award-title">${esc(title)}</span><span class="award-value">${esc(value)}</span><span class="award-who">${who.map(esc).join(' and ')}</span></div>`;
+    box.innerHTML = card('Most staff coming', `${att.top} of ${withAtt[0].t.staff || 50}`, att.who) + card('Most staff won over', `${won.top} staff`, won.who);
+  }
+
   // ---------- leaderboard and feedback ----------
   function board(g, rows, outOf) {
     const cls = (i) => `c${(i % 5) + 1}`;
     document.getElementById('lb').innerHTML = rows.length
       ? rows.map((r, i) => `<li class="r${r.rank}" style="animation-delay:${0.08 * i}s">
           <span class="rank">${r.rank}</span>
-          <span class="name">${esc(r.t.team)}<small>${r.t.chosen ? esc(r.t.chosen) : ''}</small></span>
+          <span class="name">${esc(r.t.team)}<small>${[r.t.chosen, r.t.attendance != null ? `${r.t.attendance} of ${r.t.staff || 50} coming` : ''].filter(Boolean).map(esc).join(' · ')}</small></span>
           <span class="total">${r.total}<small> / ${outOf}</small></span>
           <span class="bar">${g.criteria.map((c, j) => `<span class="${cls(j)}" data-w="${((Number(r.t.scores[c.key]) || 0) / outOf) * 100}" title="${esc(c.label)}: ${esc(r.t.scores[c.key])} / ${c.max}"></span>`).join('')}</span>
           <span class="crit">${g.criteria.map((c, j) => `<span><i class="${cls(j)}"></i>${esc(c.label)} ${esc(r.t.scores[c.key])}/${c.max}</span>`).join('')}</span>
@@ -130,6 +143,9 @@
     document.getElementById('feedback').innerHTML = rows.length
       ? rows.map((r) => `<details class="card fb-card"><summary>${r.rank}. ${esc(r.t.team)} <span>${r.total} / ${outOf}</span></summary>
         <h3>Chosen idea</h3><p>${r.t.chosen ? esc(r.t.chosen) : '<span class="pend">not given</span>'}</p>
+        ${r.t.attendance != null ? `<h3>Projected attendance</h3><p><strong>${r.t.attendance} of ${r.t.staff || 50}</strong> staff would come to this plan.</p>
+        ${r.t.won && r.t.won.length ? `<h3>Staff won over (${r.t.won.length})</h3><p>${r.t.won.map((x) => esc(x.name)).join(', ')}</p>` : ''}
+        ${r.t.lost && r.t.lost.length ? `<h3>Staff lost (${r.t.lost.length})</h3><ul>${r.t.lost.map((x) => `<li><strong>${esc(x.name)}</strong>, ${esc(x.department)}: ${esc(x.reason)}</li>`).join('')}</ul>` : ''}` : ''}
         <h3>Strongest point</h3><p>${esc(r.t.strongest)}</p>
         <h3>The change that would have gained most</h3><p>${esc(r.t.improve)}</p>
         ${r.t.errors && r.t.errors.length ? `<h3>Errors found</h3><ul>${r.t.errors.map((e) => `<li>${esc(e)}</li>`).join('')}</ul>` : ''}
@@ -144,6 +160,7 @@
     const rows = rank(g);
     const outOf = g.criteria.reduce((a, c) => a + c.max, 0);
     podium(g, rows, outOf);
+    awards(rows);
     board(g, rows, outOf);
   }
 

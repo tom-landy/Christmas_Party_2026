@@ -87,7 +87,41 @@
             "London: cost per head is £2,000 ÷ 40 = £50, not £47.50. You divided £1,900, which leaves out the breakfast.",
             "London: staff pay their own train fares (S75, about £40 each) and the wheelchair user's travel isn't covered."
           ],
-          "chosen": "Local"
+          "chosen": "Local",
+          "plan": {
+            "months": [],
+            "days": [
+              "Wed"
+            ],
+            "times": [
+              "evening"
+            ],
+            "policies": {
+              "accessible": true
+            },
+            "ownWay": 0,
+            "lines": [
+              {
+                "id": "S04"
+              },
+              {
+                "id": "S82",
+                "qty": 2
+              },
+              {
+                "id": "S45"
+              },
+              {
+                "id": "S57",
+                "price": 400
+              },
+              {
+                "id": "S91",
+                "perPerson": false,
+                "qty": 4
+              }
+            ]
+          }
         },
         {
           "team": "Archie, Malachi & Nathan",
@@ -106,7 +140,48 @@
             "Dietary needs: vegetarian, gluten-free and the nut allergy are covered, but the vegan and halal staff in the survey aren't mentioned.",
             "Timings disagree: the party ends at 10pm in one line and 11pm in the next."
           ],
-          "chosen": "Brighton"
+          "chosen": "Brighton",
+          "plan": {
+            "months": [
+              "Jan"
+            ],
+            "days": [
+              "Mon"
+            ],
+            "times": [
+              "evening"
+            ],
+            "policies": {
+              "allergen": true,
+              "under18Sorted": true
+            },
+            "ownWay": 0,
+            "lines": [
+              {
+                "id": "S154",
+                "price": 25
+              },
+              {
+                "id": "S166"
+              },
+              {
+                "id": "S45"
+              },
+              {
+                "id": "S91",
+                "perPerson": false,
+                "qty": 4
+              },
+              {
+                "id": "S90",
+                "perPerson": false,
+                "qty": 10
+              },
+              {
+                "id": "S74"
+              }
+            ]
+          }
         },
         {
           "team": "Owen & Shine",
@@ -129,7 +204,48 @@
             "Friday 11 December: Crestwood is fully booked on December Fridays and Saturdays, and the party runs until 1am.",
             "The £150 a head check is missing. You only wrote OVER for the budget."
           ],
-          "chosen": "Brighton"
+          "chosen": "Brighton",
+          "plan": {
+            "months": [
+              "Dec"
+            ],
+            "days": [
+              "Fri"
+            ],
+            "times": [
+              "late"
+            ],
+            "policies": {},
+            "ownWay": 0,
+            "lines": [
+              {
+                "id": "S151",
+                "price": 30
+              },
+              {
+                "id": "S159"
+              },
+              {
+                "id": "S45"
+              },
+              {
+                "id": "S55"
+              },
+              {
+                "id": "S66"
+              },
+              {
+                "id": "S57"
+              },
+              {
+                "id": "S89"
+              },
+              {
+                "id": "S86",
+                "qty": 5
+              }
+            ]
+          }
         },
         {
           "team": "Harrison, Jude & Aminah",
@@ -152,7 +268,64 @@
             "Staff lunch (S90) and night breakfast (S91) are per person, not fixed. Your amounts, 10 × £12 and 4 × £10, are right.",
             "The budget and £150 check box is blank, and the Brighton and London ideas are empty.",
             "An in-house buffet at the Sovereign Suite is almost the 2025 party, which scored 2.4 out of 5. The recommendation doesn't say what is different this time."
-          ]
+          ],
+          "plan": {
+            "months": [
+              "Dec"
+            ],
+            "days": [
+              "Mon"
+            ],
+            "times": [
+              "evening"
+            ],
+            "policies": {
+              "accessible": true
+            },
+            "ownWay": 0,
+            "lines": [
+              {
+                "id": "S01"
+              },
+              {
+                "id": "S53"
+              },
+              {
+                "id": "S124"
+              },
+              {
+                "id": "S126"
+              },
+              {
+                "id": "S127"
+              },
+              {
+                "id": "S68"
+              },
+              {
+                "id": "S57"
+              },
+              {
+                "id": "S89"
+              },
+              {
+                "id": "S88"
+              },
+              {
+                "id": "S37"
+              },
+              {
+                "id": "S90",
+                "perPerson": false,
+                "qty": 10
+              },
+              {
+                "id": "S91",
+                "perPerson": false,
+                "qty": 4
+              }
+            ]
+          }
         },
         {
           "team": "Casper",
@@ -175,7 +348,47 @@
             "A pub with two 17-year-olds: the plan doesn't say whether they can get in.",
             "No date is given, and the budget and £150 check box just says 1950.",
             "The Brighton and London ideas are empty."
-          ]
+          ],
+          "plan": {
+            "months": [],
+            "days": [],
+            "times": [
+              "evening"
+            ],
+            "policies": {},
+            "ownWay": 0,
+            "lines": [
+              {
+                "id": "S97"
+              },
+              {
+                "id": "S91",
+                "perPerson": false,
+                "qty": 4
+              },
+              {
+                "id": "S80",
+                "qty": 39
+              },
+              {
+                "id": "S92",
+                "perPerson": false,
+                "qty": 30,
+                "price": 6
+              },
+              {
+                "id": "S126",
+                "perPerson": false,
+                "qty": 5
+              },
+              {
+                "id": "S68"
+              },
+              {
+                "id": "S81"
+              }
+            ]
+          }
         },
         {
           "team": "Brecon & Lucas",
@@ -198,7 +411,46 @@
             "Taxis home are costed but getting there isn't, and 14 staff don't drive.",
             "The halal, vegan and nut-free food relies on labels on a standard buffet. The severe nut allergy needs an allergen-controlled caterer.",
             "Only one idea was costed, and an in-house buffet is close to the 2025 party, which scored 2.4 out of 5."
-          ]
+          ],
+          "plan": {
+            "months": [],
+            "days": [],
+            "times": [
+              "evening"
+            ],
+            "policies": {
+              "partners": true
+            },
+            "ownWay": 26,
+            "lines": [
+              {
+                "id": "S01"
+              },
+              {
+                "id": "S57",
+                "price": 350
+              },
+              {
+                "id": "S68"
+              },
+              {
+                "id": "S72"
+              },
+              {
+                "id": "S54"
+              },
+              {
+                "id": "S80",
+                "qty": 13
+              },
+              {
+                "id": "S81"
+              },
+              {
+                "id": "S66"
+              }
+            ]
+          }
         }
       ]
     }

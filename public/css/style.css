@@ -762,3 +762,9 @@ body.section-results { --accent: var(--navy); --accent-soft: var(--gold-soft); }
 @media (max-width: 600px) { .lb li { grid-template-columns: 46px minmax(0, 1fr) auto; } .lb .rank { width: 40px; height: 40px; font-size: 18px; } .lb .total { font-size: 22px; } }
 .stage .group-switch { flex-direction: row; flex-wrap: nowrap; }
 .stage .group-switch .chip { width: auto; flex: none; padding: 10px 16px; }
+.podium .coming { display: inline-block; margin: -4px 0 10px; padding: 3px 10px; border-radius: 99px; background: rgba(63,167,174,.25); color: #dff4f2; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.awards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; max-width: 820px; margin: 22px auto 0; }
+.award { display: grid; gap: 2px; text-align: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(233,180,76,.45); }
+.award-title { color: var(--gold); font-weight: 700; font-size: 14px; }
+.award-value { font-family: var(--display); font-size: 30px; font-weight: 700; color: #fff; }
+.award-who { color: #d9e3ea; font-weight: 600; }
