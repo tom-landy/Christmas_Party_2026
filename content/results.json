@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T10:58:00Z",
+  "updated": "2026-12-09T11:00:00Z",
   "groups": [
     {
       "id": "main",
@@ -130,6 +130,29 @@
             "The £150 a head check is missing. You only wrote OVER for the budget."
           ],
           "chosen": "Brighton"
+        },
+        {
+          "team": "Harrison, Jude & Aminah",
+          "chosen": "Local",
+          "scores": {
+            "accuracy": 5,
+            "hidden": 7,
+            "fixedvar": 4,
+            "checks": 1,
+            "recommendation": 7
+          },
+          "strongest": "The best food planning so far: halal, vegan and allergen-controlled caterers for the staff who need them, plus lunch for staff on shift, breakfast for the night team and a first aider. You also wrote a recommendation and a pitch.",
+          "improve": "Multiply every per-person price by the number of people it's for. Done properly, the local idea comes to about £2,222, so it doesn't fit the £2,000 budget your recommendation relies on.",
+          "errors": [
+            "Per-person prices are listed but never multiplied. Cold buffet 34 × £15 = £510, halal 3 × £17 = £51, vegan 2 × £18 = £36, nut-free 1 × £35 = £35, soft drinks 40 × £5 = £200.",
+            "The corrected total is about £2,222, not £1,933. That's £222 over budget, so the recommendation's main reason doesn't hold.",
+            "Four supplier IDs are wrong: the DJ is S57 (S37 is a coach), decorations are S89 (S45 is the accessible coach), the first aider is S88 (S86 is agency staff), and the coach is S37 (S150 is night cover).",
+            "The wheelchair-accessible coach (S45, +£150) isn't costed. 'Includes a wheelchair ramp' needs paying for.",
+            "The Sovereign Suite needs agency staff (S86, £18 an hour) so no Crestwood staff work the party. That isn't costed.",
+            "Staff lunch (S90) and night breakfast (S91) are per person, not fixed. Your amounts, 10 × £12 and 4 × £10, are right.",
+            "The budget and £150 check box is blank, and the Brighton and London ideas are empty.",
+            "An in-house buffet at the Sovereign Suite is almost the 2025 party, which scored 2.4 out of 5. The recommendation doesn't say what is different this time."
+          ]
         }
       ]
     }
