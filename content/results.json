@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:00:00Z",
+  "updated": "2026-12-09T11:05:00Z",
   "groups": [
     {
       "id": "main",
@@ -152,6 +152,29 @@
             "Staff lunch (S90) and night breakfast (S91) are per person, not fixed. Your amounts, 10 × £12 and 4 × £10, are right.",
             "The budget and £150 check box is blank, and the Brighton and London ideas are empty.",
             "An in-house buffet at the Sovereign Suite is almost the 2025 party, which scored 2.4 out of 5. The recommendation doesn't say what is different this time."
+          ]
+        },
+        {
+          "team": "Casper",
+          "chosen": "Local",
+          "scores": {
+            "accuracy": 7,
+            "hidden": 8,
+            "fixedvar": 4,
+            "checks": 1,
+            "recommendation": 5
+          },
+          "strongest": "The best thinking on getting home so far: a taxi for 39 people plus an accessible taxi for the wheelchair user. You also looked after people who can't come, with a night team breakfast and gift cards.",
+          "improve": "Add your costs up again. They come to £2,130, not £1,950, so the plan is £130 over budget and the cost per head is £53.25.",
+          "errors": [
+            "The total is wrong. £1,000 + £40 + £585 + £180 + £100 + £200 + £25 = £2,130, not £1,950. That's £130 over the £2,000 budget.",
+            "Cost per head is £2,130 ÷ 40 = £53.25. £14.75 doesn't match any of your figures.",
+            "Getting there isn't costed. 'Everyone makes their own way' doesn't work when 14 staff don't drive.",
+            "S126 is about £18 per person, not a fixed £100. For 2 vegan and 3 halal staff it is 5 × £18 = £90. It's a vegan truck, so the severe nut allergy still isn't covered.",
+            "Gift cards for 30 people: only about 10 staff won't be there, so 10 × £6 = £60.",
+            "A pub with two 17-year-olds: the plan doesn't say whether they can get in.",
+            "No date is given, and the budget and £150 check box just says 1950.",
+            "The Brighton and London ideas are empty."
           ]
         }
       ]
