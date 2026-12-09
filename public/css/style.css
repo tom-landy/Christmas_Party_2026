@@ -713,7 +713,7 @@ body.section-results { --accent: var(--navy); --accent-soft: var(--gold-soft); }
 .podium-base { height: 14px; background: var(--navy); border-radius: 3px; max-width: 800px; margin: 0 auto; }
 #board-table td.rk { font-weight: 800; color: var(--coral); }
 #board-table td.tot { font-weight: 800; }
-#board-table .pend { color: var(--muted); font-style: italic; }
+#board-table .pend, .fb-card .pend { color: var(--muted); font-style: italic; }
 .fb-card { margin-bottom: 10px; }
 .fb-card summary { cursor: pointer; font-weight: 700; display: flex; justify-content: space-between; gap: 12px; min-height: 44px; align-items: center; }
 .fb-card summary span { color: var(--muted); white-space: nowrap; }

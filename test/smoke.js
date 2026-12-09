@@ -110,7 +110,7 @@ try {
         const v = tm.scores[cr.key];
         assert(Number.isInteger(v) && v >= 0 && v <= cr.max, `results: ${tm.team} ${cr.key} must be 0 to ${cr.max}`);
       }
-      assert(tm.pitch == null || (Number.isInteger(tm.pitch) && tm.pitch >= 0 && tm.pitch <= 10), `results: ${tm.team} pitch must be 0 to 10`);
+      assert(typeof tm.chosen === 'string', `results: ${tm.team} needs a chosen field (can be empty)`);
     }
   }
   for (const f of STUDENT_FILES) assert(!read(f).includes('/results'), `${f} links to the results page`);

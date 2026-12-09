@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T10:50:00Z",
+  "updated": "2026-12-09T10:55:00Z",
   "groups": [
     {
       "id": "main",
@@ -73,7 +73,6 @@
             "checks": 9,
             "recommendation": 0
           },
-          "pitch": null,
           "strongest": "Every idea was checked against the £2,000 budget and the £150 limit correctly, and per-person prices were multiplied by 40, not 50.",
           "improve": "The recommendation box is empty, which is 20 marks. Pick one idea and back it with your figures.",
           "errors": [
@@ -87,7 +86,8 @@
             "London: S26 is £35 per person plus £500 room hire. The room hire is fixed, so it is £1,400 per person costs plus £500 fixed, not one per-person line.",
             "London: cost per head is £2,000 ÷ 40 = £50, not £47.50. You divided £1,900, which leaves out the breakfast.",
             "London: staff pay their own train fares (S75, about £40 each) and the wheelchair user's travel isn't covered."
-          ]
+          ],
+          "chosen": "Local"
         },
         {
           "team": "Archie, Malachi & Nathan",
@@ -98,7 +98,6 @@
             "checks": 3,
             "recommendation": 0
           },
-          "pitch": null,
           "strongest": "The Brighton plan covers almost every hidden cost: an accessible coach, lunch for the 10 staff on shift, breakfast for the night team, the nut allergy and the 17-year-olds. It's on a Monday in January, so it avoids the hotel's busy nights.",
           "improve": "Only the Brighton idea was handed in. The local and London ideas and the recommendation are missing, which cost about 60 marks.",
           "errors": [
@@ -106,7 +105,8 @@
             "S154 is about £35 per person. You used £25, the bottom of the range. At £35 it is 40 × £35 = £1,400, the total becomes £2,210 and the plan is £210 over budget.",
             "Dietary needs: vegetarian, gluten-free and the nut allergy are covered, but the vegan and halal staff in the survey aren't mentioned.",
             "Timings disagree: the party ends at 10pm in one line and 11pm in the next."
-          ]
+          ],
+          "chosen": ""
         },
         {
           "team": "Owen & Shine",
@@ -117,7 +117,6 @@
             "checks": 2,
             "recommendation": 0
           },
-          "pitch": null,
           "strongest": "The Brighton idea was costed line by line with supplier IDs, the total adds up to the figures used, and you spotted that it went over budget.",
           "improve": "Only one of the three ideas was costed and there's no recommendation. Finish the local and London ideas, then choose one.",
           "errors": [
@@ -129,7 +128,8 @@
             "S86 agency staff has no hours or number of workers, and isn't marked fixed or per person.",
             "Friday 11 December: Crestwood is fully booked on December Fridays and Saturdays, and the party runs until 1am.",
             "The £150 a head check is missing. You only wrote OVER for the budget."
-          ]
+          ],
+          "chosen": ""
         }
       ]
     }
