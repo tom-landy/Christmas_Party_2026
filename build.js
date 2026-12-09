@@ -418,8 +418,8 @@ function teacherPage(c) {
 <section class="panel">
 <h2>Score a team's plan</h2>
 <p>Enter a team's choices and see their projected attendance, cost, which staff were listened to, and a score out of 2,000.</p>
-<div class="button-row"><a class="button" href="/scoring/" target="_blank" rel="noopener">Open the scoring tool</a> <a class="button secondary" href="/dashboard/" target="_blank" rel="noopener">Open the dashboard</a></div>
-<p class="note">Put the dashboard on the projector in one window and score teams in another. The dashboard updates as soon as a team is saved or changed.</p>
+<div class="button-row"><a class="button" href="/scoring/" target="_blank" rel="noopener">Open the scoring tool</a> <a class="button secondary" href="/dashboard/" target="_blank" rel="noopener">Open the dashboard</a> <a class="button secondary" href="/results/" target="_blank" rel="noopener">Open the results page</a></div>
+<p class="note">The results page shows the podium, leaderboard and feedback from marked PDFs. It isn't linked from any student page: share <code>/results/</code> when you're ready. Put the dashboard on the projector in one window and score teams in another. The dashboard updates as soon as a team is saved or changed.</p>
 </section>
 
 <section class="panel">
@@ -640,6 +640,40 @@ function dashboardPage(c) {
   });
 }
 
+function resultsPage(c) {
+  const data = JSON.parse(fs.readFileSync(path.join(CONTENT_DIR, 'results.json'), 'utf8'));
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
+  const updated = data.updated
+    ? new Date(data.updated).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })
+    : '';
+  return layout(c, {
+    title: 'Results',
+    active: '/results',
+    bodyClass: 'results',
+    scripts: ['/js/results.js'],
+    body: `<div class="results-head">
+  <div>
+    <h1>Results</h1>
+    ${updated ? `<p class="note">Updated ${esc(updated)}</p>` : ''}
+  </div>
+  <div class="group-switch" role="group" aria-label="Class">
+    ${data.groups.map((g) => `<button type="button" class="chip" data-group="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`).join('')}
+  </div>
+</div>
+<section class="podium" aria-label="Podium"><div class="steps" id="steps"></div><div class="podium-base"></div></section>
+<section class="panel">
+<h2>Leaderboard</h2>
+<div class="table-wrap"><table id="board-table"></table></div>
+<p class="note" id="board-note"></p>
+</section>
+<section>
+<h2>Feedback by team</h2>
+<div id="feedback"></div>
+</section>
+<script type="application/json" id="results-data">${json}</script>`,
+  });
+}
+
 function notFoundPage(c) {
   return layout(c, { title: 'Page not found', body: '<h1>Page not found</h1><p><a href="/">Back to the start</a></p>' });
 }
@@ -668,6 +702,7 @@ function build() {
   write('teacher/index.html', teacherPage(c));
   write('scoring/index.html', scoringPage(c));
   write('dashboard/index.html', dashboardPage(c));
+  write('results/index.html', resultsPage(c));
   write('404.html', notFoundPage(c));
   console.log(`Built site in ${path.relative(process.cwd(), OUT) || '.'}`);
 }

@@ -98,6 +98,23 @@ try {
   assert(dashHtml.includes('name="robots" content="noindex'), 'dashboard is not indexed');
   assert(dashHtml.includes('/js/dashboard.js') && dashHtml.includes('id="board"'), 'dashboard page has its board and script');
   for (const f of STUDENT_FILES) assert(!read(f).includes('/dashboard'), `${f} links to the dashboard`);
+  const resHtml = read('results/index.html');
+  assert(resHtml.includes('id="results-data"') && resHtml.includes('/js/results.js'), 'results page has its data and script');
+  const results = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'results.json'), 'utf8'));
+  for (const g of results.groups) {
+    const names = new Set();
+    for (const tm of g.teams) {
+      assert(!names.has(tm.team), `results: duplicate team ${tm.team}`);
+      names.add(tm.team);
+      for (const cr of g.criteria) {
+        const v = tm.scores[cr.key];
+        assert(Number.isInteger(v) && v >= 0 && v <= cr.max, `results: ${tm.team} ${cr.key} must be 0 to ${cr.max}`);
+      }
+      assert(tm.pitch == null || (Number.isInteger(tm.pitch) && tm.pitch >= 0 && tm.pitch <= 10), `results: ${tm.team} pitch must be 0 to 10`);
+    }
+  }
+  for (const f of STUDENT_FILES) assert(!read(f).includes('/results'), `${f} links to the results page`);
+  console.log('ok  results page builds, scores are valid, not linked from student pages');
   assert(scoringHtml.includes('id="save-dash"') && scoringHtml.includes('id="reset-all"') && scoringHtml.includes('id="add-teams"') && scoringHtml.includes('id="team-tabs"') && scoringHtml.includes('data-pick-where="brighton"'), 'scoring page has save, reset all and location buttons');
   const dataJson = JSON.parse(scoringHtml.match(/<script type="application\/json" id="scoring-data">([\s\S]*?)<\/script>/)[1]);
   assert.strictEqual(dataJson.suppliers.length, suppliers.length);

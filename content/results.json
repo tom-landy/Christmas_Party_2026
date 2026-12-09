@@ -1,0 +1,95 @@
+{
+  "updated": "2026-12-09T10:40:00Z",
+  "groups": [
+    {
+      "id": "main",
+      "label": "Main task",
+      "criteria": [
+        {
+          "key": "attendance",
+          "label": "Attendance realism",
+          "max": 25
+        },
+        {
+          "key": "budget",
+          "label": "Budget",
+          "max": 20
+        },
+        {
+          "key": "feasibility",
+          "label": "Feasibility",
+          "max": 20
+        },
+        {
+          "key": "stakeholders",
+          "label": "Stakeholder analysis",
+          "max": 15
+        },
+        {
+          "key": "risk",
+          "label": "Risk and issues",
+          "max": 10
+        }
+      ],
+      "teams": []
+    },
+    {
+      "id": "unit3",
+      "label": "Unit 3",
+      "criteria": [
+        {
+          "key": "accuracy",
+          "label": "Costing accuracy",
+          "max": 25
+        },
+        {
+          "key": "hidden",
+          "label": "Hidden costs covered",
+          "max": 20
+        },
+        {
+          "key": "fixedvar",
+          "label": "Fixed or per person",
+          "max": 15
+        },
+        {
+          "key": "checks",
+          "label": "Budget and HMRC checks",
+          "max": 10
+        },
+        {
+          "key": "recommendation",
+          "label": "Recommendation",
+          "max": 20
+        }
+      ],
+      "teams": [
+        {
+          "team": "Desi, Ilenia & Clayton",
+          "scores": {
+            "accuracy": 15,
+            "hidden": 8,
+            "fixedvar": 11,
+            "checks": 9,
+            "recommendation": 0
+          },
+          "pitch": null,
+          "strongest": "Every idea was checked against the £2,000 budget and the £150 limit correctly, and per-person prices were multiplied by 40, not 50.",
+          "improve": "The recommendation box is empty, which is 20 marks. Pick one idea and back it with your figures.",
+          "errors": [
+            "Local: cost per head is £2,350 ÷ 40 = £58.75, not £40.",
+            "Local: the two minibuses aren't costed. S82 is about £225 each, so +£450 and a total of £2,800.",
+            "Local: S45 is an add-on for a coach, but you used minibuses. The wheelchair user needs an accessible taxi (S81, about £25) or an accessible minibus.",
+            "Local: DJ given as £300 to £400. Pick one figure. Your total used £400.",
+            "Local: the 5am breakfast for night staff isn't costed (S91, £10 per person). S04 already includes dinner, so 'staff split the food and drink' contradicts it.",
+            "Brighton: the party ends at 1am but the coach is priced for an evening return. Add the late return, S46, +£90.",
+            "Brighton: Friday 11 December. Crestwood is fully booked on December Fridays and Saturdays, so most staff couldn't come.",
+            "London: S26 is £35 per person plus £500 room hire. The room hire is fixed, so it is £1,400 per person costs plus £500 fixed, not one per-person line.",
+            "London: cost per head is £2,000 ÷ 40 = £50, not £47.50. You divided £1,900, which leaves out the breakfast.",
+            "London: staff pay their own train fares (S75, about £40 each) and the wheelchair user's travel isn't covered."
+          ]
+        }
+      ]
+    }
+  ]
+}
