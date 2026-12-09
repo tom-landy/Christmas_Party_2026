@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T10:40:00Z",
+  "updated": "2026-12-09T10:45:00Z",
   "groups": [
     {
       "id": "main",
@@ -87,6 +87,25 @@
             "London: S26 is £35 per person plus £500 room hire. The room hire is fixed, so it is £1,400 per person costs plus £500 fixed, not one per-person line.",
             "London: cost per head is £2,000 ÷ 40 = £50, not £47.50. You divided £1,900, which leaves out the breakfast.",
             "London: staff pay their own train fares (S75, about £40 each) and the wheelchair user's travel isn't covered."
+          ]
+        },
+        {
+          "team": "Archie, Malachi & Nathan",
+          "scores": {
+            "accuracy": 7,
+            "hidden": 6,
+            "fixedvar": 5,
+            "checks": 3,
+            "recommendation": 0
+          },
+          "pitch": null,
+          "strongest": "The Brighton plan covers almost every hidden cost: an accessible coach, lunch for the 10 staff on shift, breakfast for the night team, the nut allergy and the 17-year-olds. It's on a Monday in January, so it avoids the hotel's busy nights.",
+          "improve": "Only the Brighton idea was handed in. The local and London ideas and the recommendation are missing, which cost about 60 marks.",
+          "errors": [
+            "Only pages 4 and 5 of 7 were in the PDF, so the local idea, the London idea and the recommendation couldn't be marked.",
+            "S154 is about £35 per person. You used £25, the bottom of the range. At £35 it is 40 × £35 = £1,400, the total becomes £2,210 and the plan is £210 over budget.",
+            "Dietary needs: vegetarian, gluten-free and the nut allergy are covered, but the vegan and halal staff in the survey aren't mentioned.",
+            "Timings disagree: the party ends at 10pm in one line and 11pm in the next."
           ]
         }
       ]
