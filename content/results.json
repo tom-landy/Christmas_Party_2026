@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09T11:05:00Z",
+  "updated": "2026-12-09T11:10:00Z",
   "groups": [
     {
       "id": "main",
@@ -175,6 +175,29 @@
             "A pub with two 17-year-olds: the plan doesn't say whether they can get in.",
             "No date is given, and the budget and £150 check box just says 1950.",
             "The Brighton and London ideas are empty."
+          ]
+        },
+        {
+          "team": "Brecon & Lucas",
+          "chosen": "Local",
+          "scores": {
+            "accuracy": 8,
+            "hidden": 8,
+            "fixedvar": 2,
+            "checks": 0,
+            "recommendation": 5
+          },
+          "strongest": "Every price matches the Supplier pack, and the taxis are matched to the people who need them: 13 taxi vouchers and an accessible taxi for the wheelchair user. Added up, the plan comes to £1,980, just under budget.",
+          "improve": "Put the costs in one table, mark each one fixed or per person, and add them up. You never stated a total, so the plan being under budget was never shown.",
+          "errors": [
+            "No total is given. Worked out from your slides: DJ £350 + soft drinks 40 × £5 = £200 + welcome drink 40 × £4 = £160 + hot buffet 40 × £20 = £800 + taxis £220 + quiz £250 = £1,980. That's £49.50 a head, £20 under budget and well under £150.",
+            "No cost is marked fixed or per person. The DJ, quiz host and room are fixed. The buffet, drinks and taxis are per person.",
+            "The Sovereign Suite needs agency staff (S86, £18 an hour) so no Crestwood staff work the party. Four workers for 6 hours is £432, which takes the total to £2,412, over budget.",
+            "Cancelling a booking doesn't free the night team. The hotel never closes, so night cover (S150, £21 an hour) is needed for them to attend.",
+            "Partners and staying the night are promised but not costed. Each partner adds about £29 in food and drinks.",
+            "Taxis home are costed but getting there isn't, and 14 staff don't drive.",
+            "The halal, vegan and nut-free food relies on labels on a standard buffet. The severe nut allergy needs an allergen-controlled caterer.",
+            "Only one idea was costed, and an in-house buffet is close to the 2025 party, which scored 2.4 out of 5."
           ]
         }
       ]
