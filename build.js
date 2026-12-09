@@ -650,20 +650,30 @@ function resultsPage(c) {
     title: 'Results',
     active: '/results',
     bodyClass: 'results',
-    scripts: ['/js/results.js'],
-    body: `<div class="results-head">
-  <div>
-    <h1>Results</h1>
-    ${updated ? `<p class="note">Updated ${esc(updated)}</p>` : ''}
+    scripts: ['/js/snow.js', '/js/results.js'],
+    body: `<section class="stage" id="stage">
+  <div class="beams" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="stage-top">
+    <div>
+      <p class="stage-kicker">The Crestwood Christmas Party Challenge</p>
+      <h1>And the winners are&hellip;</h1>
+      ${updated ? `<p class="stage-updated">Updated ${esc(updated)}</p>` : ''}
+    </div>
+    <div class="stage-controls">
+      <div class="group-switch" role="group" aria-label="Class">
+        ${data.groups.map((g) => `<button type="button" class="chip" data-group="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`).join('')}
+      </div>
+      <button type="button" class="button" id="replay">Reveal again</button>
+      <button type="button" class="button secondary" id="fullscreen">Full screen</button>
+    </div>
   </div>
-  <div class="group-switch" role="group" aria-label="Class">
-    ${data.groups.map((g) => `<button type="button" class="chip" data-group="${esc(g.id)}" aria-pressed="false">${esc(g.label)}</button>`).join('')}
-  </div>
-</div>
-<section class="podium" aria-label="Podium"><div class="steps" id="steps"></div><div class="podium-base"></div></section>
-<section class="panel">
+  <p class="announce" id="announce" aria-live="polite"></p>
+  <div class="podium"><div class="steps" id="steps"></div><div class="podium-base"></div></div>
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+</section>
+<section class="panel board-panel">
 <h2>Leaderboard</h2>
-<div class="table-wrap"><table id="board-table"></table></div>
+<ol class="lb" id="lb"></ol>
 </section>
 <section>
 <h2>Feedback by team</h2>
